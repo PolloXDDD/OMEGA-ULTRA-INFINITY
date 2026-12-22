@@ -12,4 +12,4 @@ else
   exit 2
 fi
 iverilog -g2012 -s link_test -o "build/link_$stage.vvp" sim/link.sv "${hdl[@]}" 2>build/link_"$stage".compile
-python3 sim/host_test.py build/transient_heavy "build/link_$stage.vvp" "reports/logic/host_$stage.json"
+python3 sim/host_test.py "${2:-build/transient_heavy}" "build/link_$stage.vvp" "reports/logic/host_$stage.json"

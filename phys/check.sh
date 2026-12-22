@@ -8,7 +8,7 @@ mkdir -p "$(dirname "$out")"
 args=(-rd input="$file" -rd run_mode=deep -rd threads="${THREADS:-3}")
 case $kind in
  drc) deck="$base/drc/ihp-sg13g2.drc";;
- maximal) deck="$base/drc/rule_decks/sg13g2_maximal.drc";;
+ maximal) deck="$base/drc/rule_decks/sg13g2_maximal.drc"; args+=(-rd log="$out.progress");;
  antenna|density) deck="$base/drc/rule_decks/$kind.drc";;
  lvs)
     deck="$base/lvs/sg13g2.lvs"

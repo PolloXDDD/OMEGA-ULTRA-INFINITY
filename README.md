@@ -2,7 +2,7 @@
 
 Macro experimental para Tiny Tapeout en IHP SG13G2 de 130 nm. La interfaz externa es digital y la red pasiva está integrada en las máscaras del chip.
 
-**Avance publicado.** La revisión de 16 vías de inyección pasó el DRC principal de IHP y el LVS de puertos estrictos. Quedan comprobaciones complementarias de proceso e integración. El diseño todavía no tiene autorización de fabricación ni mediciones en silicio.
+**Avance publicado.** La revisión de 16 vías de inyección pasó el DRC principal de IHP y el LVS de puertos estrictos. La macro previa al relleno presenta [nueve mínimos de densidad](reports/physical/density_status.log). Está en curso una prueba de relleno separada. El diseño todavía no tiene autorización de fabricación ni mediciones en silicio.
 
 [Descargar GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Visor interactivo descargable](figures/omega.html) · [Modelo 3D completo](figures/grid_1000x1000.glb)
 
@@ -21,4 +21,8 @@ La matriz ocupa 599,72 × 629,67 µm. La plantilla original de 1 × 2 no admite 
 
 Los 21 bancos capturan 1.000 entradas. Dos páginas permiten comprobar una asignación de hasta 2.000 variables. Un fallo del candidato deja el resultado indeterminado. Solo el modo exhaustivo, limitado a 12 variables y 64 instrucciones, puede devolver UNSAT. La malla es una sola red eléctrica y sus lecturas pueden estar muy correlacionadas.
 
-Consulta el [protocolo de pines](docs/info.md) y los [ejemplos AIGER](examples). El flujo usa la plantilla analógica de GDS personalizado con cero puertos analógicos. El módulo en src/project.v declara la interfaz para Tiny Tapeout. El procesador sintetizable está en rtl/omega_core.v.
+Consulta el [protocolo de pines en español](docs/PROTOCOLO.md) y los [ejemplos AIGER](examples). El flujo usa la plantilla analógica de GDS personalizado con cero puertos analógicos. El módulo en src/project.v declara la interfaz para Tiny Tapeout. El procesador sintetizable está en rtl/omega_core.v.
+
+## GitHub Actions
+
+La [síntesis y auditoría remotas](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51183281261) terminaron correctamente. Al descargar los artefactos se verificó la [identidad de ocho archivos](reports/actions/identity.json), incluidos el GDSII y el procesador sintetizado. El OASIS que Tiny Tapeout comprime al empaquetar elimina duplicados idénticos. La [comparación de máscaras](reports/actions/tt_masks.json) y la [extracción de las conexiones](reports/actions/tt_connectivity.json) se realizaron sobre ese nuevo archivo.

@@ -2,6 +2,19 @@ name: gds
 
 on:
   push:
+    # Repackage only if an input, the mask checks or the GDS workflow changed.
+    paths:
+      - '.github/workflows/gds.yaml'
+      - 'gds/**'
+      - 'lef/**'
+      - 'src/project.v'
+      - 'info.yaml'
+      - 'docs/info.md'
+      - 'LICENSE'
+      - 'phys/masks.py'
+      - 'phys/compare.py'
+      - 'phys/metrology.py'
+      - 'config/verification-requirements.txt'
   workflow_dispatch:
 
 jobs:
@@ -27,6 +40,29 @@ jobs:
           verilog_path: src/project.v
           pdk: ihp-sg13g2
           tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
+
+      - name: Install the independent readers in a separate Python environment
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compare the actual Tiny Tapeout submission with the published masks
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/omega-gds"
+          source "$RUNNER_TEMP/omega-gds/bin/activate"
+          python -m pip install -r config/verification-requirements.txt
+          mkdir -p build/submission
+          top="${{ steps.top_module.outputs.TOP_MODULE }}"
+          cmp "gds/$top.gds" "tt_submission/$top.gds"
+          cmp "lef/$top.lef" "tt_submission/$top.lef"
+          cmp src/project.v "tt_submission/$top.v"
+          python phys/metrology.py "tt_submission/$top.gds" "tt_submission/$top.oas" --output build/submission/geometry.json
+          python phys/masks.py "gds/$top.gds" "tt_submission/$top.oas" build/submission/masks.json
+          echo 'Checked 1,000,000 unique physical V4 joints in both Tiny Tapeout streams and compared the masks at 0 nm tolerance.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-submission-masks
+          path: build/submission/*.json
 
   precheck:
     needs: gds

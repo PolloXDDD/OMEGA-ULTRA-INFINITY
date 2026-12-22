@@ -1,0 +1,219 @@
+{
+  "inputs": [
+    {
+      "path": "gds/tt_um_polloxddd_omega.gds",
+      "sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3"
+    },
+    {
+      "path": "build/remote/51183281286/tt_submission/tt_um_polloxddd_omega.oas",
+      "sha256": "690dcf7cd9fb157734d61100d6d8896ebed06d33688d466d4ae50cbc7daac9f8"
+    }
+  ],
+  "tool": "KLayout 0.30.14",
+  "tolerance_nm": 0,
+  "compared_cells": 74,
+  "additional_fill_cells": [],
+  "additional_fill_masks": {},
+  "identical_including_multiplicity": false,
+  "matching_masks_ignoring_identical_duplicates": true,
+  "cells_with_different_record_counts": [
+    {
+      "cell": "sg13g2_and2_1",
+      "mask": "6/0",
+      "original": 33,
+      "comparison": 27
+    },
+    {
+      "cell": "sg13g2_and2_2",
+      "mask": "6/0",
+      "original": 39,
+      "comparison": 34
+    },
+    {
+      "cell": "sg13g2_and3_1",
+      "mask": "6/0",
+      "original": 50,
+      "comparison": 36
+    },
+    {
+      "cell": "sg13g2_and3_2",
+      "mask": "6/0",
+      "original": 49,
+      "comparison": 35
+    },
+    {
+      "cell": "sg13g2_antennanp",
+      "mask": "6/0",
+      "original": 16,
+      "comparison": 14
+    },
+    {
+      "cell": "sg13g2_buf_1",
+      "mask": "8/2",
+      "original": 5,
+      "comparison": 4
+    },
+    {
+      "cell": "sg13g2_buf_16",
+      "mask": "6/0",
+      "original": 210,
+      "comparison": 160
+    },
+    {
+      "cell": "sg13g2_buf_2",
+      "mask": "6/0",
+      "original": 35,
+      "comparison": 26
+    },
+    {
+      "cell": "sg13g2_buf_4",
+      "mask": "6/0",
+      "original": 62,
+      "comparison": 46
+    },
+    {
+      "cell": "sg13g2_buf_8",
+      "mask": "6/0",
+      "original": 114,
+      "comparison": 88
+    },
+    {
+      "cell": "sg13g2_fill_1",
+      "mask": "6/0",
+      "original": 4,
+      "comparison": 2
+    },
+    {
+      "cell": "sg13g2_fill_2",
+      "mask": "6/0",
+      "original": 8,
+      "comparison": 4
+    },
+    {
+      "cell": "sg13g2_inv_1",
+      "mask": "6/0",
+      "original": 23,
+      "comparison": 17
+    },
+    {
+      "cell": "sg13g2_inv_2",
+      "mask": "6/0",
+      "original": 32,
+      "comparison": 24
+    },
+    {
+      "cell": "sg13g2_inv_4",
+      "mask": "6/0",
+      "original": 49,
+      "comparison": 37
+    },
+    {
+      "cell": "sg13g2_inv_8",
+      "mask": "6/0",
+      "original": 86,
+      "comparison": 66
+    },
+    {
+      "cell": "sg13g2_mux2_1",
+      "mask": "6/0",
+      "original": 64,
+      "comparison": 44
+    },
+    {
+      "cell": "sg13g2_nand2_1",
+      "mask": "6/0",
+      "original": 31,
+      "comparison": 23
+    },
+    {
+      "cell": "sg13g2_nand2_2",
+      "mask": "6/0",
+      "original": 41,
+      "comparison": 33
+    },
+    {
+      "cell": "sg13g2_nand2b_1",
+      "mask": "6/0",
+      "original": 34,
+      "comparison": 24
+    },
+    {
+      "cell": "sg13g2_nand3_1",
+      "mask": "6/0",
+      "original": 38,
+      "comparison": 28
+    },
+    {
+      "cell": "sg13g2_nand3b_1",
+      "mask": "6/0",
+      "original": 51,
+      "comparison": 35
+    },
+    {
+      "cell": "sg13g2_nor2_1",
+      "mask": "6/0",
+      "original": 30,
+      "comparison": 22
+    },
+    {
+      "cell": "sg13g2_nor2_2",
+      "mask": "6/0",
+      "original": 89,
+      "comparison": 39
+    },
+    {
+      "cell": "sg13g2_nor3_1",
+      "mask": "6/0",
+      "original": 36,
+      "comparison": 26
+    },
+    {
+      "cell": "sg13g2_nor4_1",
+      "mask": "6/0",
+      "original": 42,
+      "comparison": 30
+    },
+    {
+      "cell": "sg13g2_or2_1",
+      "mask": "6/0",
+      "original": 28,
+      "comparison": 26
+    },
+    {
+      "cell": "sg13g2_or3_1",
+      "mask": "6/0",
+      "original": 49,
+      "comparison": 35
+    },
+    {
+      "cell": "sg13g2_or4_1",
+      "mask": "6/0",
+      "original": 51,
+      "comparison": 35
+    },
+    {
+      "cell": "sg13g2_tiehi",
+      "mask": "6/0",
+      "original": 26,
+      "comparison": 18
+    },
+    {
+      "cell": "sg13g2_tielo",
+      "mask": "6/0",
+      "original": 27,
+      "comparison": 19
+    },
+    {
+      "cell": "sg13g2_xnor2_1",
+      "mask": "6/0",
+      "original": 55,
+      "comparison": 39
+    },
+    {
+      "cell": "tt_um_polloxddd_omega",
+      "mask": "30/0",
+      "original": 57344,
+      "comparison": 57343
+    }
+  ]
+}

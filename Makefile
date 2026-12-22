@@ -5,15 +5,15 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study
+.PHONY: help test restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source
 help:
-	@echo "make test | rebuild | audit | restore | cones | electrical | host | precheck"
+	@echo "make test | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
 test:
 	bash sim/run.sh rtl
 restore:
 	mkdir -p build
-	for f in core.v route.v route.def route.spef; do gzip -dc checkpoints/$$f.gz >build/$$f; done
+	for f in core.v route.v route.def route.spef route.odb; do gzip -dc checkpoints/$$f.gz >build/$$f; done
 synth:
 	mkdir -p build
 	yosys -c phys/synth.tcl >build/synth.log
@@ -45,6 +45,11 @@ sta:
 	bash phys/sta.sh
 	for c in tt ff ss; do CORNER=$$c openroad -no_init -exit -threads 1 phys/boundary.tcl >build/arrival_$$c.log 2>&1; done
 	python3 phys/boundary.py
+extracted:
+	bash sim/extracted.sh
+antenna-source:
+	gzip -dc reports/implementation/openroad_antennas.rpt.gz >build/antennas.rpt
+	python3 phys/antenna_review.py $(GDS) build/route.def build/antennas.rpt reports/physical
 geometry:
 	python3 phys/metrology.py $(GDS) $(OAS)
 	python3 phys/compare.py $(GDS) $(OAS) reports/streams.json
@@ -74,16 +79,26 @@ electrical:
 	    cp build/transient_$$kind/transient.json reports/electrical/$$kind.json; done
 	python3 electrical/path.py
 	python3 electrical/archive.py
+	python3 electrical/spatial.py
+replay:
+	python3 electrical/archive.py --restore
+	bash sim/host.sh rtl build/replay/transient_heavy
+	bash sim/host.sh route build/replay/transient_heavy
 host:
 	bash sim/host.sh rtl
 	bash sim/host.sh route
+viewer:
+	python3 visual/viewer.py
+	python3 sim/viewer_test.py
 plots:
 	python3 visual/geometry.py $(GDS)
 	python3 visual/glb.py $(GDS)
 	env -u LD_LIBRARY_PATH blender -b --factory-startup -noaudio -t 2 --python-exit-code 1 -P visual/render.py
+	python3 visual/viewer.py
 	python3 visual/atlas.py
 study:
-	mkdir -p study
+	mkdir -p study build/verify
 	bash phys/study.sh $(GDS) study/omega_fill_study.oas
 	python3 phys/metrology.py study/omega_fill_study.oas --output build/verify/filled.json
+	python3 phys/masks.py $(GDS) study/omega_fill_study.oas build/verify/fill_masks.json --fill
 	for kind in density drc maximal; do bash phys/check.sh $$kind study/omega_fill_study.oas build/verify/fill_$$kind; done

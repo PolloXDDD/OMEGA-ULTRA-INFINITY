@@ -38,11 +38,13 @@ jobs:
           gzip -dc checkpoints/route.v.gz >build/route.v
           bash sim/run.sh route | tee build/routed.log
           gzip -dc checkpoints/core.v.gz >build/core_check.v
+          cmp build/core.v build/core_check.v
           mkdir -p build/graph
           cp build/core_check.v build/graph/core.v
           cp build/route.v build/graph/route.v
           bash phys/cones.sh build/cones.json build/graph
-          grep -h '^PASS' build/{rtl,mapped,routed}.log >>"$GITHUB_STEP_SUMMARY"
+          bash sim/extracted.sh | tee build/extracted.log
+          grep -h '^PASS' build/{rtl,mapped,routed,extracted}.log >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-sg13g2-synthesis
@@ -54,6 +56,7 @@ jobs:
             build/full.json
             build/quick.json
             build/cones.json
+            build/extracted/*.json
 
   physical:
     runs-on: ubuntu-24.04
@@ -86,6 +89,8 @@ jobs:
       - name: Audit 1,000,000 physical joints, rails and sampled destinations
         run: |
           bash phys/audit.sh
+          cmp reports/geometry.json build/audit/geometry.json
+          cmp reports/streams.json build/audit/streams.json
           echo '### Geometry and connectivity' >>"$GITHUB_STEP_SUMMARY"
           echo 'Verified GDSII and OASIS against each other and the frozen routed DEF. Three intentionally damaged copies were rejected.' >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
