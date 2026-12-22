@@ -5,9 +5,9 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test bounds restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source
+.PHONY: help test bounds sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source
 help:
-	@echo "make test | bounds | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
+	@echo "make verify | test | bounds | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
 test:
 	bash sim/run.sh rtl
@@ -104,4 +104,16 @@ study:
 	bash phys/study.sh $(GDS) study/omega_fill_study.oas
 	python3 phys/metrology.py study/omega_fill_study.oas --output build/verify/filled.json
 	python3 phys/masks.py $(GDS) study/omega_fill_study.oas build/verify/fill_masks.json --fill
+	python3 phys/layer_policy.py >build/verify/layer_policy.json
 	for kind in density drc maximal; do bash phys/check.sh $$kind study/omega_fill_study.oas build/verify/fill_$$kind; done
+
+sweep: extracted
+	python3 sim/acquire_test.py
+	cmp build/extracted/acquisition.json reports/logic/acquisition.json
+
+verify:
+	python3 tools/check_release.py
+	sha256sum --quiet -c SHA256SUMS
+
+report:
+	python3 visual/report.py

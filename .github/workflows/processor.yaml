@@ -46,7 +46,10 @@ jobs:
           cp build/route.v build/graph/route.v
           bash phys/cones.sh build/cones.json build/graph
           bash sim/extracted.sh | tee build/extracted.log
-          grep -h '^PASS' build/{rtl,bounds,mapped,routed,extracted}.log >>"$GITHUB_STEP_SUMMARY"
+          cmp reports/logic/lvs_results.json build/extracted/results.json
+          python3 sim/acquire_test.py | tee build/sweep.log
+          cmp reports/logic/acquisition.json build/extracted/acquisition.json
+          grep -h '^PASS' build/{rtl,bounds,mapped,routed,extracted,sweep}.log >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-sg13g2-synthesis
@@ -82,9 +85,21 @@ jobs:
           repository: TinyTapeout/tt-support-tools
           ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
           path: tt
-          sparse-checkout: tech/ihp-sg13g2/def
+          sparse-checkout: |
+            tech/ihp-sg13g2/def
+            precheck
       - name: Install independent stream readers
         run: python -m pip install -r config/verification-requirements.txt
+      - name: Check archived evidence and the separate density study
+        run: |
+          set -eu
+          export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt"
+          python tools/check_release.py
+          mkdir -p build/audit/study
+          python phys/layer_policy.py >build/audit/study/layer_policy.json
+          cmp reports/fill/layer_policy.json build/audit/study/layer_policy.json
+          python phys/masks.py gds/*.gds study/*.oas build/audit/study/masks.json --fill
+          cmp reports/fill/masks.json build/audit/study/masks.json
       - name: Rebuild from the routed DEF and compare files
         run: |
           export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt"

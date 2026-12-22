@@ -95,3 +95,11 @@ El flujo lee la geometría, calcula el campo electrostático, resuelve la red di
 - Abre [omega.html](../figures/omega.html) descargado en un navegador. Todos sus datos están incluidos.
 - `make plots` reconstruye las vistas del GDS, los modelos GLB y las láminas. Usa Blender 4.3.2, Noto Sans, DejaVu Sans Mono y las bibliotecas de análisis.
 - Para comprobar el visor instala `playwright==1.62.0` y proporciona un Chromium local mediante `CHROMIUM`. Ejecuta `make viewer`. La prueba bloquea la red y verifica varias posiciones, tamaños de pantalla y capas.
+
+## Integridad y documentación
+
+Con Python 3.12, GNU Make y las utilidades de GNU coreutils se puede ejecutar `make verify` antes de instalar el PDK. Se verifican el [manifiesto de ficheros](../SHA256SUMS), las huellas de ambas máscaras, el inventario de conexiones, los resultados de precheck que se descargaron de GitHub y los datos de las simulaciones. La auditoría sobre los polígonos se ejecuta aparte con `make audit`. En una revisión nueva, conserva el informe de la versión anterior y regenera únicamente los datos cuya procedencia hayas comprobado.
+
+Tras preparar el entorno eléctrico, `python3 tools/provenance.py > build/pdk.json` y `cmp reports/pdk.json build/pdk.json` contrastan las revisiones, las fuentes de PSP103 y las bibliotecas de IHP. La [lista de capas](../reports/fill/layer_policy.json) se vuelve a consultar con `python3 phys/layer_policy.py`, con las revisiones del PDK físico y de Tiny Tapeout activas.
+
+Para repetir el barrido digital de las 64 combinaciones de lectura sobre el circuito extraído utiliza `make sweep`. El resultado nuevo se guarda en `build/extracted/acquisition.json`. Para reconstruir el [informe en PDF](../output/pdf/OMEGA_ULTRA_INFINITY.pdf) utiliza `make report` con las bibliotecas de análisis y las fuentes de letra indicadas.

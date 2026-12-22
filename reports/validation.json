@@ -1,0 +1,131 @@
+{
+  "scope": "Consistency of archived evidence. Not fabrication approval or silicon results.",
+  "streams": {
+    "gds_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+    "oas_sha256": "cffe12bee0dda477db40773e46398ad079ef1235230920afb8bd2b302e7c9716",
+    "grid_sha256": "f043074bc5d36878ef3626da4b5698c309aedaef5cef8b0f380de684dff5697c",
+    "pairs": 1000000,
+    "feed_vias": 16,
+    "distinct_registers": 1000,
+    "captured_banks": 21,
+    "isolated_from_power": true
+  },
+  "electrical": {
+    "transients": 22,
+    "recorded_points": 72945,
+    "path_tests": 8,
+    "worst_D_settled_ns": 40.63171213299995,
+    "max_spatial_spread_mV": 2.0384455333817253
+  },
+  "logic": {
+    "rtl": {
+      "rejected": 39,
+      "UNSAT": 15,
+      "exact": 187,
+      "SAT": 260,
+      "captures": 5,
+      "readback": 4115,
+      "stream": 183,
+      "INDETERMINATE": 95
+    },
+    "longest_stream_tokens": 76492,
+    "max_exact_cycles": 266240,
+    "extracted_cells": 24868,
+    "extracted_cycles": 17488,
+    "extracted_outcomes": {
+      "UNSAT": 1,
+      "SAT": 3,
+      "INDETERMINATE": 2
+    }
+  },
+  "physical": {
+    "drc": {
+      "categories": 560,
+      "markers": 0,
+      "rules": {}
+    },
+    "antenna": {
+      "categories": 31,
+      "markers": 0,
+      "rules": {}
+    },
+    "density": {
+      "categories": 16,
+      "markers": 9,
+      "rules": {
+        "AFil.g": 1,
+        "GFil.g": 1,
+        "M1.j": 1,
+        "M2.j": 1,
+        "M3.j": 1,
+        "M4.j": 1,
+        "M5.j": 1,
+        "TM1.c": 1,
+        "TM2.c": 1
+      }
+    }
+  },
+  "prefill_percent": {
+    "Activ": 22.65,
+    "GatPoly": 14.68,
+    "Metal1": 17.9,
+    "Metal2": 7.47,
+    "Metal3": 11.49,
+    "Metal4": 14.18,
+    "Metal5": 18.07,
+    "TopMetal1": 5.56,
+    "TopMetal2": 0.0,
+    "LBE": 0.0
+  },
+  "study": {
+    "sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+    "density": {
+      "categories": 7,
+      "markers": 0,
+      "rules": {}
+    },
+    "excluded_from_tt": [
+      "1/22",
+      "10/22",
+      "126/22",
+      "134/22",
+      "30/22",
+      "5/22",
+      "50/22",
+      "67/22",
+      "8/22"
+    ]
+  },
+  "study_percent": {
+    "Activ": 38.96,
+    "GatPoly": 24.55,
+    "Metal1": 36.77,
+    "Metal2": 36.52,
+    "Metal3": 37.84,
+    "Metal4": 37.05,
+    "Metal5": 36.31,
+    "TopMetal1": 38.22,
+    "TopMetal2": 45.85,
+    "LBE": 0.0
+  },
+  "tt_prechecks": {
+    "51183281286": {
+      "passed": 10,
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51183281286/job/158091956977"
+    },
+    "local": {
+      "passed": 10,
+      "path": "reports/tiny/results.xml"
+    }
+  },
+  "acquisition": {
+    "source_sha256": "685c8ede9eba923883dae090749b62e7189a99c3f0e616424c30fb7e88fe276d",
+    "model": "IHP zero-delay cells bound to KLayout SPICE. Digital acquisition after two reset clocks. No analog or silicon measurement.",
+    "clocks": 78241,
+    "acquisition_count": 64,
+    "bits_read": 64000,
+    "mismatches": 0,
+    "mismatches_by_row": {},
+    "distinct_observed_words": 2
+  }
+}

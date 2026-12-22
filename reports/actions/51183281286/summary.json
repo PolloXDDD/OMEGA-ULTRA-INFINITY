@@ -1,0 +1,29 @@
+{
+  "repo": "PolloXDDD/OMEGA-ULTRA-INFINITY",
+  "run_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51183281286/job/158091956977",
+  "workflow_run": 51183281286,
+  "job": 158091956977,
+  "artifact_id": 17600812815,
+  "artifact_name": "precheck_reports",
+  "zip_bytes": 9640,
+  "digest": "sha256:1ad27ebf05669e206dd5dfaf0dd22be1c57c937fd402d591ee076578800b2f5d",
+  "commit": "e59b35482b82c37f8c8c931eef99ce4fef01c083",
+  "gds_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "passed": [
+    "KLayout pin label overlapping drawing",
+    "KLayout SG13G2 DRC",
+    "KLayout zero area",
+    "KLayout Checks",
+    "Pin check",
+    "Boundary check",
+    "Layer check",
+    "Cell name check",
+    "Analog pin check",
+    "Verilog syntax check"
+  ],
+  "markers": {
+    "drc_pin_label.xml": 0,
+    "drc_sg13g2.xml": 0,
+    "drc_zero_area.xml": 0
+  }
+}

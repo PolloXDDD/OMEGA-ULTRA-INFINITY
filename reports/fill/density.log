@@ -1,0 +1,141 @@
+Could not find platform dependent libraries <exec_prefix>
+2026-12-22 16:30:43 -0600: Memory Usage (419036K) : Starting running IHP-SG13G2 Klayout DRC Density runset on /workspace/OMEGA-ULTRA-INFINITY/study/omega_fill_study.oas
+2026-12-22 16:30:43 -0600: Memory Usage (419036K) : Ruby Version for klayout: 3.2.3
+2026-12-22 16:30:44 -0600: Memory Usage (441832K) : Loading database to memory is complete.
+2026-12-22 16:30:44 -0600: Memory Usage (441832K) : IHP-SG13G2 Klayout DRC Density runset output at: /workspace/OMEGA-ULTRA-INFINITY/reports/fill/density.lyrdb
+2026-12-22 16:30:44 -0600: Memory Usage (441960K) : Evaluate switches.
+2026-12-22 16:30:44 -0600: Memory Usage (441960K) : Configured KLayout worker thread(s): 2.
+2026-12-22 16:30:44 -0600: Memory Usage (441960K) : Deep mode enabled: reading layers and preparing general derivations.
+2026-12-22 16:30:44 -0600: Memory Usage (441960K) : PreCheck DRC enabled: false
+2026-12-22 16:30:44 -0600: Memory Usage (441960K) : Density sanity checks enabled: false
+2026-12-22 16:30:44 -0600: Memory Usage (441960K) : Read in polygons from layers.
+2026-12-22 16:30:44 -0600: Memory Usage (457480K) : activ_drw has 273648 polygons
+2026-12-22 16:30:45 -0600: Memory Usage (457480K) : activ_mask has 0 polygons
+2026-12-22 16:30:45 -0600: Memory Usage (457480K) : activ_filler has 17280 polygons
+2026-12-22 16:30:45 -0600: Memory Usage (457480K) : gatpoly_drw has 261750 polygons
+2026-12-22 16:30:45 -0600: Memory Usage (457480K) : gatpoly_filler has 17280 polygons
+2026-12-22 16:30:46 -0600: Memory Usage (457480K) : metal1_drw has 549391 polygons
+2026-12-22 16:30:46 -0600: Memory Usage (457480K) : metal1_filler has 26196 polygons
+2026-12-22 16:30:46 -0600: Memory Usage (457480K) : metal1_slit has 0 polygons
+2026-12-22 16:30:47 -0600: Memory Usage (457480K) : metal2_drw has 270690 polygons
+2026-12-22 16:30:47 -0600: Memory Usage (457480K) : metal2_filler has 75558 polygons
+2026-12-22 16:30:47 -0600: Memory Usage (457480K) : metal2_slit has 0 polygons
+2026-12-22 16:30:48 -0600: Memory Usage (457480K) : metal3_drw has 143334 polygons
+2026-12-22 16:30:48 -0600: Memory Usage (457480K) : metal3_filler has 54039 polygons
+2026-12-22 16:30:48 -0600: Memory Usage (457480K) : metal3_slit has 0 polygons
+2026-12-22 16:30:48 -0600: Memory Usage (457480K) : metal4_drw has 25040 polygons
+2026-12-22 16:30:49 -0600: Memory Usage (457480K) : metal4_filler has 57094 polygons
+2026-12-22 16:30:49 -0600: Memory Usage (457480K) : metal4_slit has 0 polygons
+2026-12-22 16:30:49 -0600: Memory Usage (457480K) : metal5_drw has 17105 polygons
+2026-12-22 16:30:50 -0600: Memory Usage (457480K) : metal5_filler has 49736 polygons
+2026-12-22 16:30:50 -0600: Memory Usage (457480K) : metal5_slit has 0 polygons
+2026-12-22 16:30:50 -0600: Memory Usage (457480K) : topmetal1_drw has 4510 polygons
+2026-12-22 16:30:50 -0600: Memory Usage (457480K) : topmetal1_filler has 8003 polygons
+2026-12-22 16:30:50 -0600: Memory Usage (457480K) : topmetal1_slit has 0 polygons
+2026-12-22 16:30:50 -0600: Memory Usage (457480K) : topmetal2_drw has 0 polygons
+2026-12-22 16:30:51 -0600: Memory Usage (457480K) : topmetal2_filler has 11236 polygons
+2026-12-22 16:30:51 -0600: Memory Usage (457480K) : topmetal2_slit has 0 polygons
+2026-12-22 16:30:51 -0600: Memory Usage (457480K) : lbe_drw has 0 polygons
+2026-12-22 16:30:51 -0600: Memory Usage (457480K) : prboundary_drw has 0 polygons
+2026-12-22 16:30:51 -0600: Memory Usage (457480K) : edgeseal_bound has 0 polygons
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) : Loaded TECH DRC rules values from /workspace/deps/pdk/ihp-sg13g2/libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech_mod.json
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) : Loaded default DRC rules values from /workspace/deps/pdk/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_tech_default.json
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) : The following rules values were missing in tech json and default values were used:
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) :   - NW_f1_digibnd
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) :   - Cnt_c_digibnd
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) :   - Cnt_c_sram
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) :   - Sdiod_b
+2026-12-22 16:30:51 -0600: Memory Usage (456788K) :   - Sdiod_c
+2026-12-22 16:30:51 -0600: Memory Usage (458156K) : Density sanity markers are disabled (set -rd density_sanity=true to enable).
+2026-12-22 16:30:51 -0600: Memory Usage (458156K) : No prBoundary found. Using layout extent for chip area: 1225257.0624 um^2.
+2026-12-22 16:30:51 -0600: Memory Usage (458156K) : Using bbox (0,0;1724.16,710.64) for density window origin.
+2026-12-22 16:30:52 -0600: Memory Usage (458156K) : Total area of the design is 1225257.0624 um^2.
+2026-12-22 16:30:52 -0600: Memory Usage (458156K) : Starting density IHP-SG13G2 derivations.
+2026-12-22 16:30:56 -0600: Memory Usage (465836K) : Starting IHP-SG13G2 DENSITY DRC rules.
+2026-12-22 16:30:56 -0600: Memory Usage (465836K) : Computing activ area and density...
+2026-12-22 16:31:01 -0600: Memory Usage (537032K) : Executing rule AFil.g
+2026-12-22 16:31:01 -0600: Memory Usage (537032K) : Executing rule AFil.g1
+2026-12-22 16:31:01 -0600: Memory Usage (537032K) : Executing rule AFil.g2
+2026-12-22 16:31:11 -0600: Memory Usage (588504K) : Executing rule AFil.g3
+2026-12-22 16:31:28 -0600: Memory Usage (601304K) : Computing poly area and density...
+2026-12-22 16:31:30 -0600: Memory Usage (601304K) : Executing rule GFil.g
+2026-12-22 16:31:30 -0600: Memory Usage (601304K) : Computing metal1 area and density...
+2026-12-22 16:31:52 -0600: Memory Usage (663776K) : Executing rule M1.j
+2026-12-22 16:31:52 -0600: Memory Usage (663776K) : Executing rule M1.k
+2026-12-22 16:31:52 -0600: Memory Usage (663776K) : Computing metal2 area and density...
+2026-12-22 16:32:03 -0600: Memory Usage (669536K) : Computing metal3 area and density...
+2026-12-22 16:32:06 -0600: Memory Usage (669536K) : Computing metal4 area and density...
+2026-12-22 16:32:07 -0600: Memory Usage (669536K) : Computing metal5 area and density...
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M2.j
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M2.k
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M3.j
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M3.k
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M4.j
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M4.k
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M5.j
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M5.k
+2026-12-22 16:32:08 -0600: Memory Usage (669536K) : Executing rule M1Fil.h
+2026-12-22 16:32:42 -0600: Memory Usage (707396K) : Executing rule M1Fil.k
+2026-12-22 16:33:14 -0600: Memory Usage (684192K) : Executing rule M2Fil.h
+2026-12-22 16:33:37 -0600: Memory Usage (688800K) : Executing rule M2Fil.k
+2026-12-22 16:33:58 -0600: Memory Usage (688800K) : Executing rule M3Fil.h
+2026-12-22 16:34:08 -0600: Memory Usage (688800K) : Executing rule M3Fil.k
+2026-12-22 16:34:18 -0600: Memory Usage (688800K) : Executing rule M4Fil.h
+2026-12-22 16:34:22 -0600: Memory Usage (688800K) : Executing rule M4Fil.k
+2026-12-22 16:34:27 -0600: Memory Usage (688800K) : Executing rule M5Fil.h
+2026-12-22 16:34:31 -0600: Memory Usage (688800K) : Executing rule M5Fil.k
+2026-12-22 16:34:36 -0600: Memory Usage (688800K) : Computing TopMetal1 area and density...
+2026-12-22 16:34:38 -0600: Memory Usage (688800K) : Executing rule TM1.c
+2026-12-22 16:34:38 -0600: Memory Usage (688800K) : Executing rule TM1.d
+2026-12-22 16:34:38 -0600: Memory Usage (688800K) : Computing TopMetal2 area and density...
+2026-12-22 16:34:40 -0600: Memory Usage (688800K) : Executing rule TM2.c
+2026-12-22 16:34:40 -0600: Memory Usage (688800K) : Executing rule TM2.d
+2026-12-22 16:34:40 -0600: Memory Usage (688800K) : Computing LBE area and density...
+2026-12-22 16:34:40 -0600: Memory Usage (688800K) : Executing rule LBE.i
+2026-12-22 16:34:40 -0600: Memory Usage (688800K) : Executing rule Slt.i_M1
+2026-12-22 16:35:26 -0600: Memory Usage (678716K) : Executing rule Slt.i_M2
+2026-12-22 16:35:43 -0600: Memory Usage (678716K) : Executing rule Slt.i_M3
+2026-12-22 16:35:54 -0600: Memory Usage (678716K) : Executing rule Slt.i_M4
+2026-12-22 16:35:55 -0600: Memory Usage (678716K) : Executing rule Slt.i_M5
+2026-12-22 16:35:56 -0600: Memory Usage (678716K) : Executing rule Slt.i_TM1
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Executing rule Slt.i_TM2
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : ##################################################
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) :                  Density Report                 #
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : ##################################################
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Layer areas and percentages (units: um^2)
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : --------------------------------------------------
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Total Area     = 1225257.06 um^2
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Activ      Area      = 477311.80 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Activ      Density % = 38.96%  [Min = 35.00%,  Max = 55.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : GatPoly    Area      = 300772.45 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : GatPoly    Density % = 24.55%  [Min = 15.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal1     Area      = 450530.31 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal1     Density % = 36.77%  [Min = 35.00%,  Max = 60.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal2     Area      = 447465.76 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal2     Density % = 36.52%  [Min = 35.00%,  Max = 60.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal3     Area      = 463606.79 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal3     Density % = 37.84%  [Min = 35.00%,  Max = 60.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal4     Area      = 453900.49 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal4     Density % = 37.05%  [Min = 35.00%,  Max = 60.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal5     Area      = 444876.54 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : Metal5     Density % = 36.31%  [Min = 35.00%,  Max = 60.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : TopMetal1  Area      = 468290.42 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : TopMetal1  Density % = 38.22%  [Min = 25.00%,  Max = 70.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : TopMetal2  Area      = 561800.00 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : TopMetal2  Density % = 45.85%  [Min = 25.00%,  Max = 70.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : LBE        Area      =  0.00 µm²
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : LBE        Density % =  0.00%  [Max = 20.00%]
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : 
+2026-12-22 16:35:57 -0600: Memory Usage (675388K) : KLayout DRC run for density table completed in 314.27 seconds

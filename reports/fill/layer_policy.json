@@ -1,0 +1,28 @@
+{
+  "tech": "ihp-sg13g2",
+  "tech_data_sha256": "14e9585db8d4187ca35f854ea5874f3aace975fa4ad06ff403dd967ee41c1e02",
+  "lyp_sha256": "c9fd698498f3f798c2d3dc40f1aa0e0fcf646bd0a6e9e7522a008200487d5222",
+  "allowed_pairs": 127,
+  "macro": {
+    "path": "gds/tt_um_polloxddd_omega.gds",
+    "sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+    "layer_pairs_used": 25,
+    "disallowed": []
+  },
+  "study": {
+    "path": "study/omega_fill_study.oas",
+    "sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+    "layer_pairs_used": 34,
+    "disallowed": [
+      "1/22",
+      "10/22",
+      "126/22",
+      "134/22",
+      "30/22",
+      "5/22",
+      "50/22",
+      "67/22",
+      "8/22"
+    ]
+  }
+}

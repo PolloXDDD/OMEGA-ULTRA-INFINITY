@@ -2,7 +2,11 @@
 
 Macro experimental para Tiny Tapeout en IHP SG13G2 de 130 nm. La interfaz externa es digital y la red pasiva está integrada en las máscaras del chip.
 
-**Avance publicado.** La revisión de 16 vías de inyección pasó el DRC principal de IHP y el LVS de puertos estrictos. La macro previa al relleno presenta [nueve mínimos de densidad](reports/physical/density_status.log). Se ha generado una [copia de estudio separada](study/omega_fill_study.oas) que agrega nueve máscaras de relleno. La [comparación de las figuras originales](reports/fill/masks.json) confirma que la malla y los conductores no cambiaron. Las comprobaciones de esa copia siguen en curso. El diseño todavía no tiene autorización de fabricación ni mediciones en silicio.
+**Estado de la macro.** Pasaron el DRC principal, el LVS de puertos estrictos y las diez comprobaciones de Tiny Tapeout en [local](reports/tiny/results.md) y en [GitHub](reports/actions/51183281286/results.md). Se verificaron un millón de uniones físicas y mil caminos hasta registros distintos. No se ha fabricado ni medido en silicio.
+
+**Densidad.** La macro previa al relleno presenta [nueve mínimos incumplidos](reports/physical/density_status.log). La [copia de estudio](study/README.md) pasó el análisis local con [cero marcadores](reports/fill/density_status.log). Sus nueve capas de relleno están [excluidas por Tiny Tapeout](reports/fill/layer_policy.json). Se requiere repetir la verificación en el chip completo.
+
+[Informe técnico en PDF](output/pdf/OMEGA_ULTRA_INFINITY.pdf) · [Resultados verificables](reports/validation.json) · [Manifiesto](SHA256SUMS)
 
 [Descargar GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Visor interactivo descargable](figures/omega.html) · [Modelo 3D completo](figures/grid_1000x1000.glb)
 
@@ -21,7 +25,9 @@ La matriz ocupa 599,72 × 629,67 µm. La plantilla original de 1 × 2 no admite 
 
 ## Circuit-SAT
 
-Los 21 bancos capturan 1.000 entradas. Dos páginas permiten comprobar una asignación de hasta 2.000 variables. Un fallo del candidato deja el resultado indeterminado. Solo el modo exhaustivo, limitado a 12 variables y 64 instrucciones, puede devolver UNSAT. La malla es una sola red eléctrica y sus lecturas pueden estar muy correlacionadas.
+Los 21 bancos capturan 1.000 entradas. Dos páginas permiten comprobar una asignación de hasta 2.000 variables. Un fallo del candidato deja el resultado indeterminado. Solo el modo exhaustivo, limitado a 12 variables y 64 instrucciones, puede devolver UNSAT. La malla es una sola red eléctrica. En las simulaciones, las mil lecturas estabilizadas coincidieron para cada nivel de excitación. No hay evidencia de una aceleración de Circuit-SAT por la malla.
+
+El [barrido sobre las conexiones extraídas](reports/logic/acquisition.json) verificó 64.000 lecturas por los pines digitales, cubriendo las cuatro combinaciones de nivel y pulso para cada una de las 16 esperas.
 
 En la [prueba de límites](reports/logic/bounds.json), el RTL verificó un testigo completo de 2.000 bits en un programa de 76.492 instrucciones. Las dos búsquedas exhaustivas de 4.096 asignaciones alcanzaron 266.240 ciclos cada una.
 

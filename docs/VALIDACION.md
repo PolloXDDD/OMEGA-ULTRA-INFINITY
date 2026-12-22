@@ -25,6 +25,28 @@ Los [controles negativos](../reports/negative_controls.json) emplean copias temp
 
 **Antena.** El estimador de OpenROAD señaló 694 redes en el abstracto. Usa una razón límite de 200 sin reconocer toda la difusión física y notificó una razón máxima de 1083,99. La [revisión de los puntos de conexión](../reports/physical/antenna_review.json) relacionó 396 con el receptor, 295 con el excitador de una red y 3 con protección de entrada. La menor difusión de salida medida fue 0,6772 µm². Este análisis explica la discrepancia. La comprobación que cuenta las uniones y la geometría completa es la regla específica de antena del PDK.
 
+La [primera base de antena](../reports/physical/antenna.lyrdb) contiene 31 categorías y cero marcadores. El proceso que la generó devolvió un código de error tras ejecutar Ant.i. La base se pudo leer íntegramente. El estado de la repetición se documenta por separado.
+
+### Reglas del bloque y estudio de relleno
+
+El [DRC principal](../reports/physical/drc.lyrdb) de IHP dejó cero marcadores en 560 categorías. Tiene su propia base de resultados, separada de los informes de antena, de reglas adicionales y de densidad. El [precheck de Tiny Tapeout](../reports/actions/51183281286/results.md) pasó diez comprobaciones, entre ellas el DRC de SG13G2, el contorno, los pines, las capas y la interfaz Verilog. Se conservan el [archivo ZIP original del precheck](../reports/actions/51183281286/precheck_reports.zip) y [su identidad](../reports/actions/51183281286/summary.json).
+
+La macro previa al relleno presenta [nueve marcadores globales de densidad](../reports/physical/density_status.log). El [estudio local](../study/omega_fill_study.oas) sustituye en las macros generadoras el interior del anillo de sellado por el contorno del bloque reducido 3,2 µm por lado. Las separaciones de relleno usadas en M1 a M5 son 1,20, 0,61, 0,75, 1,10 y 0,85 µm. La primera separación de Metal2 ensayada fue 0,75 µm y dio 34,24 %. La tabla compara los resultados de los dos juegos de máscaras con los mismos decks de IHP.
+
+| Capa | Macro sin relleno | Estudio local | Intervalo del PDK |
+|---|---:|---:|---:|
+| Activa | 22,65 % | 38,96 % | 35 a 55 % |
+| Polisilicio | 14,68 % | 24,55 % | 15 % mínimo |
+| Metal1 | 17,90 % | 36,77 % | 35 a 60 % |
+| Metal2 | 7,47 % | 36,52 % | 35 a 60 % |
+| Metal3 | 11,49 % | 37,84 % | 35 a 60 % |
+| Metal4 | 14,18 % | 37,05 % | 35 a 60 % |
+| Metal5 | 18,07 % | 36,31 % | 35 a 60 % |
+| TopMetal1 | 5,56 % | 38,22 % | 25 a 70 % |
+| TopMetal2 | 0,00 % | 45,85 % | 25 a 70 % |
+
+El [análisis de densidad del estudio](../reports/fill/density.log) dio cero marcadores. Se comprobó la [identidad de las figuras originales](../reports/fill/masks.json) y la [lista de capas de la lanzadera](../reports/fill/layer_policy.json). Los nueve pares de tipo 22 añadidos al estudio están excluidos de la entrega del bloque. El GDSII de la carpeta gds permanece sin ese relleno. La comprobación de densidad en el chip completo, con sus vecinos y distribución final de energía, queda pendiente.
+
 ## 2. Red eléctrica y receptores
 
 El [inventario de modelos](../reports/pdk.json) fija las entradas de dos revisiones públicas. La geometría y los decks de fabricación se tomaron de la versión que usa Tiny Tapeout para SG13G2. La revisión eléctrica suministra ITF mínimo, típico y máximo y actualiza las uniones de protección de ngspice. Las bibliotecas GDS, CDL, SPICE y la carpeta de fuentes PSP103 comparadas son idénticas entre las dos. El archivo de modelos de diodo cambia, incluida la parametrización para convergencia. Sustituir la versión de modelos modifica el experimento.
@@ -93,6 +115,8 @@ Se usó el mismo SPEF típico con tres archivos Liberty. Los 16 extremos sin res
 | [Equivalencia estructural](../reports/logic/cones.json) | 11.998 destinos comparados entre síntesis y enrutado. Coinciden datos, reloj y reset de 3.984 registros y 46 bits de salida. |
 | [Controlador AIGER](../reports/logic/host_route.json) | 3.620 comparaciones de verdad del compilador y 23 transacciones por nivel de simulación. Se aplicaron los niveles estabilizados de las simulaciones eléctricas. |
 | [Circuito extraído](../reports/logic/lvs_results.json) | 24.868 instancias enlazadas a modelos sin retardo. Se activaron todas las salidas de los 21 bancos. Tres SAT, un UNSAT y dos resultados indeterminados en 17.488 ciclos. |
+
+El [barrido por los pines](../reports/logic/acquisition.json) del modelo de celdas extraído recorrió los 16 códigos de espera y los cuatro pares de nivel e inversión. En 78.241 ciclos tras el reset se leyeron 64.000 bits. Las 64 adquisiciones devolvieron dos palabras distintas, todo unos y todo ceros, sin discrepancias respecto al nivel ordenado. Esta comprobación observa el byte de salida. La respuesta eléctrica distribuida se estima en el estudio de ngspice.
 
 Los ensayos de puerta emplean modelos digitales de IHP con las entradas de las comprobaciones temporales vinculadas a la señal sin retardo para Icarus. La prueba extraída deduce la conectividad de los receptores del netlist SPICE de KLayout. El valor lógico se propaga mediante celdas digitales. Los tiempos eléctricos se analizaron por separado.
 
