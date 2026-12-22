@@ -33,6 +33,8 @@ jobs:
           export PDK_ROOT="$PWD/pdk"
           mkdir -p build
           bash sim/run.sh rtl | tee build/rtl.log
+          python3 sim/bounds.py | tee build/bounds.log
+          cmp build/bounds/bounds.json reports/logic/bounds.json
           yosys -c phys/synth.tcl | tee build/synth.log
           bash sim/run.sh synth | tee build/mapped.log
           gzip -dc checkpoints/route.v.gz >build/route.v
@@ -44,7 +46,7 @@ jobs:
           cp build/route.v build/graph/route.v
           bash phys/cones.sh build/cones.json build/graph
           bash sim/extracted.sh | tee build/extracted.log
-          grep -h '^PASS' build/{rtl,mapped,routed,extracted}.log >>"$GITHUB_STEP_SUMMARY"
+          grep -h '^PASS' build/{rtl,bounds,mapped,routed,extracted}.log >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-sg13g2-synthesis
@@ -54,6 +56,7 @@ jobs:
             build/*.log
             build/*.compile
             build/full.json
+            build/bounds/bounds.json
             build/quick.json
             build/cones.json
             build/extracted/*.json

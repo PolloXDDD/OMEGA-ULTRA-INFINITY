@@ -1,0 +1,45 @@
+{
+  "testbench": "sim/tb.sv + rtl/omega_core.v",
+  "vector_sha256": "aae4c69cb4232af995196cf9a6e45a1bfa1e004441610a88d7477d72fe2c60fa",
+  "packets": 155635,
+  "cycles": 688115,
+  "results": [
+    {
+      "name": "parity and its complement",
+      "variables": 12,
+      "tokens": 64,
+      "trials": 4096,
+      "cycles_after_finish": 266240,
+      "expected": "UNSAT",
+      "verified_witness_bits": 0
+    },
+    {
+      "name": "only the last trial satisfies",
+      "variables": 12,
+      "tokens": 64,
+      "trials": 4096,
+      "cycles_after_finish": 266240,
+      "expected": "SAT",
+      "verified_witness_bits": 12
+    },
+    {
+      "name": "long stream, 32 live registers and depth 32",
+      "variables": 2000,
+      "tokens": 76492,
+      "trials": 1,
+      "cycles_after_finish": 0,
+      "expected": "SAT",
+      "verified_witness_bits": 2000
+    },
+    {
+      "name": "same program, one changed bit",
+      "variables": 2000,
+      "tokens": 76492,
+      "trials": 1,
+      "cycles_after_finish": 0,
+      "expected": "INDETERMINATE",
+      "verified_witness_bits": 0
+    }
+  ],
+  "passed": true
+}

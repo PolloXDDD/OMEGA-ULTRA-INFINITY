@@ -5,12 +5,15 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source
+.PHONY: help test bounds restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source
 help:
-	@echo "make test | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
+	@echo "make test | bounds | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
 test:
 	bash sim/run.sh rtl
+bounds:
+	python3 sim/bounds.py
+	cmp reports/logic/bounds.json build/bounds/bounds.json
 restore:
 	mkdir -p build
 	for f in core.v route.v route.def route.spef route.odb; do gzip -dc checkpoints/$$f.gz >build/$$f; done
