@@ -1,0 +1,13 @@
+# Core constraint budget in ns and pF, synchronous interface at 1 MHz.
+create_clock -name clk -period 1000.0 [get_ports clk]
+set_clock_uncertainty -setup 1.0 [get_clocks clk]
+set_clock_uncertainty -hold 0.05 [get_clocks clk]
+set_input_delay -clock clk -min 2.0 [all_inputs -no_clock]
+set_input_delay -clock clk -max 20.0 [all_inputs -no_clock]
+set_output_delay -clock clk -max 10.0 [all_outputs]
+set_output_delay -clock clk -min -0.2 [all_outputs]
+set_input_transition 0.25 [all_inputs]
+set_load 0.025 [all_outputs]
+set_load 0.045 [get_ports {bank_en[*]}]
+set_load 0.035 [get_ports excite]
+set_max_fanout 8 [current_design]

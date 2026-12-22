@@ -1,0 +1,77 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Found 41 unannotated drivers.
+ clkload0/X
+ clkload1/X
+ clkload10/Y
+ clkload11/Y
+ clkload12/Y
+ clkload13/Y
+ clkload14/Y
+ clkload15/Y
+ clkload16/Y
+ clkload17/Y
+ clkload18/Y
+ clkload19/Y
+ clkload2/X
+ clkload20/Y
+ clkload21/Y
+ clkload22/Y
+ clkload23/Y
+ clkload24/Y
+ clkload25/Y
+ clkload26/Y
+ clkload27/Y
+ clkload28/Y
+ clkload29/Y
+ clkload3/X
+ clkload30/Y
+ clkload31/Y
+ clkload32/Y
+ clkload33/Y
+ clkload34/Y
+ clkload35/Y
+ clkload36/Y
+ clkload37/Y
+ clkload38/Y
+ clkload39/Y
+ clkload4/X
+ clkload40/Y
+ clkload5/X
+ clkload6/X
+ clkload7/Y
+ clkload8/Y
+ clkload9/X
+Found 0 partially unannotated drivers.
+Startpoint: sense_n[612] (input port clocked by clk)
+Endpoint: _29507_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+ 100.00000  100.00000 ^ input external delay
+   0.00000  100.00000 ^ sense_n[612] (in)
+   0.53230  100.53230 ^ wire2848/X (sg13g2_buf_2)
+   0.01928  100.55157 ^ _29507_/D (sg13g2_dfrbpq_1)
+            100.55157   data arrival time
+
+1000.00000 1000.00000   clock clk (rise edge)
+   0.80793 1000.80798   clock network delay (propagated)
+  -1.00000  999.80798   clock uncertainty
+   0.00000  999.80798   clock reconvergence pessimism
+            999.80798 ^ _29507_/CLK (sg13g2_dfrbpq_1)
+  -0.17217  999.63586   library setup time
+            999.63586   data required time
+---------------------------------------------------------------
+            999.63586   data required time
+           -100.55157   data arrival time
+---------------------------------------------------------------
+            899.08429   slack (MET)
+
+

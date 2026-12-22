@@ -1,0 +1,1749 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+[TCL: yosys -import] Command name collision: found pre-existing command `cd' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `eval' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `exec' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `read' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `trace' -> skip.
+
+1. Executing Liberty frontend: /workspace/deps/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib
+Imported 84 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: rtl/omega_core.v
+Parsing SystemVerilog input from `rtl/omega_core.v' to AST representation.
+Generating RTLIL representation for module `\omega_core'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \omega_core
+
+3.2. Analyzing design hierarchy..
+Top module:  \omega_core
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \omega_core
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \omega_core
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$503 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$490 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$477 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$464 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$451 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$438 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$425 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$412 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$399 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$386 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$373 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$360 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$347 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$334 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$321 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$308 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$295 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$282 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$269 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$256 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:49$243 in module omega_core.
+Marked 23 switch rules as full_case in process $proc$rtl/omega_core.v:100$129 in module omega_core.
+Marked 1 switch rules as full_case in process $proc$rtl/omega_core.v:90$114 in module omega_core.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 10 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~71 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$503'.
+     1/1: $0\page0[999:960]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$490'.
+     1/1: $0\page0[959:912]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$477'.
+     1/1: $0\page0[911:864]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$464'.
+     1/1: $0\page0[863:816]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$451'.
+     1/1: $0\page0[815:768]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$438'.
+     1/1: $0\page0[767:720]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$425'.
+     1/1: $0\page0[719:672]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$412'.
+     1/1: $0\page0[671:624]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$399'.
+     1/1: $0\page0[623:576]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$386'.
+     1/1: $0\page0[575:528]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$373'.
+     1/1: $0\page0[527:480]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$360'.
+     1/1: $0\page0[479:432]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$347'.
+     1/1: $0\page0[431:384]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$334'.
+     1/1: $0\page0[383:336]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$321'.
+     1/1: $0\page0[335:288]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$308'.
+     1/1: $0\page0[287:240]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$295'.
+     1/1: $0\page0[239:192]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$282'.
+     1/1: $0\page0[191:144]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$269'.
+     1/1: $0\page0[143:96]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$256'.
+     1/1: $0\page0[95:48]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:49$243'.
+     1/1: $0\page0[47:0]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+     1/55: $13$lookahead\written$128[31:0]$241
+     2/55: $12$lookahead\written$128[31:0]$239
+     3/55: $11$lookahead\written$128[31:0]$238
+     4/55: $10$lookahead\written$128[31:0]$214
+     5/55: $9$lookahead\written$128[31:0]$185
+     6/55: $8$lookahead\written$128[31:0]$183
+     7/55: $7$lookahead\written$128[31:0]$182
+     8/55: $0\stack[31:0] [31:1]
+     9/55: $6$bitselwrite$pos$rtl/omega_core.v:114$3[4:0]$163
+    10/55: $6$lookahead\scratch$127[31:0]$164
+    11/55: $6$bitselwrite$pos$rtl/omega_core.v:114$2[4:0]$162
+    12/55: $0\stack[31:0] [0]
+    13/55: $6$lookahead\written$128[31:0]$165
+    14/55: $5$lookahead\scratch$127[31:0]$159
+    15/55: $5$bitselwrite$pos$rtl/omega_core.v:114$3[4:0]$158
+    16/55: $5$bitselwrite$pos$rtl/omega_core.v:114$2[4:0]$157
+    17/55: $4$lookahead\written$128[31:0]$154
+    18/55: $4$lookahead\scratch$127[31:0]$153
+    19/55: $4$bitselwrite$pos$rtl/omega_core.v:114$3[4:0]$152
+    20/55: $4$bitselwrite$pos$rtl/omega_core.v:114$2[4:0]$151
+    21/55: $3$lookahead\written$128[31:0]$148
+    22/55: $3$lookahead\scratch$127[31:0]$147
+    23/55: $3$bitselwrite$pos$rtl/omega_core.v:114$3[4:0]$146
+    24/55: $3$bitselwrite$pos$rtl/omega_core.v:114$2[4:0]$145
+    25/55: $2$lookahead\written$128[31:0]$144
+    26/55: $2$lookahead\scratch$127[31:0]$143
+    27/55: $2$bitselwrite$pos$rtl/omega_core.v:114$3[4:0]$142
+    28/55: $2$bitselwrite$pos$rtl/omega_core.v:114$2[4:0]$141
+    29/55: $1$lookahead\written$128[31:0]$140
+    30/55: $1$lookahead\scratch$127[31:0]$139
+    31/55: $1$bitselwrite$pos$rtl/omega_core.v:114$3[4:0]$138
+    32/55: $1$bitselwrite$pos$rtl/omega_core.v:114$2[4:0]$137
+    33/55: $0\depth[5:0]
+    34/55: $5$lookahead\written$128[31:0]$160
+    35/55: $0\last_trial[11:0]
+    36/55: $0\trial[11:0]
+    37/55: $0\nvars[10:0]
+    38/55: $0\pc[6:0]
+    39/55: $0\length[6:0]
+    40/55: $0\bank[4:0]
+    41/55: $0\wait_left[3:0]
+    42/55: $0\wait_code[3:0]
+    43/55: $0\mix[0:0]
+    44/55: $0\pulse[0:0]
+    45/55: $0\baseline[0:0]
+    46/55: $0\byte_count[6:0]
+    47/55: $0\valid1[0:0]
+    48/55: $0\valid0[0:0]
+    49/55: $0\read_data[0:0]
+    50/55: $0\fault[0:0]
+    51/55: $0\done[0:0]
+    52/55: $0\result[1:0]
+    53/55: $0\state[2:0]
+    54/55: $0\excite[0:0]
+    55/55: $0\bank_en[20:0]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:90$114'.
+     1/3: $1$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$126
+     2/3: $1$memwr$\tape$rtl/omega_core.v:92$15_DATA[11:0]$125
+     3/3: $1$memwr$\tape$rtl/omega_core.v:92$15_ADDR[5:0]$124
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:56$37'.
+     1/1: $0\page1[999:0]
+Creating decoders for process `\omega_core.$proc$rtl/omega_core.v:43$36'.
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\omega_core.\page0 [999:960]' using process `\omega_core.$proc$rtl/omega_core.v:49$503'.
+  created $dff cell `$procdff$1911' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [959:912]' using process `\omega_core.$proc$rtl/omega_core.v:49$490'.
+  created $dff cell `$procdff$1912' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [911:864]' using process `\omega_core.$proc$rtl/omega_core.v:49$477'.
+  created $dff cell `$procdff$1913' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [863:816]' using process `\omega_core.$proc$rtl/omega_core.v:49$464'.
+  created $dff cell `$procdff$1914' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [815:768]' using process `\omega_core.$proc$rtl/omega_core.v:49$451'.
+  created $dff cell `$procdff$1915' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [767:720]' using process `\omega_core.$proc$rtl/omega_core.v:49$438'.
+  created $dff cell `$procdff$1916' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [719:672]' using process `\omega_core.$proc$rtl/omega_core.v:49$425'.
+  created $dff cell `$procdff$1917' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [671:624]' using process `\omega_core.$proc$rtl/omega_core.v:49$412'.
+  created $dff cell `$procdff$1918' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [623:576]' using process `\omega_core.$proc$rtl/omega_core.v:49$399'.
+  created $dff cell `$procdff$1919' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [575:528]' using process `\omega_core.$proc$rtl/omega_core.v:49$386'.
+  created $dff cell `$procdff$1920' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [527:480]' using process `\omega_core.$proc$rtl/omega_core.v:49$373'.
+  created $dff cell `$procdff$1921' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [479:432]' using process `\omega_core.$proc$rtl/omega_core.v:49$360'.
+  created $dff cell `$procdff$1922' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [431:384]' using process `\omega_core.$proc$rtl/omega_core.v:49$347'.
+  created $dff cell `$procdff$1923' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [383:336]' using process `\omega_core.$proc$rtl/omega_core.v:49$334'.
+  created $dff cell `$procdff$1924' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [335:288]' using process `\omega_core.$proc$rtl/omega_core.v:49$321'.
+  created $dff cell `$procdff$1925' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [287:240]' using process `\omega_core.$proc$rtl/omega_core.v:49$308'.
+  created $dff cell `$procdff$1926' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [239:192]' using process `\omega_core.$proc$rtl/omega_core.v:49$295'.
+  created $dff cell `$procdff$1927' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [191:144]' using process `\omega_core.$proc$rtl/omega_core.v:49$282'.
+  created $dff cell `$procdff$1928' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [143:96]' using process `\omega_core.$proc$rtl/omega_core.v:49$269'.
+  created $dff cell `$procdff$1929' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [95:48]' using process `\omega_core.$proc$rtl/omega_core.v:49$256'.
+  created $dff cell `$procdff$1930' with positive edge clock.
+Creating register for signal `\omega_core.\page0 [47:0]' using process `\omega_core.$proc$rtl/omega_core.v:49$243'.
+  created $dff cell `$procdff$1931' with positive edge clock.
+Creating register for signal `\omega_core.\bank_en' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1932' with positive edge clock.
+Creating register for signal `\omega_core.\excite' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1933' with positive edge clock.
+Creating register for signal `\omega_core.\state' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1934' with positive edge clock.
+Creating register for signal `\omega_core.\result' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1935' with positive edge clock.
+Creating register for signal `\omega_core.\done' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1936' with positive edge clock.
+Creating register for signal `\omega_core.\fault' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1937' with positive edge clock.
+Creating register for signal `\omega_core.\read_data' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1938' with positive edge clock.
+Creating register for signal `\omega_core.\valid0' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1939' with positive edge clock.
+Creating register for signal `\omega_core.\valid1' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1940' with positive edge clock.
+Creating register for signal `\omega_core.\byte_count' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1941' with positive edge clock.
+Creating register for signal `\omega_core.\baseline' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1942' with positive edge clock.
+Creating register for signal `\omega_core.\pulse' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1943' with positive edge clock.
+Creating register for signal `\omega_core.\mix' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1944' with positive edge clock.
+Creating register for signal `\omega_core.\wait_code' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1945' with positive edge clock.
+Creating register for signal `\omega_core.\wait_left' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1946' with positive edge clock.
+Creating register for signal `\omega_core.\bank' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1947' with positive edge clock.
+Creating register for signal `\omega_core.\length' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1948' with positive edge clock.
+Creating register for signal `\omega_core.\pc' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1949' with positive edge clock.
+Creating register for signal `\omega_core.\nvars' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1950' with positive edge clock.
+Creating register for signal `\omega_core.\trial' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1951' with positive edge clock.
+Creating register for signal `\omega_core.\last_trial' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1952' with positive edge clock.
+Creating register for signal `\omega_core.\stack' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1953' with positive edge clock.
+Creating register for signal `\omega_core.\scratch' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1954' with positive edge clock.
+Creating register for signal `\omega_core.\written' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1955' with positive edge clock.
+Creating register for signal `\omega_core.\depth' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1956' with positive edge clock.
+Creating register for signal `\omega_core.$bitselwrite$pos$rtl/omega_core.v:114$2' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1957' with positive edge clock.
+Creating register for signal `\omega_core.$bitselwrite$pos$rtl/omega_core.v:114$3' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1958' with positive edge clock.
+Creating register for signal `\omega_core.$lookahead\scratch$127' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1959' with positive edge clock.
+Creating register for signal `\omega_core.$lookahead\written$128' using process `\omega_core.$proc$rtl/omega_core.v:100$129'.
+  created $dff cell `$procdff$1960' with positive edge clock.
+Creating register for signal `\omega_core.$memwr$\tape$rtl/omega_core.v:92$15_ADDR' using process `\omega_core.$proc$rtl/omega_core.v:90$114'.
+  created $dff cell `$procdff$1961' with positive edge clock.
+Creating register for signal `\omega_core.$memwr$\tape$rtl/omega_core.v:92$15_DATA' using process `\omega_core.$proc$rtl/omega_core.v:90$114'.
+  created $dff cell `$procdff$1962' with positive edge clock.
+Creating register for signal `\omega_core.$memwr$\tape$rtl/omega_core.v:92$15_EN' using process `\omega_core.$proc$rtl/omega_core.v:90$114'.
+  created $dff cell `$procdff$1963' with positive edge clock.
+Creating register for signal `\omega_core.\page1' using process `\omega_core.$proc$rtl/omega_core.v:56$37'.
+  created $dff cell `$procdff$1964' with positive edge clock.
+Creating register for signal `\omega_core.\sense_ff' using process `\omega_core.$proc$rtl/omega_core.v:43$36'.
+  created $dff cell `$procdff$1965' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$503'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$503'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$490'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$490'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$477'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$477'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$464'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$464'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$451'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$451'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$438'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$438'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$425'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$425'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$412'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$412'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$399'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$399'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$386'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$386'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$373'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$373'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$360'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$360'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$347'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$347'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$334'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$334'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$321'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$321'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$308'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$308'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$295'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$295'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$282'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$282'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$269'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$269'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$256'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$256'.
+Found and cleaned up 2 empty switches in `\omega_core.$proc$rtl/omega_core.v:49$243'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:49$243'.
+Found and cleaned up 27 empty switches in `\omega_core.$proc$rtl/omega_core.v:100$129'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:100$129'.
+Found and cleaned up 1 empty switch in `\omega_core.$proc$rtl/omega_core.v:90$114'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:90$114'.
+Found and cleaned up 1 empty switch in `\omega_core.$proc$rtl/omega_core.v:56$37'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:56$37'.
+Removing empty process `omega_core.$proc$rtl/omega_core.v:43$36'.
+Cleaned up 71 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~102 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 50 unused cells and 516 unused wires.
+<suppressed ~51 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module omega_core...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~906 debug messages>
+Removed a total of 302 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1056.
+    dead port 1/2 on $mux $procmux$1059.
+    dead port 2/2 on $mux $procmux$1061.
+    dead port 1/2 on $mux $procmux$1064.
+    dead port 1/2 on $mux $procmux$626.
+    dead port 1/2 on $mux $procmux$629.
+    dead port 2/2 on $mux $procmux$631.
+    dead port 1/2 on $mux $procmux$634.
+    dead port 1/2 on $mux $procmux$637.
+    dead port 1/2 on $mux $procmux$644.
+    dead port 2/2 on $mux $procmux$646.
+    dead port 1/2 on $mux $procmux$649.
+    dead port 1/2 on $mux $procmux$652.
+    dead port 2/2 on $mux $procmux$658.
+    dead port 1/2 on $mux $procmux$661.
+    dead port 1/2 on $mux $procmux$664.
+    dead port 2/2 on $mux $procmux$678.
+    dead port 2/2 on $mux $procmux$680.
+    dead port 2/2 on $mux $procmux$682.
+    dead port 1/2 on $mux $procmux$685.
+    dead port 1/2 on $mux $procmux$688.
+    dead port 2/2 on $mux $procmux$701.
+    dead port 2/2 on $mux $procmux$703.
+    dead port 1/2 on $mux $procmux$706.
+    dead port 1/2 on $mux $procmux$709.
+    dead port 2/2 on $mux $procmux$721.
+    dead port 1/2 on $mux $procmux$724.
+    dead port 1/2 on $mux $procmux$727.
+    dead port 1/2 on $mux $procmux$734.
+    dead port 1/2 on $mux $procmux$737.
+    dead port 1/2 on $mux $procmux$779.
+    dead port 1/2 on $mux $procmux$782.
+    dead port 1/2 on $mux $procmux$785.
+    dead port 2/2 on $mux $procmux$787.
+    dead port 1/2 on $mux $procmux$790.
+    dead port 1/2 on $mux $procmux$833.
+    dead port 1/2 on $mux $procmux$836.
+    dead port 1/2 on $mux $procmux$839.
+    dead port 2/2 on $mux $procmux$841.
+    dead port 1/2 on $mux $procmux$844.
+    dead port 1/2 on $mux $procmux$851.
+    dead port 1/2 on $mux $procmux$854.
+    dead port 2/2 on $mux $procmux$856.
+    dead port 1/2 on $mux $procmux$859.
+    dead port 1/2 on $mux $procmux$896.
+    dead port 2/2 on $mux $procmux$898.
+    dead port 1/2 on $mux $procmux$901.
+    dead port 1/2 on $mux $procmux$908.
+    dead port 2/2 on $mux $procmux$910.
+    dead port 1/2 on $mux $procmux$913.
+    dead port 2/2 on $mux $procmux$943.
+    dead port 1/2 on $mux $procmux$946.
+    dead port 2/2 on $mux $procmux$952.
+    dead port 1/2 on $mux $procmux$955.
+    dead port 1/2 on $mux $procmux$979.
+    dead port 1/2 on $mux $procmux$985.
+Removed 56 multiplexer ports.
+<suppressed ~57 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+    New ctrl vector for $pmux cell $procmux$1100: { $eq$rtl/omega_core.v:25$21_Y $auto$opt_reduce.cc:137:opt_pmux$1968 $eq$rtl/omega_core.v:25$22_Y $eq$rtl/omega_core.v:25$24_Y $eq$rtl/omega_core.v:109$149_Y }
+    New ctrl vector for $pmux cell $procmux$1523: { $eq$rtl/omega_core.v:25$21_Y $auto$opt_reduce.cc:137:opt_pmux$1970 $eq$rtl/omega_core.v:25$22_Y $eq$rtl/omega_core.v:25$24_Y $eq$rtl/omega_core.v:109$149_Y }
+    New ctrl vector for $pmux cell $procmux$1594: { $eq$rtl/omega_core.v:25$21_Y $auto$opt_reduce.cc:137:opt_pmux$1972 $eq$rtl/omega_core.v:25$22_Y $eq$rtl/omega_core.v:25$24_Y $eq$rtl/omega_core.v:109$149_Y }
+    New ctrl vector for $pmux cell $procmux$1664: { $eq$rtl/omega_core.v:25$21_Y $auto$opt_reduce.cc:137:opt_pmux$1974 $eq$rtl/omega_core.v:25$22_Y $eq$rtl/omega_core.v:25$24_Y $eq$rtl/omega_core.v:109$149_Y }
+    Consolidated identical input bits for $mux cell $procmux$1901:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0]
+      New connections: $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [11:1] = { $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] $0$memwr$\tape$rtl/omega_core.v:92$15_EN[11:0]$117 [0] }
+  Optimizing cells in module \omega_core.
+Performed a total of 6 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 0 unused cells and 362 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~57 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking omega_core.result as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+Found FSM state register omega_core.state.
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\omega_core'.
+  found $dff cell for state register: $procdff$1934
+  root of input selection tree: $0\state[2:0]
+  found reset state: 3'000 (guessed from mux tree)
+  found ctrl input: $logic_or$rtl/omega_core.v:101$136_Y
+  found ctrl input: \eval_step
+  found ctrl input: $eq$rtl/omega_core.v:109$149_Y
+  found ctrl input: $eq$rtl/omega_core.v:25$24_Y
+  found ctrl input: $eq$rtl/omega_core.v:25$22_Y
+  found ctrl input: $eq$rtl/omega_core.v:24$19_Y
+  found ctrl input: $eq$rtl/omega_core.v:24$17_Y
+  found ctrl input: $eq$rtl/omega_core.v:24$16_Y
+  found ctrl input: $eq$rtl/omega_core.v:25$21_Y
+  found state code: 3'000
+  found ctrl input: $ne$rtl/omega_core.v:172$237_Y
+  found ctrl input: \stack [0]
+  found ctrl input: $eq$rtl/omega_core.v:174$240_Y
+  found ctrl input: \accept
+  found ctrl input: $logic_and$rtl/omega_core.v:162$224_Y
+  found ctrl input: $logic_and$rtl/omega_core.v:163$230_Y
+  found state code: 3'110
+  found ctrl input: $eq$rtl/omega_core.v:159$219_Y
+  found state code: 3'001
+  found ctrl input: $eq$rtl/omega_core.v:156$217_Y
+  found state code: 3'011
+  found state code: 3'010
+  found ctrl input: $procmux$1029_CMP
+  found ctrl input: $procmux$1132_CMP
+  found ctrl input: $eq$rtl/omega_core.v:57$40_Y
+  found ctrl input: $eq$rtl/omega_core.v:39$29_Y
+  found ctrl input: $eq$rtl/omega_core.v:52$252_Y
+  found ctrl input: $procmux$1148_CMP
+  found ctrl input: $logic_or$rtl/omega_core.v:142$213_Y
+  found ctrl input: \uio_in [3]
+  found state code: 3'101
+  found state code: 3'100
+  found ctrl input: $logic_or$rtl/omega_core.v:139$201_Y
+  found ctrl input: $logic_or$rtl/omega_core.v:138$195_Y
+  found ctrl input: \sample_start
+  found ctrl input: $ne$rtl/omega_core.v:128$187_Y
+  found ctrl input: $gt$rtl/omega_core.v:126$186_Y
+  found ctrl input: \illegal
+  found ctrl output: $eq$rtl/omega_core.v:24$16_Y
+  found ctrl output: $eq$rtl/omega_core.v:24$17_Y
+  found ctrl output: $eq$rtl/omega_core.v:24$19_Y
+  found ctrl output: $eq$rtl/omega_core.v:25$21_Y
+  found ctrl output: $eq$rtl/omega_core.v:25$22_Y
+  found ctrl output: $eq$rtl/omega_core.v:25$24_Y
+  found ctrl output: $eq$rtl/omega_core.v:109$149_Y
+  ctrl inputs: { $procmux$1148_CMP $procmux$1132_CMP $procmux$1029_CMP $eq$rtl/omega_core.v:52$252_Y $eq$rtl/omega_core.v:174$240_Y $ne$rtl/omega_core.v:172$237_Y $logic_and$rtl/omega_core.v:163$230_Y $logic_and$rtl/omega_core.v:162$224_Y $eq$rtl/omega_core.v:159$219_Y $eq$rtl/omega_core.v:156$217_Y $logic_or$rtl/omega_core.v:142$213_Y $logic_or$rtl/omega_core.v:139$201_Y $logic_or$rtl/omega_core.v:138$195_Y $ne$rtl/omega_core.v:128$187_Y $gt$rtl/omega_core.v:126$186_Y $logic_or$rtl/omega_core.v:101$136_Y $eq$rtl/omega_core.v:57$40_Y $eq$rtl/omega_core.v:39$29_Y \eval_step \illegal \stack [0] \sample_start \accept \uio_in [3] }
+  ctrl outputs: { $eq$rtl/omega_core.v:109$149_Y $0\state[2:0] $eq$rtl/omega_core.v:25$24_Y $eq$rtl/omega_core.v:25$22_Y $eq$rtl/omega_core.v:25$21_Y $eq$rtl/omega_core.v:24$19_Y $eq$rtl/omega_core.v:24$17_Y $eq$rtl/omega_core.v:24$16_Y }
+  transition:      3'000 24'---------------0--0---0- ->      3'000 10'0000001000
+  transition:      3'000 24'0000-----------0000---1- ->      3'000 10'0000001000
+  transition:      3'000 24'1-------------00--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'1-------------10--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'---1---------0-0--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'---1---------1-0--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'---------------0-10--01- ->      3'000 10'0000001000
+  transition:      3'000 24'---------------0-10--11- ->      3'001 10'0001001000
+  transition:      3'000 24'------------0--01-0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'------------1--01-0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'-1---------0---0--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'-1---------1---0--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'--1-------0----0--0---10 ->      3'101 10'0101001000
+  transition:      3'000 24'--1-------0----0--0---11 ->      3'100 10'0100001000
+  transition:      3'000 24'--1-------1----0--0---1- ->      3'000 10'0000001000
+  transition:      3'000 24'---------------0--10---- ->      3'000 10'0000001000
+  transition:      3'000 24'---------------0--11---- ->      3'000 10'0000001000
+  transition:      3'000 24'---------------1-------- ->      3'000 10'0000001000
+  transition:      3'100 24'---------------0--0---0- ->      3'100 10'0100010000
+  transition:      3'100 24'------00-------0--0---1- ->      3'000 10'0000010000
+  transition:      3'100 24'------10-------0--0---1- ->      3'110 10'0110010000
+  transition:      3'100 24'-------1-------0--0---1- ->      3'100 10'0100010000
+  transition:      3'100 24'---------------0--10---- ->      3'100 10'0100010000
+  transition:      3'100 24'---------------0--11---- ->      3'000 10'0000010000
+  transition:      3'100 24'---------------1-------- ->      3'000 10'0000010000
+  transition:      3'010 24'---------0-----0--0----- ->      3'010 10'0010000010
+  transition:      3'010 24'---------1-----0--0----- ->      3'011 10'0011000010
+  transition:      3'010 24'---------------0--10---- ->      3'010 10'0010000010
+  transition:      3'010 24'---------------0--11---- ->      3'000 10'0000000010
+  transition:      3'010 24'---------------1-------- ->      3'000 10'0000000010
+  transition:      3'110 24'----00---------0--0-0--- ->      3'110 10'1110000000
+  transition:      3'110 24'----10---------0--0-0--- ->      3'000 10'1000000000
+  transition:      3'110 24'-----0---------0--0-1--- ->      3'000 10'1000000000
+  transition:      3'110 24'-----1---------0--0----- ->      3'000 10'1000000000
+  transition:      3'110 24'---------------0--10---- ->      3'110 10'1110000000
+  transition:      3'110 24'---------------0--11---- ->      3'000 10'1000000000
+  transition:      3'110 24'---------------1-------- ->      3'000 10'1000000000
+  transition:      3'001 24'---------------0--0----- ->      3'010 10'0010000001
+  transition:      3'001 24'---------------0--10---- ->      3'001 10'0001000001
+  transition:      3'001 24'---------------0--11---- ->      3'000 10'0000000001
+  transition:      3'001 24'---------------1-------- ->      3'000 10'0000000001
+  transition:      3'101 24'---------------0--0---0- ->      3'101 10'0101100000
+  transition:      3'101 24'---------------0--0---1- ->      3'000 10'0000100000
+  transition:      3'101 24'---------------0--10---- ->      3'101 10'0101100000
+  transition:      3'101 24'---------------0--11---- ->      3'000 10'0000100000
+  transition:      3'101 24'---------------1-------- ->      3'000 10'0000100000
+  transition:      3'011 24'--------0------0--0----- ->      3'001 10'0001000100
+  transition:      3'011 24'--------1------0--0----- ->      3'000 10'0000000100
+  transition:      3'011 24'---------------0--10---- ->      3'011 10'0011000100
+  transition:      3'011 24'---------------0--11---- ->      3'000 10'0000000100
+  transition:      3'011 24'---------------1-------- ->      3'000 10'0000000100
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$1975' from module `\omega_core'.
+  Merging pattern 24'---------------0--10---- and 24'---------------0--11---- from group (0 0 10'0000001000).
+  Merging pattern 24'---------------0--11---- and 24'---------------0--10---- from group (0 0 10'0000001000).
+  Merging pattern 24'1-------------00--0---1- and 24'1-------------10--0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'1-------------10--0---1- and 24'1-------------00--0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'---1---------0-0--0---1- and 24'---1---------1-0--0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'---1---------1-0--0---1- and 24'---1---------0-0--0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'------------0--01-0---1- and 24'------------1--01-0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'------------1--01-0---1- and 24'------------0--01-0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'-1---------0---0--0---1- and 24'-1---------1---0--0---1- from group (0 0 10'0000001000).
+  Merging pattern 24'-1---------1---0--0---1- and 24'-1---------0---0--0---1- from group (0 0 10'0000001000).
+  Removing unused input signal $logic_or$rtl/omega_core.v:139$201_Y.
+  Removing unused input signal $logic_or$rtl/omega_core.v:138$195_Y.
+  Removing unused input signal $ne$rtl/omega_core.v:128$187_Y.
+  Removing unused input signal $gt$rtl/omega_core.v:126$186_Y.
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 30 unused cells and 30 unused wires.
+<suppressed ~31 debug messages>
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$1975' from module `\omega_core'.
+  Removing unused output signal $0\state[2:0] [0].
+  Removing unused output signal $0\state[2:0] [1].
+  Removing unused output signal $0\state[2:0] [2].
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$1975' from module `\omega_core' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ------1
+  100 -> -----1-
+  010 -> ----1--
+  110 -> ---1---
+  001 -> --1----
+  101 -> -1-----
+  011 -> 1------
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$1975' from module `omega_core':
+-------------------------------------
+
+  Information on FSM $fsm$\state$1975 (\state):
+
+  Number of input signals:   20
+  Number of output signals:   7
+  Number of state bits:       7
+
+  Input signals:
+    0: \uio_in [3]
+    1: \accept
+    2: \sample_start
+    3: \stack [0]
+    4: \illegal
+    5: \eval_step
+    6: $eq$rtl/omega_core.v:39$29_Y
+    7: $eq$rtl/omega_core.v:57$40_Y
+    8: $logic_or$rtl/omega_core.v:101$136_Y
+    9: $logic_or$rtl/omega_core.v:142$213_Y
+   10: $eq$rtl/omega_core.v:156$217_Y
+   11: $eq$rtl/omega_core.v:159$219_Y
+   12: $logic_and$rtl/omega_core.v:162$224_Y
+   13: $logic_and$rtl/omega_core.v:163$230_Y
+   14: $ne$rtl/omega_core.v:172$237_Y
+   15: $eq$rtl/omega_core.v:174$240_Y
+   16: $eq$rtl/omega_core.v:52$252_Y
+   17: $procmux$1029_CMP
+   18: $procmux$1132_CMP
+   19: $procmux$1148_CMP
+
+  Output signals:
+    0: $eq$rtl/omega_core.v:24$16_Y
+    1: $eq$rtl/omega_core.v:24$17_Y
+    2: $eq$rtl/omega_core.v:24$19_Y
+    3: $eq$rtl/omega_core.v:25$21_Y
+    4: $eq$rtl/omega_core.v:25$22_Y
+    5: $eq$rtl/omega_core.v:25$24_Y
+    6: $eq$rtl/omega_core.v:109$149_Y
+
+  State encoding:
+    0:  7'------1  <RESET STATE>
+    1:  7'-----1-
+    2:  7'----1--
+    3:  7'---1---
+    4:  7'--1----
+    5:  7'-1-----
+    6:  7'1------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 20'-----------0--0---0-   ->     0 7'0001000
+      1:     0 20'-----------0-10--01-   ->     0 7'0001000
+      2:     0 20'0000-------0000---1-   ->     0 7'0001000
+      3:     0 20'-----------01-0---1-   ->     0 7'0001000
+      4:     0 20'--1-------10--0---1-   ->     0 7'0001000
+      5:     0 20'---1-------0--0---1-   ->     0 7'0001000
+      6:     0 20'-1---------0--0---1-   ->     0 7'0001000
+      7:     0 20'1----------0--0---1-   ->     0 7'0001000
+      8:     0 20'-----------0--1-----   ->     0 7'0001000
+      9:     0 20'-----------1--------   ->     0 7'0001000
+     10:     0 20'--1-------00--0---11   ->     1 7'0001000
+     11:     0 20'-----------0-10--11-   ->     4 7'0001000
+     12:     0 20'--1-------00--0---10   ->     5 7'0001000
+     13:     1 20'------00---0--0---1-   ->     0 7'0010000
+     14:     1 20'-----------0--11----   ->     0 7'0010000
+     15:     1 20'-----------1--------   ->     0 7'0010000
+     16:     1 20'-----------0--0---0-   ->     1 7'0010000
+     17:     1 20'-------1---0--0---1-   ->     1 7'0010000
+     18:     1 20'-----------0--10----   ->     1 7'0010000
+     19:     1 20'------10---0--0---1-   ->     3 7'0010000
+     20:     2 20'-----------0--11----   ->     0 7'0000010
+     21:     2 20'-----------1--------   ->     0 7'0000010
+     22:     2 20'-----------0--10----   ->     2 7'0000010
+     23:     2 20'---------0-0--0-----   ->     2 7'0000010
+     24:     2 20'---------1-0--0-----   ->     6 7'0000010
+     25:     3 20'----10-----0--0-0---   ->     0 7'1000000
+     26:     3 20'-----0-----0--0-1---   ->     0 7'1000000
+     27:     3 20'-----------0--11----   ->     0 7'1000000
+     28:     3 20'-----1-----0--0-----   ->     0 7'1000000
+     29:     3 20'-----------1--------   ->     0 7'1000000
+     30:     3 20'----00-----0--0-0---   ->     3 7'1000000
+     31:     3 20'-----------0--10----   ->     3 7'1000000
+     32:     4 20'-----------0--11----   ->     0 7'0000001
+     33:     4 20'-----------1--------   ->     0 7'0000001
+     34:     4 20'-----------0--0-----   ->     2 7'0000001
+     35:     4 20'-----------0--10----   ->     4 7'0000001
+     36:     5 20'-----------0--0---1-   ->     0 7'0100000
+     37:     5 20'-----------0--11----   ->     0 7'0100000
+     38:     5 20'-----------1--------   ->     0 7'0100000
+     39:     5 20'-----------0--0---0-   ->     5 7'0100000
+     40:     5 20'-----------0--10----   ->     5 7'0100000
+     41:     6 20'-----------0--11----   ->     0 7'0000100
+     42:     6 20'--------1--0--0-----   ->     0 7'0000100
+     43:     6 20'-----------1--------   ->     0 7'0000100
+     44:     6 20'--------0--0--0-----   ->     4 7'0000100
+     45:     6 20'-----------0--10----   ->     6 7'0000100
+
+-------------------------------------
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$1975' from module `\omega_core'.
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~8 debug messages>
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~56 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1964 ($dff) from module omega_core (D = \page0, Q = \page1).
+Adding SRST signal on $procdff$1956 ($dff) from module omega_core (D = $procmux$1046_Y, Q = \depth, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$2132 ($sdff) from module omega_core (D = $procmux$1046_Y, Q = \depth).
+Adding SRST signal on $procdff$1955 ($dff) from module omega_core (D = $2$lookahead\written$128[31:0]$144, Q = \written, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$2154 ($sdff) from module omega_core (D = $2$lookahead\written$128[31:0]$144, Q = \written).
+Adding EN signal on $procdff$1954 ($dff) from module omega_core (D = $or$rtl/omega_core.v:0$172_Y, Q = \scratch).
+Adding EN signal on $procdff$1953 ($dff) from module omega_core (D = $procmux$818_Y, Q = \stack [0]).
+Adding EN signal on $procdff$1953 ($dff) from module omega_core (D = $procmux$746_Y, Q = \stack [31:1]).
+Adding SRST signal on $procdff$1952 ($dff) from module omega_core (D = $procmux$1085_Y, Q = \last_trial, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2209 ($sdff) from module omega_core (D = \trial_limit [11:0], Q = \last_trial).
+Adding SRST signal on $procdff$1951 ($dff) from module omega_core (D = $procmux$1156_Y, Q = \trial, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2217 ($sdff) from module omega_core (D = $procmux$1156_Y, Q = \trial).
+Adding SRST signal on $procdff$1950 ($dff) from module omega_core (D = $procmux$1180_Y, Q = \nvars, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2241 ($sdff) from module omega_core (D = { \uio_in [2:0] \ui_in }, Q = \nvars).
+Adding SRST signal on $procdff$1949 ($dff) from module omega_core (D = $procmux$1213_Y, Q = \pc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:266:slice$2249 ($sdff) from module omega_core (D = $procmux$1213_Y, Q = \pc).
+Adding SRST signal on $procdff$1948 ($dff) from module omega_core (D = $procmux$1239_Y, Q = \length, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:266:slice$2271 ($sdff) from module omega_core (D = $procmux$1226_Y, Q = \length).
+Adding SRST signal on $procdff$1947 ($dff) from module omega_core (D = $procmux$1267_Y, Q = \bank, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$2289 ($sdff) from module omega_core (D = $procmux$1251_Y, Q = \bank).
+Adding SRST signal on $procdff$1946 ($dff) from module omega_core (D = $procmux$1284_Y, Q = \wait_left, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$2305 ($sdff) from module omega_core (D = $procmux$1280_Y, Q = \wait_left).
+Adding SRST signal on $procdff$1945 ($dff) from module omega_core (D = $procmux$1311_Y, Q = \wait_code, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$2315 ($sdff) from module omega_core (D = \ui_in [5:2], Q = \wait_code).
+Adding SRST signal on $procdff$1944 ($dff) from module omega_core (D = $procmux$1338_Y, Q = \mix, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2321 ($sdff) from module omega_core (D = \ui_in [0], Q = \mix).
+Adding SRST signal on $procdff$1943 ($dff) from module omega_core (D = $procmux$1365_Y, Q = \pulse, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2327 ($sdff) from module omega_core (D = \ui_in [1], Q = \pulse).
+Adding SRST signal on $procdff$1942 ($dff) from module omega_core (D = $procmux$1394_Y, Q = \baseline, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2333 ($sdff) from module omega_core (D = \ui_in [0], Q = \baseline).
+Adding SRST signal on $procdff$1941 ($dff) from module omega_core (D = $procmux$1429_Y, Q = \byte_count, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:266:slice$2341 ($sdff) from module omega_core (D = $procmux$1414_Y, Q = \byte_count).
+Adding SRST signal on $procdff$1940 ($dff) from module omega_core (D = $procmux$1455_Y, Q = \valid1, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2355 ($sdff) from module omega_core (D = 1'1, Q = \valid1).
+Adding SRST signal on $procdff$1939 ($dff) from module omega_core (D = $procmux$1487_Y, Q = \valid0, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2363 ($sdff) from module omega_core (D = $procmux$1467_Y, Q = \valid0).
+Adding SRST signal on $procdff$1938 ($dff) from module omega_core (D = $procmux$1514_Y, Q = \read_data, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2381 ($sdff) from module omega_core (D = $procmux$1507_Y, Q = \read_data).
+Adding SRST signal on $procdff$1937 ($dff) from module omega_core (D = $procmux$1579_Y, Q = \fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2389 ($sdff) from module omega_core (D = $procmux$1579_Y, Q = \fault).
+Adding SRST signal on $procdff$1936 ($dff) from module omega_core (D = $procmux$1649_Y, Q = \done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2411 ($sdff) from module omega_core (D = $procmux$1649_Y, Q = \done).
+Adding SRST signal on $procdff$1935 ($dff) from module omega_core (D = $procmux$1720_Y, Q = \result, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$2431 ($sdff) from module omega_core (D = $procmux$1720_Y, Q = \result).
+Adding SRST signal on $procdff$1933 ($dff) from module omega_core (D = $procmux$1826_Y, Q = \excite, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2451 ($sdff) from module omega_core (D = $procmux$1807_Y, Q = \excite).
+Adding SRST signal on $procdff$1932 ($dff) from module omega_core (D = $procmux$1895_Y, Q = \bank_en, rval = 21'000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2467 ($sdff) from module omega_core (D = $procmux$1895_Y, Q = \bank_en).
+Adding EN signal on $procdff$1931 ($dff) from module omega_core (D = $0\page0[47:0], Q = \page0 [47:0]).
+Adding EN signal on $procdff$1930 ($dff) from module omega_core (D = $0\page0[95:48], Q = \page0 [95:48]).
+Adding EN signal on $procdff$1929 ($dff) from module omega_core (D = $0\page0[143:96], Q = \page0 [143:96]).
+Adding EN signal on $procdff$1928 ($dff) from module omega_core (D = $0\page0[191:144], Q = \page0 [191:144]).
+Adding EN signal on $procdff$1927 ($dff) from module omega_core (D = $0\page0[239:192], Q = \page0 [239:192]).
+Adding EN signal on $procdff$1926 ($dff) from module omega_core (D = $0\page0[287:240], Q = \page0 [287:240]).
+Adding EN signal on $procdff$1925 ($dff) from module omega_core (D = $0\page0[335:288], Q = \page0 [335:288]).
+Adding EN signal on $procdff$1924 ($dff) from module omega_core (D = $0\page0[383:336], Q = \page0 [383:336]).
+Adding EN signal on $procdff$1923 ($dff) from module omega_core (D = $0\page0[431:384], Q = \page0 [431:384]).
+Adding EN signal on $procdff$1922 ($dff) from module omega_core (D = $0\page0[479:432], Q = \page0 [479:432]).
+Adding EN signal on $procdff$1921 ($dff) from module omega_core (D = $0\page0[527:480], Q = \page0 [527:480]).
+Adding EN signal on $procdff$1920 ($dff) from module omega_core (D = $0\page0[575:528], Q = \page0 [575:528]).
+Adding EN signal on $procdff$1919 ($dff) from module omega_core (D = $0\page0[623:576], Q = \page0 [623:576]).
+Adding EN signal on $procdff$1918 ($dff) from module omega_core (D = $0\page0[671:624], Q = \page0 [671:624]).
+Adding EN signal on $procdff$1917 ($dff) from module omega_core (D = $0\page0[719:672], Q = \page0 [719:672]).
+Adding EN signal on $procdff$1916 ($dff) from module omega_core (D = $0\page0[767:720], Q = \page0 [767:720]).
+Adding EN signal on $procdff$1915 ($dff) from module omega_core (D = $0\page0[815:768], Q = \page0 [815:768]).
+Adding EN signal on $procdff$1914 ($dff) from module omega_core (D = $0\page0[863:816], Q = \page0 [863:816]).
+Adding EN signal on $procdff$1913 ($dff) from module omega_core (D = $0\page0[911:864], Q = \page0 [911:864]).
+Adding EN signal on $procdff$1912 ($dff) from module omega_core (D = $0\page0[959:912], Q = \page0 [959:912]).
+Adding EN signal on $procdff$1911 ($dff) from module omega_core (D = $0\page0[999:960], Q = \page0 [999:960]).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 81 unused cells and 98 unused wires.
+<suppressed ~82 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~31 debug messages>
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~255 debug messages>
+Removed a total of 85 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+4.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.9.23. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2037 ($eq).
+Removed top 1 bits (of 3) from port B of cell omega_core.$eq$rtl/omega_core.v:39$29 ($eq).
+Removed top 1 bits (of 3) from port B of cell omega_core.$eq$rtl/omega_core.v:57$40 ($eq).
+Removed top 1 bits (of 12) from port B of cell omega_core.$lt$rtl/omega_core.v:72$50 ($lt).
+Removed top 30 bits (of 32) from port B of cell omega_core.$lt$rtl/omega_core.v:86$95 ($lt).
+Removed top 12 bits (of 13) from port A of cell omega_core.$shl$rtl/omega_core.v:89$112 ($shl).
+Removed top 12 bits (of 13) from port B of cell omega_core.$sub$rtl/omega_core.v:89$113 ($sub).
+Removed top 1 bits (of 13) from port Y of cell omega_core.$sub$rtl/omega_core.v:89$113 ($sub).
+Removed top 1 bits (of 13) from port A of cell omega_core.$sub$rtl/omega_core.v:89$113 ($sub).
+Converting cell omega_core.$neg$rtl/omega_core.v:0$166 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell omega_core.$neg$rtl/omega_core.v:0$166 ($neg).
+Removed top 31 bits (of 32) from port B of cell omega_core.$gt$rtl/omega_core.v:126$186 ($gt).
+Removed top 24 bits (of 32) from port Y of cell omega_core.$add$rtl/omega_core.v:131$190 ($add).
+Removed top 25 bits (of 32) from mux cell omega_core.$ternary$rtl/omega_core.v:131$191 ($mux).
+Removed top 21 bits (of 32) from port B of cell omega_core.$ge$rtl/omega_core.v:139$196 ($ge).
+Removed top 22 bits (of 32) from port B of cell omega_core.$lt$rtl/omega_core.v:139$197 ($lt).
+Removed top 21 bits (of 32) from port B of cell omega_core.$gt$rtl/omega_core.v:142$202 ($gt).
+Removed top 28 bits (of 32) from port B of cell omega_core.$gt$rtl/omega_core.v:142$203 ($gt).
+Removed top 22 bits (of 32) from port B of cell omega_core.$gt$rtl/omega_core.v:144$210 ($gt).
+Removed top 19 bits (of 21) from port A of cell omega_core.$shl$rtl/omega_core.v:160$221 ($shl).
+Removed top 25 bits (of 32) from port B of cell omega_core.$lt$rtl/omega_core.v:162$223 ($lt).
+Removed top 5 bits (of 6) from port B of cell omega_core.$eq$rtl/omega_core.v:167$234 ($eq).
+Removed top 1 bits (of 2) from mux cell omega_core.$ternary$rtl/omega_core.v:168$236 ($mux).
+Removed top 5 bits (of 6) from port B of cell omega_core.$ne$rtl/omega_core.v:172$237 ($ne).
+Removed top 2 bits (of 3) from port B of cell omega_core.$eq$rtl/omega_core.v:52$252 ($eq).
+Removed top 4 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$258 ($eq).
+Removed top 3 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$271 ($eq).
+Removed top 3 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$284 ($eq).
+Removed top 2 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$297 ($eq).
+Removed top 2 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$310 ($eq).
+Removed top 1 bits (of 2) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2047 ($eq).
+Removed top 2 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$323 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$auto$opt_dff.cc:195:make_patterns_logic$2167 ($ne).
+Removed top 2 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$336 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$349 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$362 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$375 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$388 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$401 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2097 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$414 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$427 ($eq).
+Removed top 1 bits (of 5) from port B of cell omega_core.$eq$rtl/omega_core.v:50$440 ($eq).
+Removed top 1 bits (of 4) from port B of cell omega_core.$auto$opt_dff.cc:195:make_patterns_logic$2139 ($ne).
+Removed top 1 bits (of 3) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2123 ($eq).
+Removed top 1 bits (of 3) from port B of cell omega_core.$auto$opt_dff.cc:195:make_patterns_logic$2458 ($ne).
+Removed top 1 bits (of 3) from port B of cell omega_core.$auto$opt_dff.cc:195:make_patterns_logic$2262 ($ne).
+Removed top 1 bits (of 3) from port B of cell omega_core.$auto$opt_dff.cc:195:make_patterns_logic$2282 ($ne).
+Removed top 1 bits (of 2) from mux cell omega_core.$procmux$1667 ($mux).
+Removed top 1 bits (of 5) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$1993 ($eq).
+Removed top 3 bits (of 4) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2033 ($eq).
+Removed top 8 bits (of 9) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$1997 ($eq).
+Removed top 1 bits (of 4) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2001 ($eq).
+Removed top 2 bits (of 3) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2025 ($eq).
+Removed top 4 bits (of 5) from port B of cell omega_core.$auto$fsm_map.cc:77:implement_pattern_cache$2009 ($eq).
+Removed top 20 bits (of 21) from mux cell omega_core.$procmux$1877 ($mux).
+Removed top 1 bits (of 13) from port Y of cell omega_core.$shl$rtl/omega_core.v:89$112 ($shl).
+Removed top 1 bits (of 8) from port Y of cell omega_core.$add$rtl/omega_core.v:131$190 ($add).
+Removed top 25 bits (of 32) from wire omega_core.$add$rtl/omega_core.v:131$190_Y.
+Removed top 1 bits (of 2) from wire omega_core.$procmux$1667_Y.
+Removed top 20 bits (of 21) from wire omega_core.$procmux$1877_Y.
+Removed top 1 bits (of 13) from wire omega_core.$shl$rtl/omega_core.v:89$112_Y.
+Removed top 25 bits (of 32) from wire omega_core.$ternary$rtl/omega_core.v:131$191_Y.
+Removed top 48 bits (of 2048) from wire omega_core.candidates.
+Removed top 1 bits (of 13) from wire omega_core.trial_limit.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module omega_core:
+  creating $macc model for $add$rtl/omega_core.v:109$150 ($add).
+  creating $macc model for $add$rtl/omega_core.v:111$155 ($add).
+  creating $macc model for $add$rtl/omega_core.v:131$190 ($add).
+  creating $macc model for $add$rtl/omega_core.v:160$220 ($add).
+  creating $macc model for $add$rtl/omega_core.v:162$225 ($add).
+  creating $macc model for $add$rtl/omega_core.v:175$242 ($add).
+  creating $macc model for $neg$rtl/omega_core.v:0$166 ($neg).
+  creating $macc model for $sub$rtl/omega_core.v:115$180 ($sub).
+  creating $macc model for $sub$rtl/omega_core.v:158$218 ($sub).
+  creating $macc model for $sub$rtl/omega_core.v:89$113 ($sub).
+  creating $alu model for $macc $sub$rtl/omega_core.v:89$113.
+  creating $alu model for $macc $sub$rtl/omega_core.v:158$218.
+  creating $alu model for $macc $sub$rtl/omega_core.v:115$180.
+  creating $alu model for $macc $neg$rtl/omega_core.v:0$166.
+  creating $alu model for $macc $add$rtl/omega_core.v:175$242.
+  creating $alu model for $macc $add$rtl/omega_core.v:162$225.
+  creating $alu model for $macc $add$rtl/omega_core.v:160$220.
+  creating $alu model for $macc $add$rtl/omega_core.v:131$190.
+  creating $alu model for $macc $add$rtl/omega_core.v:111$155.
+  creating $alu model for $macc $add$rtl/omega_core.v:109$150.
+  creating $alu model for $ge$rtl/omega_core.v:139$196 ($ge): new $alu
+  creating $alu model for $ge$rtl/omega_core.v:76$55 ($ge): new $alu
+  creating $alu model for $gt$rtl/omega_core.v:126$186 ($gt): new $alu
+  creating $alu model for $gt$rtl/omega_core.v:142$202 ($gt): new $alu
+  creating $alu model for $gt$rtl/omega_core.v:142$203 ($gt): new $alu
+  creating $alu model for $gt$rtl/omega_core.v:144$210 ($gt): new $alu
+  creating $alu model for $le$rtl/omega_core.v:76$56 ($le): new $alu
+  creating $alu model for $lt$rtl/omega_core.v:139$197 ($lt): new $alu
+  creating $alu model for $lt$rtl/omega_core.v:162$223 ($lt): new $alu
+  creating $alu model for $lt$rtl/omega_core.v:72$50 ($lt): new $alu
+  creating $alu model for $lt$rtl/omega_core.v:72$51 ($lt): new $alu
+  creating $alu model for $lt$rtl/omega_core.v:86$95 ($lt): new $alu
+  creating $alu model for $lt$rtl/omega_core.v:87$105 ($lt): new $alu
+  creating $alu model for $eq$rtl/omega_core.v:167$234 ($eq): merged with $sub$rtl/omega_core.v:115$180.
+  creating $alu model for $eq$rtl/omega_core.v:78$58 ($eq): merged with $ge$rtl/omega_core.v:76$55.
+  creating $alu model for $ne$rtl/omega_core.v:172$237 ($ne): merged with $sub$rtl/omega_core.v:115$180.
+  creating $alu cell for $lt$rtl/omega_core.v:87$105: $auto$alumacc.cc:495:replace_alu$2586
+  creating $alu cell for $lt$rtl/omega_core.v:86$95: $auto$alumacc.cc:495:replace_alu$2591
+  creating $alu cell for $lt$rtl/omega_core.v:72$51: $auto$alumacc.cc:495:replace_alu$2596
+  creating $alu cell for $lt$rtl/omega_core.v:72$50: $auto$alumacc.cc:495:replace_alu$2601
+  creating $alu cell for $lt$rtl/omega_core.v:162$223: $auto$alumacc.cc:495:replace_alu$2606
+  creating $alu cell for $lt$rtl/omega_core.v:139$197: $auto$alumacc.cc:495:replace_alu$2611
+  creating $alu cell for $le$rtl/omega_core.v:76$56: $auto$alumacc.cc:495:replace_alu$2616
+  creating $alu cell for $gt$rtl/omega_core.v:144$210: $auto$alumacc.cc:495:replace_alu$2625
+  creating $alu cell for $gt$rtl/omega_core.v:142$203: $auto$alumacc.cc:495:replace_alu$2636
+  creating $alu cell for $gt$rtl/omega_core.v:142$202: $auto$alumacc.cc:495:replace_alu$2647
+  creating $alu cell for $gt$rtl/omega_core.v:126$186: $auto$alumacc.cc:495:replace_alu$2658
+  creating $alu cell for $ge$rtl/omega_core.v:76$55, $eq$rtl/omega_core.v:78$58: $auto$alumacc.cc:495:replace_alu$2669
+  creating $alu cell for $ge$rtl/omega_core.v:139$196: $auto$alumacc.cc:495:replace_alu$2682
+  creating $alu cell for $add$rtl/omega_core.v:109$150: $auto$alumacc.cc:495:replace_alu$2695
+  creating $alu cell for $add$rtl/omega_core.v:111$155: $auto$alumacc.cc:495:replace_alu$2698
+  creating $alu cell for $add$rtl/omega_core.v:131$190: $auto$alumacc.cc:495:replace_alu$2701
+  creating $alu cell for $add$rtl/omega_core.v:160$220: $auto$alumacc.cc:495:replace_alu$2704
+  creating $alu cell for $add$rtl/omega_core.v:162$225: $auto$alumacc.cc:495:replace_alu$2707
+  creating $alu cell for $add$rtl/omega_core.v:175$242: $auto$alumacc.cc:495:replace_alu$2710
+  creating $alu cell for $neg$rtl/omega_core.v:0$166: $auto$alumacc.cc:495:replace_alu$2713
+  creating $alu cell for $sub$rtl/omega_core.v:115$180, $eq$rtl/omega_core.v:167$234, $ne$rtl/omega_core.v:172$237: $auto$alumacc.cc:495:replace_alu$2716
+  creating $alu cell for $sub$rtl/omega_core.v:158$218: $auto$alumacc.cc:495:replace_alu$2723
+  creating $alu cell for $sub$rtl/omega_core.v:89$113: $auto$alumacc.cc:495:replace_alu$2726
+  created 23 $alu and 0 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module omega_core that may be considered for resource sharing.
+  Analyzing resource sharing options for $shl$rtl/omega_core.v:160$221 ($shl):
+    Found 1 activation_patterns using ctrl signal { \state [6] $eq$rtl/omega_core.v:159$219_Y \eval_step }.
+    No candidates found.
+  Analyzing resource sharing options for $memrd$\tape$rtl/omega_core.v:68$46 ($memrd):
+    Found 1 activation_patterns using ctrl signal \state [3].
+    No candidates found.
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~17 debug messages>
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 1 unused cells and 18 unused wires.
+<suppressed ~2 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing omega_core.tape write port 0.
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\tape'[0] in module `\omega_core': no output FF found.
+Checking read port address `\tape'[0] in module `\omega_core': merged address FF to cell.
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~153 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~42 debug messages>
+Removed a total of 14 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 9 unused cells and 149 unused wires.
+<suppressed ~10 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \tape in module \omega_core:
+  created 64 $dff cells and 0 static cells of width 12.
+Extracted addr FF from read port 0 of omega_core.tape: $\tape$rdreg[0]
+  read interface: 1 $dff and 63 $mux cells.
+  write interface: 64 write mux blocks.
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~16 debug messages>
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~109 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+    New ctrl vector for $pmux cell $procmux$1100: { \state [0] \state [3] }
+    New ctrl vector for $pmux cell $procmux$1414: $eq$rtl/omega_core.v:52$252_Y
+    New ctrl vector for $pmux cell $procmux$1523: \state [0]
+    New ctrl vector for $pmux cell $procmux$1594: \state [0]
+    New ctrl vector for $pmux cell $procmux$1664: { \state [0] \state [5] \state [3] }
+    New ctrl vector for $pmux cell $procmux$1835: { \state [0] \state [6] }
+    Consolidated identical input bits for $pmux cell $procmux$1866:
+      Old ports: A=21'000000000000000000000, B={ 62'00000000000000000000000000000000000000000000000000000000000000 \sample_start 63'000000000000000000000000000000000000000000000000000000000000000 }, Y=$procmux$1866_Y
+      New ports: A=1'0, B={ 2'00 \sample_start 3'000 }, Y=$procmux$1866_Y [0]
+      New connections: $procmux$1866_Y [20:1] = 20'00000000000000000000
+    New ctrl vector for $pmux cell $procmux$1866: $eq$rtl/omega_core.v:39$29_Y
+  Optimizing cells in module \omega_core.
+Performed a total of 8 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$1550 in front of them:
+        $procmux$1548
+        $procmux$1553
+        $procmux$1557
+        $procmux$1565
+
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$1620 in front of them:
+        $procmux$1618
+        $procmux$1623
+        $procmux$1627
+        $procmux$1635
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$2200 ($dffe) from module omega_core (D = \stack [30], Q = \stack [31], rval = 1'0).
+Adding SRST signal on $\tape$rdreg[0] ($dff) from module omega_core (D = $auto$rtlil.cc:2914:Mux$2732, Q = $\tape$rdreg[0]$q, rval = 6'000000).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 1 unused cells and 143 unused wires.
+<suppressed ~2 debug messages>
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~3 debug messages>
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+    New ctrl vector for $pmux cell $procmux$1550: { $procmux$1148_CMP $eq$rtl/omega_core.v:39$29_Y $auto$opt_reduce.cc:137:opt_pmux$3576 }
+    New ctrl vector for $pmux cell $procmux$1620: { $procmux$1148_CMP $eq$rtl/omega_core.v:39$29_Y $auto$opt_reduce.cc:137:opt_pmux$3578 }
+  Optimizing cells in module \omega_core.
+Performed a total of 2 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\tape[9]$2811 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[9]).
+Adding EN signal on $memory\tape[8]$2809 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[8]).
+Adding EN signal on $memory\tape[7]$2807 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[7]).
+Adding EN signal on $memory\tape[6]$2805 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[6]).
+Adding EN signal on $memory\tape[63]$2919 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[63]).
+Adding EN signal on $memory\tape[62]$2917 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[62]).
+Adding EN signal on $memory\tape[61]$2915 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[61]).
+Adding EN signal on $memory\tape[60]$2913 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[60]).
+Adding EN signal on $memory\tape[5]$2803 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[5]).
+Adding EN signal on $memory\tape[59]$2911 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[59]).
+Adding EN signal on $memory\tape[58]$2909 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[58]).
+Adding EN signal on $memory\tape[57]$2907 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[57]).
+Adding EN signal on $memory\tape[56]$2905 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[56]).
+Adding EN signal on $memory\tape[55]$2903 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[55]).
+Adding EN signal on $memory\tape[54]$2901 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[54]).
+Adding EN signal on $memory\tape[53]$2899 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[53]).
+Adding EN signal on $memory\tape[52]$2897 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[52]).
+Adding EN signal on $memory\tape[51]$2895 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[51]).
+Adding EN signal on $memory\tape[50]$2893 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[50]).
+Adding EN signal on $memory\tape[4]$2801 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[4]).
+Adding EN signal on $memory\tape[49]$2891 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[49]).
+Adding EN signal on $memory\tape[48]$2889 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[48]).
+Adding EN signal on $memory\tape[47]$2887 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[47]).
+Adding EN signal on $memory\tape[46]$2885 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[46]).
+Adding EN signal on $memory\tape[45]$2883 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[45]).
+Adding EN signal on $memory\tape[44]$2881 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[44]).
+Adding EN signal on $memory\tape[43]$2879 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[43]).
+Adding EN signal on $memory\tape[42]$2877 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[42]).
+Adding EN signal on $memory\tape[41]$2875 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[41]).
+Adding EN signal on $memory\tape[40]$2873 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[40]).
+Adding EN signal on $memory\tape[3]$2799 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[3]).
+Adding EN signal on $memory\tape[39]$2871 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[39]).
+Adding EN signal on $memory\tape[38]$2869 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[38]).
+Adding EN signal on $memory\tape[37]$2867 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[37]).
+Adding EN signal on $memory\tape[36]$2865 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[36]).
+Adding EN signal on $memory\tape[35]$2863 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[35]).
+Adding EN signal on $memory\tape[34]$2861 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[34]).
+Adding EN signal on $memory\tape[33]$2859 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[33]).
+Adding EN signal on $memory\tape[32]$2857 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[32]).
+Adding EN signal on $memory\tape[31]$2855 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[31]).
+Adding EN signal on $memory\tape[30]$2853 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[30]).
+Adding EN signal on $memory\tape[2]$2797 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[2]).
+Adding EN signal on $memory\tape[29]$2851 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[29]).
+Adding EN signal on $memory\tape[28]$2849 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[28]).
+Adding EN signal on $memory\tape[27]$2847 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[27]).
+Adding EN signal on $memory\tape[26]$2845 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[26]).
+Adding EN signal on $memory\tape[25]$2843 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[25]).
+Adding EN signal on $memory\tape[24]$2841 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[24]).
+Adding EN signal on $memory\tape[23]$2839 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[23]).
+Adding EN signal on $memory\tape[22]$2837 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[22]).
+Adding EN signal on $memory\tape[21]$2835 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[21]).
+Adding EN signal on $memory\tape[20]$2833 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[20]).
+Adding EN signal on $memory\tape[1]$2795 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[1]).
+Adding EN signal on $memory\tape[19]$2831 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[19]).
+Adding EN signal on $memory\tape[18]$2829 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[18]).
+Adding EN signal on $memory\tape[17]$2827 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[17]).
+Adding EN signal on $memory\tape[16]$2825 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[16]).
+Adding EN signal on $memory\tape[15]$2823 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[15]).
+Adding EN signal on $memory\tape[14]$2821 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[14]).
+Adding EN signal on $memory\tape[13]$2819 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[13]).
+Adding EN signal on $memory\tape[12]$2817 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[12]).
+Adding EN signal on $memory\tape[11]$2815 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[11]).
+Adding EN signal on $memory\tape[10]$2813 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[10]).
+Adding EN signal on $memory\tape[0]$2793 ($dff) from module omega_core (D = { \uio_in [3:0] \ui_in }, Q = \tape[0]).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 64 unused cells and 66 unused wires.
+<suppressed ~65 debug messages>
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \omega_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+4.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \omega_core.
+Performed a total of 0 changes.
+
+4.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+Removed a total of 0 cells.
+
+4.20.22. Executing OPT_SHARE pass.
+
+4.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+
+4.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+
+4.20.26. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /workspace/deps/tools/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/workspace/deps/tools/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$constmap:c2f6ea3e9f8aba21a5dd6fe2a6c6d69f5c992f77$paramod$2135fda285200b63c2ab4ff4f1c8003e386bb416\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$constmap:e2101c44e3f83a0dc2da774cd1fdd19ff2da5f4f$paramod$e194a9e890de0a7be18db8bd15a1479dea055e42\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$constmap:5f32c9d8bc016a034cdd5e353ff5559479196002$paramod$f913640010de63b1ec2b00cc0218921a959d09fe\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$9f3f81d189a6b1d5c738a580270bbb92e45c5c71\_90_alu for cells of type $alu.
+Using template $paramod$constmap:4b059bacb536c9a389a01772cd479391d395b6c3$paramod$320aa077a7b7c3e2ebcbf2ed330b2bc798d6703e\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:ef73d60d9d1e1fe09e5a7849a07ae338dd2f6d42$paramod$320aa077a7b7c3e2ebcbf2ed330b2bc798d6703e\_90_shift_shiftx'.
+
+4.21.39. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:ef73d60d9d1e1fe09e5a7849a07ae338dd2f6d42$paramod$320aa077a7b7c3e2ebcbf2ed330b2bc798d6703e\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$4729.
+    dead port 2/2 on $mux $procmux$4723.
+    dead port 2/2 on $mux $procmux$4717.
+    dead port 2/2 on $mux $procmux$4711.
+    dead port 2/2 on $mux $procmux$4705.
+Removed 5 multiplexer ports.
+<suppressed ~1083 debug messages>
+
+4.21.40. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:ef73d60d9d1e1fe09e5a7849a07ae338dd2f6d42$paramod$320aa077a7b7c3e2ebcbf2ed330b2bc798d6703e\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 10 unused wires.
+Using template $paramod$constmap:ef73d60d9d1e1fe09e5a7849a07ae338dd2f6d42$paramod$320aa077a7b7c3e2ebcbf2ed330b2bc798d6703e\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$ee3d784672cdb1cb32d9a801a3af776716f16b74\_90_alu for cells of type $alu.
+Using template $paramod$6831557730818fb92b11a295f9eb33ff8fa62af1\_90_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$694f8aada8e1d2b9d9b778ffe851c169b50bc07c\_90_alu for cells of type $alu.
+Using template $paramod$constmap:b70b3ea4f8ff3e79060de8ec1b5e1ae1b97e6e56$paramod$ac4980e4029b95a6c119b6c0c0b461be96d4c232\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$89634d9c94f004ee97655114a860e3ea10684d05\_90_pmux for cells of type $pmux.
+Using template $paramod$c014078428616de547d5c8d6f159d828f2151b7a\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdffce.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using template $paramod$1d8ecc2a40cb528050a53f4a2654bf991b4b9b37\_90_pmux for cells of type $pmux.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$dda01d70decadee64e25d88608b0954a25e9ecec\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3317 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module omega_core.
+<suppressed ~2246 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\omega_core'.
+<suppressed ~1581 debug messages>
+Removed a total of 527 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 20815 unused cells and 1820 unused wires.
+<suppressed ~20816 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `omega_core'. Setting top module to omega_core.
+
+4.23.1. Analyzing design hierarchy..
+Top module:  \omega_core
+
+4.23.2. Analyzing design hierarchy..
+Top module:  \omega_core
+Removed 0 unused modules.
+
+4.24. Printing statistics.
+
+=== omega_core ===
+
+   Number of wires:               1407
+   Number of wire bits:          59097
+   Number of public wires:         144
+   Number of public wire bits:   28092
+   Number of ports:                 11
+   Number of port bits:           1065
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              13105
+     $_AND_                       1780
+     $_DFFE_PP_                   2831
+     $_DFF_P_                     1007
+     $_MUX_                       4373
+     $_NOT_                       1228
+     $_OR_                         635
+     $_SDFFCE_PN0P_                  1
+     $_SDFFE_PP0P_                 139
+     $_SDFF_PP0_                     6
+     $_XOR_                       1105
+
+4.25. Executing CHECK pass (checking for obvious problems).
+Checking module omega_core...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sg13g2_dfrbpq_1 (noninv, pins=4, area=48.99) is a direct match for cell type $_DFF_PN0_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    unmapped dff cell: $_DFF_P_
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sg13g2_dfrbpq_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_PN1_
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~4 debug messages>
+Mapping DFF cells in module `\omega_core':
+  mapped 3984 $_DFF_PN0_ cells to \sg13g2_dfrbpq_1 cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Extracting gate netlist of module `\omega_core' to `<abc-temp-dir>/input.blif'..
+Extracted 12238 gates and 16242 wires to a netlist network with 4002 inputs and 2986 outputs.
+
+6.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -X sg13g2_sighold -X sg13g2_lgcp_1 -X sg13g2_slgcp_1 -w /workspace/deps/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_antennanp" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_decap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_decap_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dfrbpq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dfrbpq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dlhq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dlhr_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dlhrq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dllr_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_dllrq_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sg13g2_ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sg13g2_ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sg13g2_ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sg13g2_einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sg13g2_einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sg13g2_einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_fill_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_fill_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_fill_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_fill_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_lgcp_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_sdfrbpq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sg13g2_sdfrbpq_2".
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_sighold" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sg13g2_slgcp_1" due to dont_use attribute.
+ABC: Library "sg13g2_stdcell_typ_1p20V_25C" from "/workspace/deps/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib" has 54 cells (20 skipped: 14 seq; 6 tri-state; 0 no func; 10 dont_use).  Time =     0.03 sec
+ABC: Memory =    2.86 MB. Time =     0.03 sec
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 5000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5000 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.1.2. Re-integrating ABC results.
+ABC RESULTS:     sg13g2_a21o_1 cells:      150
+ABC RESULTS:    sg13g2_a21oi_1 cells:      465
+ABC RESULTS:   sg13g2_a221oi_1 cells:      354
+ABC RESULTS:    sg13g2_a22oi_1 cells:     1324
+ABC RESULTS:     sg13g2_and2_1 cells:      242
+ABC RESULTS:     sg13g2_and3_1 cells:       44
+ABC RESULTS:     sg13g2_and4_1 cells:        3
+ABC RESULTS:      sg13g2_inv_1 cells:       95
+ABC RESULTS:     sg13g2_mux2_1 cells:     1612
+ABC RESULTS:     sg13g2_mux4_1 cells:      224
+ABC RESULTS:    sg13g2_nand2_1 cells:     2340
+ABC RESULTS:   sg13g2_nand2b_1 cells:       68
+ABC RESULTS:    sg13g2_nand3_1 cells:     1750
+ABC RESULTS:   sg13g2_nand3b_1 cells:        6
+ABC RESULTS:    sg13g2_nand4_1 cells:       17
+ABC RESULTS:     sg13g2_nor2_1 cells:      455
+ABC RESULTS:    sg13g2_nor2b_1 cells:       46
+ABC RESULTS:     sg13g2_nor3_1 cells:       95
+ABC RESULTS:     sg13g2_nor4_1 cells:       23
+ABC RESULTS:    sg13g2_o21ai_1 cells:      681
+ABC RESULTS:      sg13g2_or2_1 cells:       29
+ABC RESULTS:      sg13g2_or3_1 cells:       11
+ABC RESULTS:      sg13g2_or4_1 cells:        2
+ABC RESULTS:    sg13g2_xnor2_1 cells:       98
+ABC RESULTS:     sg13g2_xor2_1 cells:      942
+ABC RESULTS:        internal signals:     9254
+ABC RESULTS:           input signals:     4002
+ABC RESULTS:          output signals:     2986
+Removing temp directory.
+
+7. Executing HILOMAP pass (mapping to constant drivers).
+
+8. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \omega_core..
+Removed 927 unused cells and 62132 unused wires.
+<suppressed ~23997 debug messages>
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module omega_core...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== omega_core ===
+
+   Number of wires:              19033
+   Number of wire bits:          20087
+   Number of public wires:        3969
+   Number of public wire bits:    5023
+   Number of ports:                 11
+   Number of port bits:           1065
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              19060
+     sg13g2_a21o_1                 150
+     sg13g2_a21oi_1                465
+     sg13g2_a221oi_1               354
+     sg13g2_a22oi_1               1324
+     sg13g2_and2_1                 242
+     sg13g2_and3_1                  44
+     sg13g2_and4_1                   3
+     sg13g2_dfrbpq_1              3984
+     sg13g2_inv_1                   95
+     sg13g2_mux2_1                1612
+     sg13g2_mux4_1                 224
+     sg13g2_nand2_1               2340
+     sg13g2_nand2b_1                68
+     sg13g2_nand3_1               1750
+     sg13g2_nand3b_1                 6
+     sg13g2_nand4_1                 17
+     sg13g2_nor2_1                 455
+     sg13g2_nor2b_1                 46
+     sg13g2_nor3_1                  95
+     sg13g2_nor4_1                  23
+     sg13g2_o21ai_1                681
+     sg13g2_or2_1                   29
+     sg13g2_or3_1                   11
+     sg13g2_or4_1                    2
+     sg13g2_tiehi                 3984
+     sg13g2_tielo                   16
+     sg13g2_xnor2_1                 98
+     sg13g2_xor2_1                 942
+
+   Chip area for module '\omega_core': 351199.648800
+     of which used for sequential elements: 195171.379200 (55.57%)
+
+12. Executing Verilog backend.
+Dumping module `\omega_core'.
+
+13. Executing JSON backend.
+
+End of script. Logfile hash: 2960ca5e7e, CPU: user 6.27s system 0.38s, MEM: 131.93 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 44% 1x abc (5 sec), 14% 29x opt_clean (1 sec), ...

@@ -1,0 +1,226 @@
+{
+  "executable": "build/link_rtl.vvp",
+  "compiler_truth_cases": 3620,
+  "plateaus": [
+    {
+      "name": "min_open",
+      "receiver_VDD_fraction_at_low_and_high": [
+        0.9999999726772728,
+        1.6187186719162604e-07
+      ],
+      "levels": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "typ_open",
+      "receiver_VDD_fraction_at_low_and_high": [
+        0.9999999641875,
+        1.8078182951286286e-07
+      ],
+      "levels": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "typ_lower",
+      "receiver_VDD_fraction_at_low_and_high": [
+        0.9999999641875,
+        1.806443169894007e-07
+      ],
+      "levels": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "typ_both",
+      "receiver_VDD_fraction_at_low_and_high": [
+        0.9999999641875,
+        1.8049292235054825e-07
+      ],
+      "levels": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "max_both",
+      "receiver_VDD_fraction_at_low_and_high": [
+        0.9999997213759257,
+        2.4371717830762893e-06
+      ],
+      "levels": [
+        1,
+        0
+      ]
+    }
+  ],
+  "cycles": 21617,
+  "banks": 21,
+  "cases": [
+    {
+      "case": "min_open",
+      "name": "contradiction",
+      "mode": "exact",
+      "outcome": "UNSAT",
+      "witness": null
+    },
+    {
+      "case": "min_open",
+      "name": "shared",
+      "mode": "exact",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "min_open",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "INDETERMINATE",
+      "witness": null
+    },
+    {
+      "case": "min_open",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "typ_open",
+      "name": "contradiction",
+      "mode": "exact",
+      "outcome": "UNSAT",
+      "witness": null
+    },
+    {
+      "case": "typ_open",
+      "name": "shared",
+      "mode": "exact",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "typ_open",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "INDETERMINATE",
+      "witness": null
+    },
+    {
+      "case": "typ_open",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "typ_lower",
+      "name": "contradiction",
+      "mode": "exact",
+      "outcome": "UNSAT",
+      "witness": null
+    },
+    {
+      "case": "typ_lower",
+      "name": "shared",
+      "mode": "exact",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "typ_lower",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "INDETERMINATE",
+      "witness": null
+    },
+    {
+      "case": "typ_lower",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "typ_both",
+      "name": "contradiction",
+      "mode": "exact",
+      "outcome": "UNSAT",
+      "witness": null
+    },
+    {
+      "case": "typ_both",
+      "name": "shared",
+      "mode": "exact",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "typ_both",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "INDETERMINATE",
+      "witness": null
+    },
+    {
+      "case": "typ_both",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "max_both",
+      "name": "contradiction",
+      "mode": "exact",
+      "outcome": "UNSAT",
+      "witness": null
+    },
+    {
+      "case": "max_both",
+      "name": "shared",
+      "mode": "exact",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "max_both",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "INDETERMINATE",
+      "witness": null
+    },
+    {
+      "case": "max_both",
+      "name": "shared",
+      "mode": "stream",
+      "outcome": "SAT",
+      "witness": 3
+    },
+    {
+      "case": "max_both",
+      "name": "and2000",
+      "mode": "stream",
+      "outcome": "SAT",
+      "verified_witness_bits": 2000
+    },
+    {
+      "case": "max_both",
+      "name": "and2000",
+      "mode": "stream",
+      "outcome": "INDETERMINATE",
+      "verified_witness_bits": 0
+    },
+    {
+      "case": "max_both",
+      "name": "and2000",
+      "mode": "stream",
+      "outcome": "SAT",
+      "verified_witness_bits": 2000
+    }
+  ]
+}

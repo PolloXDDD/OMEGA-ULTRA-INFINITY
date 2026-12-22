@@ -1,0 +1,2607 @@
+{
+ "kind": "full",
+ "packets": 19376,
+ "counts": {
+  "rejected": 39,
+  "UNSAT": 15,
+  "exact": 187,
+  "SAT": 260,
+  "captures": 5,
+  "readback": 4115,
+  "stream": 183,
+  "INDETERMINATE": 95
+ },
+ "max_stream_words": 5042,
+ "cases": [
+  {
+   "n": 0,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "UNSAT"
+  },
+  {
+   "n": 0,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2000,
+   "words": 5041,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2000,
+   "words": 5042,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 9,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 4,
+   "exact": true,
+   "trials": 4,
+   "result": "UNSAT"
+  },
+  {
+   "n": 2,
+   "words": 5,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 11,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 13,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 13,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 8,
+   "exact": true,
+   "trials": 17,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 12,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 18,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 9,
+   "exact": true,
+   "trials": 11,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 4,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 4,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 20,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 20,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 1,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 16,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 16,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": true,
+   "trials": 4,
+   "result": "UNSAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 3,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 13,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 13,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 17,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 6,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 6,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 8,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 17,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 14,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 6,
+   "exact": true,
+   "trials": 4,
+   "result": "UNSAT"
+  },
+  {
+   "n": 2,
+   "words": 6,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 17,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 13,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 13,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 9,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 2,
+   "exact": true,
+   "trials": 17,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 8,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 14,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 24,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 24,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 8,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 3,
+   "exact": true,
+   "trials": 2,
+   "result": "UNSAT"
+  },
+  {
+   "n": 1,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 25,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 25,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 19,
+   "exact": true,
+   "trials": 8,
+   "result": "UNSAT"
+  },
+  {
+   "n": 3,
+   "words": 19,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 6,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 6,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 9,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 22,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 22,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 16,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 16,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 22,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 22,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 22,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 22,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 23,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 23,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 3,
+   "exact": true,
+   "trials": 6,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 13,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 13,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 9,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 13,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 13,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 22,
+   "exact": true,
+   "trials": 64,
+   "result": "UNSAT"
+  },
+  {
+   "n": 6,
+   "words": 22,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 16,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 16,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 8,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": true,
+   "trials": 32,
+   "result": "UNSAT"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 12,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 15,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 15,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 12,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 3,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 18,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 27,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 27,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 6,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 6,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 5,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 5,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 16,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 16,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 19,
+   "exact": true,
+   "trials": 2,
+   "result": "UNSAT"
+  },
+  {
+   "n": 1,
+   "words": 19,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 16,
+   "exact": true,
+   "trials": 16,
+   "result": "UNSAT"
+  },
+  {
+   "n": 4,
+   "words": 16,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 19,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 19,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 4,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 4,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 17,
+   "exact": true,
+   "trials": 4,
+   "result": "UNSAT"
+  },
+  {
+   "n": 2,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 19,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 19,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 17,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 9,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 3,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 17,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 17,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 21,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 5,
+   "exact": true,
+   "trials": 16,
+   "result": "UNSAT"
+  },
+  {
+   "n": 4,
+   "words": 5,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 23,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 23,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 3,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 7,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 7,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 24,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 24,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 16,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 16,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 14,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 21,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 21,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 12,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 4,
+   "result": "UNSAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 8,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 15,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 15,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 24,
+   "exact": true,
+   "trials": 2,
+   "result": "UNSAT"
+  },
+  {
+   "n": 1,
+   "words": 24,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 14,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 3,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 14,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 11,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 15,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 15,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 22,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 22,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 5,
+   "exact": true,
+   "trials": 7,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 5,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 14,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 8,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 21,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 26,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 26,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 18,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 9,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 3,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 23,
+   "exact": true,
+   "trials": 6,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 23,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 14,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 15,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 15,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 4,
+   "words": 17,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 17,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 21,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 24,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 24,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 12,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 18,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 8,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 8,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 18,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 18,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 14,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 14,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 13,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 13,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 12,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 12,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 12,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 5,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 24,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 24,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 9,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 3,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 3,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 7,
+   "words": 15,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 15,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 21,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 7,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 6,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 20,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 20,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 1,
+   "words": 64,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 12,
+   "words": 4,
+   "exact": true,
+   "trials": 4096,
+   "result": "UNSAT"
+  },
+  {
+   "n": 12,
+   "words": 32,
+   "exact": true,
+   "trials": 4096,
+   "result": "SAT"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+name: OMEGA processor
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthesize:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim
+    timeout-minutes: 45
+    steps:
+      - name: Install the digital toolchain
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git gzip python3 iverilog yosys
+          yosys -V
+          iverilog -V
+      - uses: actions/checkout@v7
+      - name: Checkout the SG13G2 standard cells
+        uses: actions/checkout@v7
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+          path: pdk
+          sparse-checkout: ihp-sg13g2/libs.ref/sg13g2_stdcell
+      - name: Exercise RTL, synthesize with IHP cells and simulate both netlists
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PDK_ROOT="$PWD/pdk"
+          mkdir -p build
+          bash sim/run.sh rtl | tee build/rtl.log
+          yosys -c phys/synth.tcl | tee build/synth.log
+          bash sim/run.sh synth | tee build/mapped.log
+          gzip -dc checkpoints/route.v.gz >build/route.v
+          bash sim/run.sh route | tee build/routed.log
+          gzip -dc checkpoints/core.v.gz >build/core_check.v
+          mkdir -p build/graph
+          cp build/core_check.v build/graph/core.v
+          cp build/route.v build/graph/route.v
+          bash phys/cones.sh build/cones.json build/graph
+          grep -h '^PASS' build/{rtl,mapped,routed}.log >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-sg13g2-synthesis
+          path: |
+            build/core.v
+            build/core.json
+            build/*.log
+            build/*.compile
+            build/full.json
+            build/quick.json
+            build/cones.json
+
+  physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v7
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+          path: pdk
+          sparse-checkout: |
+            ihp-sg13g2/libs.ref/sg13g2_stdcell
+            ihp-sg13g2/libs.tech/klayout/tech
+      - uses: actions/checkout@v7
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
+          path: tt
+          sparse-checkout: tech/ihp-sg13g2/def
+      - name: Install independent stream readers
+        run: python -m pip install -r config/verification-requirements.txt
+      - name: Rebuild from the routed DEF and compare files
+        run: |
+          export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt"
+          bash phys/rebuild.sh
+      - name: Audit 1,000,000 physical joints, rails and sampled destinations
+        run: |
+          bash phys/audit.sh
+          echo '### Geometry and connectivity' >>"$GITHUB_STEP_SUMMARY"
+          echo 'Verified GDSII and OASIS against each other and the frozen routed DEF. Three intentionally damaged copies were rejected.' >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-layout-audit
+          path: |
+            build/audit/**/*.json
+            build/audit/**/*.csv
+            figures/*
+            config/*.lyp
+            config/*.lyd25

@@ -1,0 +1,23 @@
+{
+  "original_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "controls": [
+    {
+      "mutation": "misplaced_cut",
+      "rejected": true,
+      "reason": "missing or duplicate pair",
+      "mutated_sha256": "81173ddb9f700b8475e8e4a554ba546c9ef34d0e2a078faccc26a3b2c5cc0866"
+    },
+    {
+      "mutation": "bridge",
+      "rejected": true,
+      "reason": "mesh to PDN short",
+      "mutated_sha256": "5f0270c4640061d8c3e6cfe3c4ce73685dd4a88931da2694f52e81fb1d95e810"
+    },
+    {
+      "mutation": "remove_tap",
+      "rejected": true,
+      "reason": "antenna diode not connected",
+      "mutated_sha256": "632085af9438283032e422c2493f233a7600930ddfa0047768548d81d180cdf6"
+    }
+  ]
+}

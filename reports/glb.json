@@ -1,0 +1,27 @@
+{
+  "input_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "models": [
+    {
+      "file": "figures/crossings.glb",
+      "sha256": "e79caf053e387848f4a7119cdf58ff7a58b5b98906b9c4f5168e6e3da578dfb8",
+      "counts": {
+        "50": 8,
+        "66": 80,
+        "67": 10
+      },
+      "roundtrip": "every bounding box in integer nm matched",
+      "units": "1 displayed unit per um"
+    },
+    {
+      "file": "figures/grid_1000x1000.glb",
+      "sha256": "57a9077fbfa67eb683c7f65a3922f3044fb3c6f48fde6c28213676bc59edf639",
+      "counts": {
+        "50": 1000,
+        "66": 1000000,
+        "67": 1000
+      },
+      "roundtrip": "every bounding box in integer nm matched",
+      "units": "1 displayed unit per um"
+    }
+  ]
+}

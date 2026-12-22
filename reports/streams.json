@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path": "gds/tt_um_polloxddd_omega.gds",
+      "sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3"
+    },
+    {
+      "path": "oasis/tt_um_polloxddd_omega.oas",
+      "sha256": "cffe12bee0dda477db40773e46398ad079ef1235230920afb8bd2b302e7c9716"
+    }
+  ],
+  "tool": "KLayout LayoutDiff 0.30.14",
+  "top": "tt_um_polloxddd_omega",
+  "cells": 74,
+  "tolerance_nm": 0,
+  "identical": true,
+  "comparison": "All referenced cells by name, coordinates, shapes, references and texts. Ignore layer names and text presentation. Expand arrays and compare paths/boxes as polygons."
+}

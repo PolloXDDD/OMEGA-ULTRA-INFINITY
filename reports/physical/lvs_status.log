@@ -1,0 +1,10 @@
+2026-12-22 11:32:13 -0600: Memory Usage (1817860K) : [schematic_netlist] combine_devices: SKIPPED
+2026-12-22 11:32:13 -0600: Memory Usage (1817860K) : [schematic_netlist] purge: SKIPPED
+2026-12-22 11:32:13 -0600: Memory Usage (1817860K) : [schematic_netlist] purge_nets: SKIPPED
+2026-12-22 11:32:13 -0600: Memory Usage (1817860K) : [schematic_netlist] purge_devices: SKIPPED
+2026-12-22 11:32:13 -0600: Memory Usage (1817860K) : Starting SG13G2 LVS Comparison in strict port mode.
+2026-12-22 11:32:13 -0600: Memory Usage (1817860K) : flag_missing_ports enabled: missing/mislabeled top-level ports are treated as errors.
+2026-12-22 11:32:24 -0600: Memory Usage (1818036K) : ==========================================
+2026-12-22 11:32:24 -0600: Memory Usage (1818036K) : INFO : Congratulations! Netlists match.
+2026-12-22 11:32:24 -0600: Memory Usage (1818036K) : ==========================================
+2026-12-22 11:32:24 -0600: Memory Usage (1818036K) : LVS Total Run time 896.725896 seconds

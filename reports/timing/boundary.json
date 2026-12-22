@@ -1,0 +1,26 @@
+{
+  "ff": {
+    "rows": 1000,
+    "unloaded_clock_dummy_outputs": 41,
+    "min_control_after_sample_clock_ns": 0.11470000000000002,
+    "worst_hold_zero_added_delay_ns": 0.09839999999999993,
+    "last_control_ns": 1.163,
+    "setup_slack_at_100ns_arrival_ns": 899.06897
+  },
+  "tt": {
+    "rows": 1000,
+    "unloaded_clock_dummy_outputs": 41,
+    "min_control_after_sample_clock_ns": 0.1794,
+    "worst_hold_zero_added_delay_ns": 0.18499999999999994,
+    "last_control_ns": 1.636,
+    "setup_slack_at_100ns_arrival_ns": 899.08429
+  },
+  "ss": {
+    "rows": 1000,
+    "unloaded_clock_dummy_outputs": 41,
+    "min_control_after_sample_clock_ns": 0.29300000000000015,
+    "worst_hold_zero_added_delay_ns": 0.33599999999999985,
+    "last_control_ns": 2.446,
+    "setup_slack_at_100ns_arrival_ns": 899.13739
+  }
+}

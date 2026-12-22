@@ -1,0 +1,17 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /workspace/deps/pdk/ihp-sg13g2/libs.tech/librelane/openrcx/IHP_rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation omega_core (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 102244 rc segments
+[INFO RCX-0439] Coupling Cap extraction omega_core ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 48% of 162570 wires extracted
+[INFO RCX-0442] 68% of 162570 wires extracted
+[INFO RCX-0442] 100% of 162570 wires extracted
+[INFO RCX-0045] Extract 23700 nets, 125944 rsegs, 125944 caps, 201631 ccs
+[INFO RCX-0443] 23700 nets finished

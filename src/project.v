@@ -1,25 +1,16 @@
-/*
- * Copyright (c) 2026 Your Name
- * SPDX-License-Identifier: Apache-2.0
- */
-
+// SPDX-License-Identifier: Apache-2.0
+// Tiny Tapeout custom-GDS integration stub. Internal terminals are not IOs.
 `default_nettype none
-
-module tt_um_example (
+(* blackbox *)
+module tt_um_polloxddd_omega (
 `ifdef USE_POWER_PINS
-    input  wire       VGND,
-    input  wire       VDPWR,    // 1.2v power supply
-//    input  wire       VAPWR,    // 3.3v power supply
+    input wire VGND, VDPWR,
 `endif
-    input  wire [7:0] ui_in,    // Dedicated inputs
-    output wire [7:0] uo_out,   // Dedicated outputs
-    input  wire [7:0] uio_in,   // IOs: Input path
-    output wire [7:0] uio_out,  // IOs: Output path
-    output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
-//    inout  wire [7:0] ua,       // Analog pins, only ua[5:0] can be used (requires analog_pins > 0 in info.yaml)
-    input  wire       ena,      // always 1 when the design is powered, so you can ignore it
-    input  wire       clk,      // clock
-    input  wire       rst_n     // reset_n - low to reset
+    input wire [7:0] ui_in,
+    output wire [7:0] uo_out,
+    input wire [7:0] uio_in,
+    output wire [7:0] uio_out, uio_oe,
+    input wire ena, clk, rst_n
 );
-
 endmodule
+`default_nettype wire

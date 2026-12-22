@@ -1,0 +1,9 @@
+bash phys/rebuild.sh
+gds/tt_um_polloxddd_omega.gds 20727770 bytes
+oasis/tt_um_polloxddd_omega.oas 1940017 bytes
+lef/tt_um_polloxddd_omega.lef 15563 bytes
+netlist/tt_um_polloxddd_omega.cdl 24868 non-empty subcircuit instances, 51 masters, 45 external pins
+d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3  gds/tt_um_polloxddd_omega.gds
+cffe12bee0dda477db40773e46398ad079ef1235230920afb8bd2b302e7c9716  oasis/tt_um_polloxddd_omega.oas
+ed25ec652dc1d8db5249c0a33a7ae931bba3ea2d8f7b81fa928abfac7108978b  lef/tt_um_polloxddd_omega.lef
+b55894169669173d8dc52f219fe5803b4d85b7e3bb14ac418d4c23988eaddbc2  netlist/tt_um_polloxddd_omega.cdl

@@ -25,7 +25,8 @@ jobs:
           gds_path: gds/${{ steps.top_module.outputs.TOP_MODULE }}.gds
           lef_path: lef/${{ steps.top_module.outputs.TOP_MODULE }}.lef
           verilog_path: src/project.v
-          pdk: ihp-sg13cmos5l # or ihp-sg13g2
+          pdk: ihp-sg13g2
+          tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
 
   precheck:
     needs: gds
@@ -33,8 +34,12 @@ jobs:
     steps:
       - name: Run Tiny Tapeout Precheck
         uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
+        with:
+          tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
 
   viewer:
+    # Pages is optional. The GLB, OASIS and PNG files remain available in Git.
+    if: vars.TT_DEPLOY_PAGES == 'true'
     needs: gds
     runs-on: ubuntu-26.04
     permissions:

@@ -1,0 +1,103 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO CTS-0050] Root buffer is sg13g2_buf_16.
+[INFO CTS-0051] Sink buffer is sg13g2_buf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sg13g2_buf_4
+                    sg13g2_buf_8
+                    sg13g2_buf_16
+[INFO CTS-0049] Characterization buffer is sg13g2_buf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 3984 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0200] 0 placement blockages have been identified.
+[INFO CTS-0201] 0 placed hard macros will be treated like blockages.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 3984.
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 8 and with maximum cluster diameter of 65.0 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 18900  dbu (18 um).
+[INFO CTS-0021]  Distance between buffers: 3 units (125 um).
+[INFO CTS-0204] A clustering solution was found from clustering size of 8 and clustering diameter of 65.
+[INFO CTS-0205] Better solution may be possible if either -sink_clustering_size, -sink_clustering_max_diameter, or both options are omitted to enable automatic clustering.
+[INFO CTS-0019]  Total number of sinks after clustering: 505.
+[INFO CTS-0024]  Normalized sink region: [(1.0381, 0.933333), (56.323, 36.7222)].
+[INFO CTS-0025]     Width:  55.2849.
+[INFO CTS-0026]     Height: 35.7889.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 253
+    Sub-region size: 27.6424 X 35.7889
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 127
+    Sub-region size: 27.6424 X 17.8944
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 64
+    Sub-region size: 13.8212 X 17.8944
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 32
+    Sub-region size: 13.8212 X 8.9472
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 16
+    Sub-region size: 6.9106 X 8.9472
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 8
+    Sub-region size: 6.9106 X 4.4736
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 7
+    Direction: Horizontal
+    Sinks per sub-region: 4
+    Sub-region size: 3.4553 X 4.4736
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 8.
+[INFO CTS-0035]  Number of sinks covered: 505.
+[INFO CTS-0018]     Created 698 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 9.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 9.
+[INFO CTS-0015]     Created 698 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 3:8, 4:123, 6:12, 7:19, 8:471..
+[INFO CTS-0017]     Max level of the clock tree: 7.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 4025
+[INFO CTS-0100]  Leaf buffers 505
+[INFO CTS-0101]  Average sink wire length 1609.24 um
+[INFO CTS-0102]  Path depth 8 - 9
+[INFO CTS-0207]  Leaf load cells 41
+Placement Analysis
+---------------------------------
+total displacement       9051.4 u
+average displacement        0.4 u
+max displacement           12.6 u
+original HPWL         1250604.6 u
+legalized HPWL        1256075.3 u
+delta HPWL                    0 %
+
+[INFO RSZ-0033] No hold violations found.
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL         1256075.3 u
+legalized HPWL        1256075.3 u
+delta HPWL                    0 %
+
+[INFO CTS-0003] Total number of Clock Roots: 1.
+[INFO CTS-0004] Total number of Buffers Inserted: 698.
+[INFO CTS-0005] Total number of Clock Subnets: 698.
+[INFO CTS-0006] Total number of Sinks: 3984.
+Design area 416927 u^2 55% utilization.

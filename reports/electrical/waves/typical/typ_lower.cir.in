@@ -1,0 +1,44 @@
+* OMEGA SG13G2 typ / lower - 48 sensing receivers
+* Standard cell MOS definitions from IHP Open PDK (Apache-2.0)
+.temp 25
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerDIO.lib dio_tt
+.include @PDK_ELECTRICAL@/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
+Vdd vd 0 1.2
+Vrx vr 0 1.2
+Vcl vc 0 1.2
+Vin input 0 pulse(0 1.2 20n 0.5n 0.5n 180n 420n)
+Xdrive drv input vd 0 sg13g2_buf_8
+Vmeas drv source 0
+Raccess source mesh 3.758593192
+Cmetal mesh 0 25.296588274p
+.subckt rx48 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=48
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=48
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=48
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=48
+.ends
+Xgroup out mesh vr vr 0 rx48
+Xclamp mesh vc 0 sg13g2_antennanp m=1000
+.subckt rx952 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=952
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=952
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=952
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=952
+.ends
+Xoff off mesh 0 vr 0 rx952
+Coff off 0 23800.0f
+Cload out 0 1200.0f
+.options method=gear maxord=2 reltol=0.001 abstol=1p vntol=1u chgtol=1f itl4=100
+.tran 0.05n 420n 0 0.10n
+.control
+pre_osdi @OSDI_DIR@/psp103.osdi
+pre_osdi @OSDI_DIR@/psp103_nqs.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=12
+run
+wrdata typ_lower.dat v(input) v(drv) v(mesh) v(out) i(Vmeas) i(Vdd) i(Vrx) i(Vcl)
+quit
+.endc
+.end

@@ -1,0 +1,602 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+Found 41 unannotated drivers.
+Found 0 partially unannotated drivers.
+CHECKS ON DIGITAL PARTITION ff
+Warning: There are 16 unconstrained endpoints.
+  uio_oe[0]
+  uio_oe[1]
+  uio_oe[2]
+  uio_oe[3]
+  uio_oe[4]
+  uio_oe[5]
+  uio_oe[6]
+  uio_oe[7]
+  uio_out[0]
+  uio_out[1]
+  uio_out[2]
+  uio_out[3]
+  uio_out[4]
+  uio_out[5]
+  uio_out[6]
+  uio_out[7]
+Clock clk
+ 0.6232 source latency _28724_/CLK ^
+-0.5777 target latency _28379_/CLK ^
+ 1.0000 clock uncertainty
+-0.0022 CRPR
+--------------
+ 1.0433 setup skew
+
+Clock clk
+ 0.5742 source latency _27623_/CLK ^
+-0.6183 target latency _28685_/CLK ^
+-0.0500 clock uncertainty
+-0.0049 CRPR
+--------------
+-0.0990 hold skew
+
+Startpoint: _28825_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _28825_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.5923    0.5923   clock network delay (propagated)
+             0.0173    0.0000    0.5923 ^ _28825_/CLK (sg13g2_dfrbpq_1)
+   0.0074    0.0218    0.1158    0.7081 v _28825_/Q (sg13g2_dfrbpq_1)
+                                          written[0] (net)
+             0.0219    0.0006    0.7087 v _25581_/B1 (sg13g2_a21oi_1)
+   0.0033    0.0234    0.0276    0.7363 ^ _25581_/Y (sg13g2_a21oi_1)
+                                          _09468_ (net)
+             0.0234    0.0002    0.7366 ^ _25582_/B (sg13g2_nor2_1)
+   0.0024    0.0124    0.0197    0.7562 v _25582_/Y (sg13g2_nor2_1)
+                                          _02698_ (net)
+             0.0124    0.0001    0.7563 v _28825_/D (sg13g2_dfrbpq_1)
+                                 0.7563   data arrival time
+
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.6106    0.6106   clock network delay (propagated)
+                       0.0500    0.6606   clock uncertainty
+                      -0.0181    0.6425   clock reconvergence pessimism
+                                 0.6425 ^ _28825_/CLK (sg13g2_dfrbpq_1)
+                      -0.0206    0.6219   library hold time
+                                 0.6219   data required time
+-------------------------------------------------------------------------------
+                                 0.6219   data required time
+                                -0.7563   data arrival time
+-------------------------------------------------------------------------------
+                                 0.1344   slack (MET)
+
+
+Startpoint: _27660_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _27660_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.5824    0.5824   clock network delay (propagated)
+             0.0159    0.0000    0.5824 ^ _27660_/CLK (sg13g2_dfrbpq_1)
+   0.0061    0.0193    0.1133    0.6957 v _27660_/Q (sg13g2_dfrbpq_1)
+                                          tape[60][9] (net)
+             0.0193    0.0003    0.6960 v _17548_/A (sg13g2_nand2_1)
+   0.0035    0.0169    0.0215    0.7176 ^ _17548_/Y (sg13g2_nand2_1)
+                                          _10691_ (net)
+             0.0169    0.0003    0.7178 ^ _17549_/B1 (sg13g2_o21ai_1)
+   0.0024    0.0195    0.0264    0.7443 v _17549_/Y (sg13g2_o21ai_1)
+                                          _01533_ (net)
+             0.0196    0.0002    0.7444 v _27660_/D (sg13g2_dfrbpq_1)
+                                 0.7444   data arrival time
+
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.6001    0.6001   clock network delay (propagated)
+                       0.0500    0.6501   clock uncertainty
+                      -0.0176    0.6325   clock reconvergence pessimism
+                                 0.6325 ^ _27660_/CLK (sg13g2_dfrbpq_1)
+                      -0.0225    0.6100   library hold time
+                                 0.6100   data required time
+-------------------------------------------------------------------------------
+                                 0.6100   data required time
+                                -0.7444   data arrival time
+-------------------------------------------------------------------------------
+                                 0.1344   slack (MET)
+
+
+Startpoint: _28844_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _28844_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.5887    0.5887   clock network delay (propagated)
+             0.0173    0.0000    0.5887 ^ _28844_/CLK (sg13g2_dfrbpq_1)
+   0.0069    0.0208    0.1150    0.7037 v _28844_/Q (sg13g2_dfrbpq_1)
+                                          written[19] (net)
+             0.0208    0.0004    0.7041 v _25652_/B1 (sg13g2_a21oi_1)
+   0.0034    0.0237    0.0278    0.7319 ^ _25652_/Y (sg13g2_a21oi_1)
+                                          _09520_ (net)
+             0.0237    0.0002    0.7321 ^ _25653_/B (sg13g2_nor2_1)
+   0.0027    0.0130    0.0203    0.7524 v _25653_/Y (sg13g2_nor2_1)
+                                          _02717_ (net)
+             0.0130    0.0002    0.7526 v _28844_/D (sg13g2_dfrbpq_1)
+                                 0.7526   data arrival time
+
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.6065    0.6065   clock network delay (propagated)
+                       0.0500    0.6565   clock uncertainty
+                      -0.0177    0.6389   clock reconvergence pessimism
+                                 0.6389 ^ _28844_/CLK (sg13g2_dfrbpq_1)
+                      -0.0208    0.6181   library hold time
+                                 0.6181   data required time
+-------------------------------------------------------------------------------
+                                 0.6181   data required time
+                                -0.7526   data arrival time
+-------------------------------------------------------------------------------
+                                 0.1345   slack (MET)
+
+
+Startpoint: ui_in[0] (input port clocked by clk)
+Endpoint: _28872_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (propagated)
+                      20.0000   20.0000 v input external delay
+   0.0142    0.2500    0.0000   20.0000 v ui_in[0] (in)
+                                          ui_in[0] (net)
+             0.2508    0.0004   20.0004 v fanout2807/A (sg13g2_buf_2)
+   0.0523    0.0651    0.1455   20.1459 v fanout2807/X (sg13g2_buf_2)
+                                          net2807 (net)
+             0.0664    0.0073   20.1532 v fanout2799/A (sg13g2_buf_4)
+   0.0743    0.0510    0.0926   20.2457 v fanout2799/X (sg13g2_buf_4)
+                                          net2799 (net)
+             0.0514    0.0035   20.2493 v fanout2798/A (sg13g2_buf_2)
+   0.0720    0.0823    0.1095   20.3588 v fanout2798/X (sg13g2_buf_2)
+                                          net2798 (net)
+             0.0824    0.0018   20.3606 v _16632_/B_N (sg13g2_nor2b_1)
+   0.0141    0.0483    0.0827   20.4433 v _16632_/Y (sg13g2_nor2b_1)
+                                          _10007_ (net)
+             0.0483    0.0011   20.4444 v _16634_/B1 (sg13g2_a21o_1)
+   0.0051    0.0228    0.0786   20.5230 v _16634_/X (sg13g2_a21o_1)
+                                          _10009_ (net)
+             0.0229    0.0004   20.5234 v fanout1171/A (sg13g2_buf_4)
+   0.1042    0.0605    0.0754   20.5988 v fanout1171/X (sg13g2_buf_4)
+                                          net1171 (net)
+             0.0606    0.0022   20.6010 v fanout1167/A (sg13g2_buf_4)
+   0.1060    0.0641    0.1009   20.7019 v fanout1167/X (sg13g2_buf_4)
+                                          net1167 (net)
+             0.0642    0.0028   20.7046 v fanout1165/A (sg13g2_buf_8)
+   0.1262    0.0449    0.0783   20.7829 v fanout1165/X (sg13g2_buf_8)
+                                          net1165 (net)
+             0.0458    0.0052   20.7881 v _16673_/C1 (sg13g2_a221oi_1)
+   0.0181    0.1840    0.1311   20.9191 ^ _16673_/Y (sg13g2_a221oi_1)
+                                          _10048_ (net)
+             0.1840    0.0013   20.9204 ^ fanout905/A (sg13g2_buf_4)
+   0.0940    0.0721    0.1528   21.0732 ^ fanout905/X (sg13g2_buf_4)
+                                          net905 (net)
+             0.0751    0.0112   21.0844 ^ fanout823/A (sg13g2_buf_2)
+   0.0564    0.0795    0.1113   21.1957 ^ fanout823/X (sg13g2_buf_2)
+                                          net823 (net)
+             0.0796    0.0026   21.1982 ^ fanout810/A (sg13g2_buf_2)
+   0.0462    0.0681    0.1049   21.3031 ^ fanout810/X (sg13g2_buf_2)
+                                          net810 (net)
+             0.0695    0.0078   21.3109 ^ fanout805/A (sg13g2_buf_2)
+   0.0601    0.0841    0.1139   21.4248 ^ fanout805/X (sg13g2_buf_2)
+                                          net805 (net)
+             0.0849    0.0065   21.4313 ^ fanout804/A (sg13g2_buf_2)
+   0.0563    0.0796    0.1145   21.5458 ^ fanout804/X (sg13g2_buf_2)
+                                          net804 (net)
+             0.0798    0.0035   21.5493 ^ fanout803/A (sg13g2_buf_2)
+   0.0635    0.0882    0.1230   21.6722 ^ fanout803/X (sg13g2_buf_2)
+                                          net803 (net)
+             0.0883    0.0025   21.6747 ^ _17164_/A2 (sg13g2_a22oi_1)
+   0.0135    0.0762    0.0953   21.7701 v _17164_/Y (sg13g2_a22oi_1)
+                                          _10539_ (net)
+             0.0762    0.0011   21.7711 v _17169_/C (sg13g2_and3_1)
+   0.0051    0.0204    0.0774   21.8486 v _17169_/X (sg13g2_and3_1)
+                                          _10544_ (net)
+             0.0204    0.0003   21.8489 v _17170_/B1 (sg13g2_a21oi_1)
+   0.0077    0.0639    0.0565   21.9054 ^ _17170_/Y (sg13g2_a21oi_1)
+                                          _10545_ (net)
+             0.0639    0.0006   21.9060 ^ _17175_/A1 (sg13g2_a221oi_1)
+   0.0046    0.0610    0.0670   21.9729 v _17175_/Y (sg13g2_a221oi_1)
+                                          _10550_ (net)
+             0.0610    0.0003   21.9733 v _17176_/A2 (sg13g2_o21ai_1)
+   0.0090    0.0853    0.0919   22.0652 ^ _17176_/Y (sg13g2_o21ai_1)
+                                          _10551_ (net)
+             0.0854    0.0009   22.0660 ^ _17193_/A (sg13g2_nand4_1)
+   0.0087    0.0976    0.1047   22.1707 v _17193_/Y (sg13g2_nand4_1)
+                                          _10568_ (net)
+             0.0977    0.0005   22.1712 v _17195_/B1 (sg13g2_a21o_2)
+   0.0295    0.0500    0.1375   22.3087 v _17195_/X (sg13g2_a21o_2)
+                                          _10570_ (net)
+             0.0505    0.0041   22.3128 v _17199_/B (sg13g2_nor3_2)
+   0.0635    0.2677    0.2230   22.5358 ^ _17199_/Y (sg13g2_nor3_2)
+                                          _10574_ (net)
+             0.2678    0.0042   22.5400 ^ _17200_/B (sg13g2_and2_1)
+   0.0071    0.0326    0.1118   22.6518 ^ _17200_/X (sg13g2_and2_1)
+                                          _10575_ (net)
+             0.0326    0.0005   22.6523 ^ fanout47/A (sg13g2_buf_2)
+   0.0509    0.0718    0.0932   22.7455 ^ fanout47/X (sg13g2_buf_2)
+                                          net47 (net)
+             0.0719    0.0024   22.7479 ^ fanout46/A (sg13g2_buf_1)
+   0.0219    0.0629    0.0919   22.8398 ^ fanout46/X (sg13g2_buf_1)
+                                          net46 (net)
+             0.0629    0.0007   22.8405 ^ _25724_/B (sg13g2_and2_1)
+   0.0132    0.0448    0.0871   22.9276 ^ _25724_/X (sg13g2_and2_1)
+                                          _09573_ (net)
+             0.0448    0.0007   22.9283 ^ fanout20/A (sg13g2_buf_2)
+   0.0471    0.0670    0.0941   23.0225 ^ fanout20/X (sg13g2_buf_2)
+                                          net20 (net)
+             0.0670    0.0011   23.0236 ^ fanout19/A (sg13g2_buf_2)
+   0.0358    0.0550    0.0917   23.1152 ^ fanout19/X (sg13g2_buf_2)
+                                          net19 (net)
+             0.0551    0.0016   23.1169 ^ _25747_/C (sg13g2_nand3_1)
+   0.0296    0.1868    0.1708   23.2877 v _25747_/Y (sg13g2_nand3_1)
+                                          _09591_ (net)
+             0.1868    0.0025   23.2902 v _25762_/A2 (sg13g2_o21ai_1)
+   0.0044    0.0787    0.1015   23.3917 ^ _25762_/Y (sg13g2_o21ai_1)
+                                          _02745_ (net)
+             0.0787    0.0003   23.3920 ^ _28872_/D (sg13g2_dfrbpq_1)
+                                23.3920   data arrival time
+
+                    1000.0000 1000.0000   clock clk (rise edge)
+                       0.5886 1000.5886   clock network delay (propagated)
+                      -1.0000  999.5886   clock uncertainty
+                       0.0000  999.5886   clock reconvergence pessimism
+                               999.5886 ^ _28872_/CLK (sg13g2_dfrbpq_1)
+                      -0.0906  999.4980   library setup time
+                               999.4980   data required time
+-------------------------------------------------------------------------------
+                               999.4980   data required time
+                               -23.3920   data arrival time
+-------------------------------------------------------------------------------
+                               976.1060   slack (MET)
+
+
+Startpoint: ui_in[0] (input port clocked by clk)
+Endpoint: _28876_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (propagated)
+                      20.0000   20.0000 v input external delay
+   0.0142    0.2500    0.0000   20.0000 v ui_in[0] (in)
+                                          ui_in[0] (net)
+             0.2508    0.0004   20.0004 v fanout2807/A (sg13g2_buf_2)
+   0.0523    0.0651    0.1455   20.1459 v fanout2807/X (sg13g2_buf_2)
+                                          net2807 (net)
+             0.0664    0.0073   20.1532 v fanout2799/A (sg13g2_buf_4)
+   0.0743    0.0510    0.0926   20.2457 v fanout2799/X (sg13g2_buf_4)
+                                          net2799 (net)
+             0.0514    0.0035   20.2493 v fanout2798/A (sg13g2_buf_2)
+   0.0720    0.0823    0.1095   20.3588 v fanout2798/X (sg13g2_buf_2)
+                                          net2798 (net)
+             0.0824    0.0018   20.3606 v _16632_/B_N (sg13g2_nor2b_1)
+   0.0141    0.0483    0.0827   20.4433 v _16632_/Y (sg13g2_nor2b_1)
+                                          _10007_ (net)
+             0.0483    0.0011   20.4444 v _16634_/B1 (sg13g2_a21o_1)
+   0.0051    0.0228    0.0786   20.5230 v _16634_/X (sg13g2_a21o_1)
+                                          _10009_ (net)
+             0.0229    0.0004   20.5234 v fanout1171/A (sg13g2_buf_4)
+   0.1042    0.0605    0.0754   20.5988 v fanout1171/X (sg13g2_buf_4)
+                                          net1171 (net)
+             0.0606    0.0022   20.6010 v fanout1167/A (sg13g2_buf_4)
+   0.1060    0.0641    0.1009   20.7019 v fanout1167/X (sg13g2_buf_4)
+                                          net1167 (net)
+             0.0642    0.0028   20.7046 v fanout1165/A (sg13g2_buf_8)
+   0.1262    0.0449    0.0783   20.7829 v fanout1165/X (sg13g2_buf_8)
+                                          net1165 (net)
+             0.0458    0.0052   20.7881 v _16673_/C1 (sg13g2_a221oi_1)
+   0.0181    0.1840    0.1311   20.9191 ^ _16673_/Y (sg13g2_a221oi_1)
+                                          _10048_ (net)
+             0.1840    0.0013   20.9204 ^ fanout905/A (sg13g2_buf_4)
+   0.0940    0.0721    0.1528   21.0732 ^ fanout905/X (sg13g2_buf_4)
+                                          net905 (net)
+             0.0751    0.0112   21.0844 ^ fanout823/A (sg13g2_buf_2)
+   0.0564    0.0795    0.1113   21.1957 ^ fanout823/X (sg13g2_buf_2)
+                                          net823 (net)
+             0.0796    0.0026   21.1982 ^ fanout810/A (sg13g2_buf_2)
+   0.0462    0.0681    0.1049   21.3031 ^ fanout810/X (sg13g2_buf_2)
+                                          net810 (net)
+             0.0695    0.0078   21.3109 ^ fanout805/A (sg13g2_buf_2)
+   0.0601    0.0841    0.1139   21.4248 ^ fanout805/X (sg13g2_buf_2)
+                                          net805 (net)
+             0.0849    0.0065   21.4313 ^ fanout804/A (sg13g2_buf_2)
+   0.0563    0.0796    0.1145   21.5458 ^ fanout804/X (sg13g2_buf_2)
+                                          net804 (net)
+             0.0798    0.0035   21.5493 ^ fanout803/A (sg13g2_buf_2)
+   0.0635    0.0882    0.1230   21.6722 ^ fanout803/X (sg13g2_buf_2)
+                                          net803 (net)
+             0.0883    0.0025   21.6747 ^ _17164_/A2 (sg13g2_a22oi_1)
+   0.0135    0.0762    0.0953   21.7701 v _17164_/Y (sg13g2_a22oi_1)
+                                          _10539_ (net)
+             0.0762    0.0011   21.7711 v _17169_/C (sg13g2_and3_1)
+   0.0051    0.0204    0.0774   21.8486 v _17169_/X (sg13g2_and3_1)
+                                          _10544_ (net)
+             0.0204    0.0003   21.8489 v _17170_/B1 (sg13g2_a21oi_1)
+   0.0077    0.0639    0.0565   21.9054 ^ _17170_/Y (sg13g2_a21oi_1)
+                                          _10545_ (net)
+             0.0639    0.0006   21.9060 ^ _17175_/A1 (sg13g2_a221oi_1)
+   0.0046    0.0610    0.0670   21.9729 v _17175_/Y (sg13g2_a221oi_1)
+                                          _10550_ (net)
+             0.0610    0.0003   21.9733 v _17176_/A2 (sg13g2_o21ai_1)
+   0.0090    0.0853    0.0919   22.0652 ^ _17176_/Y (sg13g2_o21ai_1)
+                                          _10551_ (net)
+             0.0854    0.0009   22.0660 ^ _17193_/A (sg13g2_nand4_1)
+   0.0087    0.0976    0.1047   22.1707 v _17193_/Y (sg13g2_nand4_1)
+                                          _10568_ (net)
+             0.0977    0.0005   22.1712 v _17195_/B1 (sg13g2_a21o_2)
+   0.0295    0.0500    0.1375   22.3087 v _17195_/X (sg13g2_a21o_2)
+                                          _10570_ (net)
+             0.0505    0.0041   22.3128 v _17199_/B (sg13g2_nor3_2)
+   0.0635    0.2677    0.2230   22.5358 ^ _17199_/Y (sg13g2_nor3_2)
+                                          _10574_ (net)
+             0.2678    0.0042   22.5400 ^ _17200_/B (sg13g2_and2_1)
+   0.0071    0.0326    0.1118   22.6518 ^ _17200_/X (sg13g2_and2_1)
+                                          _10575_ (net)
+             0.0326    0.0005   22.6523 ^ fanout47/A (sg13g2_buf_2)
+   0.0509    0.0718    0.0932   22.7455 ^ fanout47/X (sg13g2_buf_2)
+                                          net47 (net)
+             0.0719    0.0024   22.7479 ^ fanout46/A (sg13g2_buf_1)
+   0.0219    0.0629    0.0919   22.8398 ^ fanout46/X (sg13g2_buf_1)
+                                          net46 (net)
+             0.0629    0.0007   22.8405 ^ _25724_/B (sg13g2_and2_1)
+   0.0132    0.0448    0.0871   22.9276 ^ _25724_/X (sg13g2_and2_1)
+                                          _09573_ (net)
+             0.0448    0.0007   22.9283 ^ fanout20/A (sg13g2_buf_2)
+   0.0471    0.0670    0.0941   23.0225 ^ fanout20/X (sg13g2_buf_2)
+                                          net20 (net)
+             0.0670    0.0011   23.0236 ^ fanout19/A (sg13g2_buf_2)
+   0.0358    0.0550    0.0917   23.1152 ^ fanout19/X (sg13g2_buf_2)
+                                          net19 (net)
+             0.0551    0.0016   23.1169 ^ _25747_/C (sg13g2_nand3_1)
+   0.0296    0.1868    0.1708   23.2877 v _25747_/Y (sg13g2_nand3_1)
+                                          _09591_ (net)
+             0.1868    0.0023   23.2900 v _25773_/A2 (sg13g2_o21ai_1)
+   0.0022    0.0664    0.0884   23.3784 ^ _25773_/Y (sg13g2_o21ai_1)
+                                          _02749_ (net)
+             0.0664    0.0001   23.3785 ^ _28876_/D (sg13g2_dfrbpq_1)
+                                23.3785   data arrival time
+
+                    1000.0000 1000.0000   clock clk (rise edge)
+                       0.5883 1000.5884   clock network delay (propagated)
+                      -1.0000  999.5884   clock uncertainty
+                       0.0000  999.5884   clock reconvergence pessimism
+                               999.5884 ^ _28876_/CLK (sg13g2_dfrbpq_1)
+                      -0.0876  999.5009   library setup time
+                               999.5009   data required time
+-------------------------------------------------------------------------------
+                               999.5009   data required time
+                               -23.3785   data arrival time
+-------------------------------------------------------------------------------
+                               976.1224   slack (MET)
+
+
+Startpoint: ui_in[0] (input port clocked by clk)
+Endpoint: _28868_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (propagated)
+                      20.0000   20.0000 v input external delay
+   0.0142    0.2500    0.0000   20.0000 v ui_in[0] (in)
+                                          ui_in[0] (net)
+             0.2508    0.0004   20.0004 v fanout2807/A (sg13g2_buf_2)
+   0.0523    0.0651    0.1455   20.1459 v fanout2807/X (sg13g2_buf_2)
+                                          net2807 (net)
+             0.0664    0.0073   20.1532 v fanout2799/A (sg13g2_buf_4)
+   0.0743    0.0510    0.0926   20.2457 v fanout2799/X (sg13g2_buf_4)
+                                          net2799 (net)
+             0.0514    0.0035   20.2493 v fanout2798/A (sg13g2_buf_2)
+   0.0720    0.0823    0.1095   20.3588 v fanout2798/X (sg13g2_buf_2)
+                                          net2798 (net)
+             0.0824    0.0018   20.3606 v _16632_/B_N (sg13g2_nor2b_1)
+   0.0141    0.0483    0.0827   20.4433 v _16632_/Y (sg13g2_nor2b_1)
+                                          _10007_ (net)
+             0.0483    0.0011   20.4444 v _16634_/B1 (sg13g2_a21o_1)
+   0.0051    0.0228    0.0786   20.5230 v _16634_/X (sg13g2_a21o_1)
+                                          _10009_ (net)
+             0.0229    0.0004   20.5234 v fanout1171/A (sg13g2_buf_4)
+   0.1042    0.0605    0.0754   20.5988 v fanout1171/X (sg13g2_buf_4)
+                                          net1171 (net)
+             0.0606    0.0022   20.6010 v fanout1167/A (sg13g2_buf_4)
+   0.1060    0.0641    0.1009   20.7019 v fanout1167/X (sg13g2_buf_4)
+                                          net1167 (net)
+             0.0642    0.0028   20.7046 v fanout1165/A (sg13g2_buf_8)
+   0.1262    0.0449    0.0783   20.7829 v fanout1165/X (sg13g2_buf_8)
+                                          net1165 (net)
+             0.0458    0.0052   20.7881 v _16673_/C1 (sg13g2_a221oi_1)
+   0.0181    0.1840    0.1311   20.9191 ^ _16673_/Y (sg13g2_a221oi_1)
+                                          _10048_ (net)
+             0.1840    0.0013   20.9204 ^ fanout905/A (sg13g2_buf_4)
+   0.0940    0.0721    0.1528   21.0732 ^ fanout905/X (sg13g2_buf_4)
+                                          net905 (net)
+             0.0751    0.0112   21.0844 ^ fanout823/A (sg13g2_buf_2)
+   0.0564    0.0795    0.1113   21.1957 ^ fanout823/X (sg13g2_buf_2)
+                                          net823 (net)
+             0.0796    0.0026   21.1982 ^ fanout810/A (sg13g2_buf_2)
+   0.0462    0.0681    0.1049   21.3031 ^ fanout810/X (sg13g2_buf_2)
+                                          net810 (net)
+             0.0695    0.0078   21.3109 ^ fanout805/A (sg13g2_buf_2)
+   0.0601    0.0841    0.1139   21.4248 ^ fanout805/X (sg13g2_buf_2)
+                                          net805 (net)
+             0.0849    0.0065   21.4313 ^ fanout804/A (sg13g2_buf_2)
+   0.0563    0.0796    0.1145   21.5458 ^ fanout804/X (sg13g2_buf_2)
+                                          net804 (net)
+             0.0798    0.0035   21.5493 ^ fanout803/A (sg13g2_buf_2)
+   0.0635    0.0882    0.1230   21.6722 ^ fanout803/X (sg13g2_buf_2)
+                                          net803 (net)
+             0.0883    0.0025   21.6747 ^ _17164_/A2 (sg13g2_a22oi_1)
+   0.0135    0.0762    0.0953   21.7701 v _17164_/Y (sg13g2_a22oi_1)
+                                          _10539_ (net)
+             0.0762    0.0011   21.7711 v _17169_/C (sg13g2_and3_1)
+   0.0051    0.0204    0.0774   21.8486 v _17169_/X (sg13g2_and3_1)
+                                          _10544_ (net)
+             0.0204    0.0003   21.8489 v _17170_/B1 (sg13g2_a21oi_1)
+   0.0077    0.0639    0.0565   21.9054 ^ _17170_/Y (sg13g2_a21oi_1)
+                                          _10545_ (net)
+             0.0639    0.0006   21.9060 ^ _17175_/A1 (sg13g2_a221oi_1)
+   0.0046    0.0610    0.0670   21.9729 v _17175_/Y (sg13g2_a221oi_1)
+                                          _10550_ (net)
+             0.0610    0.0003   21.9733 v _17176_/A2 (sg13g2_o21ai_1)
+   0.0090    0.0853    0.0919   22.0652 ^ _17176_/Y (sg13g2_o21ai_1)
+                                          _10551_ (net)
+             0.0854    0.0009   22.0660 ^ _17193_/A (sg13g2_nand4_1)
+   0.0087    0.0976    0.1047   22.1707 v _17193_/Y (sg13g2_nand4_1)
+                                          _10568_ (net)
+             0.0977    0.0005   22.1712 v _17195_/B1 (sg13g2_a21o_2)
+   0.0295    0.0500    0.1375   22.3087 v _17195_/X (sg13g2_a21o_2)
+                                          _10570_ (net)
+             0.0505    0.0041   22.3128 v _17199_/B (sg13g2_nor3_2)
+   0.0635    0.2677    0.2230   22.5358 ^ _17199_/Y (sg13g2_nor3_2)
+                                          _10574_ (net)
+             0.2678    0.0042   22.5400 ^ _17200_/B (sg13g2_and2_1)
+   0.0071    0.0326    0.1118   22.6518 ^ _17200_/X (sg13g2_and2_1)
+                                          _10575_ (net)
+             0.0326    0.0005   22.6523 ^ fanout47/A (sg13g2_buf_2)
+   0.0509    0.0718    0.0932   22.7455 ^ fanout47/X (sg13g2_buf_2)
+                                          net47 (net)
+             0.0719    0.0024   22.7479 ^ fanout46/A (sg13g2_buf_1)
+   0.0219    0.0629    0.0919   22.8398 ^ fanout46/X (sg13g2_buf_1)
+                                          net46 (net)
+             0.0629    0.0007   22.8405 ^ _25724_/B (sg13g2_and2_1)
+   0.0132    0.0448    0.0871   22.9276 ^ _25724_/X (sg13g2_and2_1)
+                                          _09573_ (net)
+             0.0448    0.0007   22.9283 ^ fanout20/A (sg13g2_buf_2)
+   0.0471    0.0670    0.0941   23.0225 ^ fanout20/X (sg13g2_buf_2)
+                                          net20 (net)
+             0.0670    0.0011   23.0236 ^ fanout19/A (sg13g2_buf_2)
+   0.0358    0.0550    0.0917   23.1152 ^ fanout19/X (sg13g2_buf_2)
+                                          net19 (net)
+             0.0551    0.0016   23.1169 ^ _25747_/C (sg13g2_nand3_1)
+   0.0296    0.1868    0.1708   23.2877 v _25747_/Y (sg13g2_nand3_1)
+                                          _09591_ (net)
+             0.1868    0.0015   23.2891 v _25748_/A2 (sg13g2_o21ai_1)
+   0.0024    0.0676    0.0897   23.3788 ^ _25748_/Y (sg13g2_o21ai_1)
+                                          _02741_ (net)
+             0.0676    0.0002   23.3790 ^ _28868_/D (sg13g2_dfrbpq_1)
+                                23.3790   data arrival time
+
+                    1000.0000 1000.0000   clock clk (rise edge)
+                       0.5909 1000.5909   clock network delay (propagated)
+                      -1.0000  999.5910   clock uncertainty
+                       0.0000  999.5910   clock reconvergence pessimism
+                               999.5910 ^ _28868_/CLK (sg13g2_dfrbpq_1)
+                      -0.0879  999.5031   library setup time
+                               999.5031   data required time
+-------------------------------------------------------------------------------
+                               999.5031   data required time
+                               -23.3790   data arrival time
+-------------------------------------------------------------------------------
+                               976.1241   slack (MET)
+
+
+Startpoint: sense_n[612] (input port clocked by clk)
+Endpoint: _29507_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+  20.0000   20.0000 ^ input external delay
+   0.0000   20.0000 ^ sense_n[612] (in)
+   0.1814   20.1814 ^ wire2848/X (sg13g2_buf_2)
+   0.0189   20.2003 ^ _29507_/D (sg13g2_dfrbpq_1)
+            20.2003   data arrival time
+
+1000.0000 1000.0000   clock clk (rise edge)
+   0.5779 1000.5779   clock network delay (propagated)
+  -1.0000  999.5779   clock uncertainty
+   0.0000  999.5779   clock reconvergence pessimism
+           999.5779 ^ _29507_/CLK (sg13g2_dfrbpq_1)
+  -0.1002  999.4777   library setup time
+           999.4777   data required time
+-------------------------------------------------------------
+           999.4777   data required time
+           -20.2003   data arrival time
+-------------------------------------------------------------
+           979.2774   slack (MET)
+
+
+Startpoint: _28679_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: bank_en[4] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.5844    0.5844   clock network delay (propagated)
+   0.0000    0.5844 ^ _28679_/CLK (sg13g2_dfrbpq_2)
+   0.1685    0.7529 v _28679_/Q (sg13g2_dfrbpq_2)
+   0.0044    0.7573 v bank_en[4] (out)
+             0.7573   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.0500    0.0500   clock uncertainty
+   0.0000    0.0500   clock reconvergence pessimism
+   0.2000    0.2500   output external delay
+             0.2500   data required time
+-------------------------------------------------------------
+             0.2500   data required time
+            -0.7573   data arrival time
+-------------------------------------------------------------
+             0.5073   slack (MET)
+
+
+Startpoint: _28696_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: excite (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.6083    0.6083   clock network delay (propagated)
+   0.0000    0.6083 ^ _28696_/CLK (sg13g2_dfrbpq_2)
+   0.1778    0.7860 ^ _28696_/Q (sg13g2_dfrbpq_2)
+   0.1263    0.9123 ^ wire2591/X (sg13g2_buf_4)
+   0.0789    0.9912 ^ wire2590/X (sg13g2_buf_16)
+   0.0878    1.0790 ^ max_length2592/X (sg13g2_buf_16)
+   0.0839    1.1629 ^ excite (out)
+             1.1629   data arrival time
+
+1000.0000 1000.0000   clock clk (rise edge)
+   0.0000 1000.0000   clock network delay (propagated)
+  -1.0000  999.0001   clock uncertainty
+   0.0000  999.0001   clock reconvergence pessimism
+ -10.0000  989.0000   output external delay
+           989.0000   data required time
+-------------------------------------------------------------
+           989.0000   data required time
+            -1.1629   data arrival time
+-------------------------------------------------------------
+           987.8371   slack (MET)
+
+
+worst slack 976.10602
+worst slack 0.13442
+tns 0.00000
+Design area 416927 u^2 55% utilization.

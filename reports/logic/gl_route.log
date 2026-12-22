@@ -1,0 +1,3 @@
+{'kind': 'quick', 'packets': 10856, 'counts': {'rejected': 39, 'UNSAT': 2, 'exact': 13, 'SAT': 16, 'captures': 5, 'readback': 67, 'stream': 11, 'INDETERMINATE': 6}, 'max_stream_words': 5042}
+PASS packets=10856 cycles=11799
+sim/tb.sv:50: $finish called at 11799000000 (1ps)

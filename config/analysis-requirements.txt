@@ -1,0 +1,6 @@
+-r verification-requirements.txt
+scipy==1.17.0
+pyamg==5.4.1
+matplotlib==3.10.8
+reportlab==4.4.9
+Pillow==13.0.0

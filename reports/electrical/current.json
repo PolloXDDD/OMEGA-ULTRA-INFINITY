@@ -1,0 +1,252 @@
+{
+  "layout_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "reference": "SG13G2 Process Specification Rev. 1.2, table 2.15 and A.v, 11 years at 105 C",
+  "reference_bus_M4_mA": 4.84,
+  "reference_narrow_M5_mA": 0.6,
+  "reference_single_V4_mA": 0.4,
+  "method": "PSP common drive, 420 ns integration per pulse pair. V4 estimates use the 1 MHz AC current split. Compare pulse, mean absolute and RMS separately. No foundry pulse derating, thermal, EM or IR-drop qualification.",
+  "cases": [
+    {
+      "name": "max_both",
+      "per_output_fF": 25.0,
+      "peak_mA": 1.247963185544,
+      "charge_abs_pC": 98.98798732400527,
+      "max_injection_fraction_1MHz": 0.06659862231217414,
+      "estimated_peak_on_one_V4_mA": 0.08311262885354256,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 49.49399366200264,
+          "rms_uA": 208.40666477562155,
+          "max_V4_mean_abs_uA": 3.2962317906168543,
+          "max_V4_rms_uA": 13.879596754731507
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 32.99599577466842,
+          "rms_uA": 170.16332923184572,
+          "max_V4_mean_abs_uA": 2.1974878604112362,
+          "max_V4_rms_uA": 11.332643294893835
+        }
+      ]
+    },
+    {
+      "name": "min_open",
+      "per_output_fF": 25.0,
+      "peak_mA": 3.809489856469,
+      "charge_abs_pC": 23.26749586606992,
+      "max_injection_fraction_1MHz": 0.07116949115331121,
+      "estimated_peak_on_one_V4_mA": 0.27111945463859927,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 11.63374793303496,
+          "rms_uA": 173.47753955284614,
+          "max_V4_mean_abs_uA": 0.8279679205999841,
+          "max_V4_rms_uA": 12.346308216504479
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 7.75583195535664,
+          "rms_uA": 141.64381791265322,
+          "max_V4_mean_abs_uA": 0.5519786137333228,
+          "max_V4_rms_uA": 10.080718445855798
+        }
+      ]
+    },
+    {
+      "name": "typ_both",
+      "per_output_fF": 25.0,
+      "peak_mA": 2.3136108581580004,
+      "charge_abs_pC": 107.6218226115699,
+      "max_injection_fraction_1MHz": 0.06909434210590594,
+      "estimated_peak_on_one_V4_mA": 0.1598574201335075,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 53.81091130578495,
+          "rms_uA": 290.758799701829,
+          "max_V4_mean_abs_uA": 3.718029514792467,
+          "max_V4_rms_uA": 20.089787976900755
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 35.8739408705233,
+          "rms_uA": 237.4035658311929,
+          "max_V4_mean_abs_uA": 2.478686343194978,
+          "max_V4_rms_uA": 16.403243194702405
+        }
+      ]
+    },
+    {
+      "name": "typ_lower",
+      "per_output_fF": 25.0,
+      "peak_mA": 2.311239564323,
+      "charge_abs_pC": 70.4330941122403,
+      "max_injection_fraction_1MHz": 0.0691021891841333,
+      "estimated_peak_on_one_V4_mA": 0.15971171362370176,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 35.21654705612015,
+          "rms_uA": 235.16546563901287,
+          "max_V4_mean_abs_uA": 2.433540497083947,
+          "max_V4_rms_uA": 16.250448496161866
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 23.477698037413433,
+          "rms_uA": 192.01179864653065,
+          "max_V4_mean_abs_uA": 1.622360331389298,
+          "max_V4_rms_uA": 13.268435635658271
+        }
+      ]
+    },
+    {
+      "name": "typ_open",
+      "per_output_fF": 25.0,
+      "peak_mA": 2.298649688037,
+      "charge_abs_pC": 21.37927425935133,
+      "max_injection_fraction_1MHz": 0.069152246653417,
+      "estimated_peak_on_one_V4_mA": 0.15895679019693468,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 10.689637129675665,
+          "rms_uA": 129.22691107881644,
+          "max_V4_mean_abs_uA": 0.7392124234268561,
+          "max_V4_rms_uA": 8.936331229181501
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 7.12642475311711,
+          "rms_uA": 105.51333105970491,
+          "max_V4_mean_abs_uA": 0.49280828228457074,
+          "max_V4_rms_uA": 7.296483894664359
+        }
+      ]
+    },
+    {
+      "name": "max_both",
+      "per_output_fF": 150.0,
+      "peak_mA": 1.2480106876869999,
+      "charge_abs_pC": 98.98758307185983,
+      "max_injection_fraction_1MHz": 0.06659862231217414,
+      "estimated_peak_on_one_V4_mA": 0.08311579243082323,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 49.493791535929915,
+          "rms_uA": 208.39790290699278,
+          "max_V4_mean_abs_uA": 3.296218329298878,
+          "max_V4_rms_uA": 13.879013226351951
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 32.995861023953275,
+          "rms_uA": 170.1561751960678,
+          "max_V4_mean_abs_uA": 2.1974788861992516,
+          "max_V4_rms_uA": 11.332166845967054
+        }
+      ]
+    },
+    {
+      "name": "min_open",
+      "per_output_fF": 150.0,
+      "peak_mA": 3.813259171685,
+      "charge_abs_pC": 23.268278062591374,
+      "max_injection_fraction_1MHz": 0.07116949115331121,
+      "estimated_peak_on_one_V4_mA": 0.27138771488451846,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 11.634139031295687,
+          "rms_uA": 173.3507974833172,
+          "max_V4_mean_abs_uA": 0.8279957548641911,
+          "max_V4_rms_uA": 12.337288047908388
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 7.756092687530458,
+          "rms_uA": 141.54033344622314,
+          "max_V4_mean_abs_uA": 0.5519971699094607,
+          "max_V4_rms_uA": 10.073353509037696
+        }
+      ]
+    },
+    {
+      "name": "typ_both",
+      "per_output_fF": 150.0,
+      "peak_mA": 2.313584445698,
+      "charge_abs_pC": 107.62212377794869,
+      "max_injection_fraction_1MHz": 0.06909434210590594,
+      "estimated_peak_on_one_V4_mA": 0.15985559518196038,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 53.81106188897434,
+          "rms_uA": 290.74741915643506,
+          "max_V4_mean_abs_uA": 3.7180399192388704,
+          "max_V4_rms_uA": 20.089001645603954
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 35.87404125931623,
+          "rms_uA": 237.39427365478966,
+          "max_V4_mean_abs_uA": 2.4786932794925804,
+          "max_V4_rms_uA": 16.40260115788709
+        }
+      ]
+    },
+    {
+      "name": "typ_lower",
+      "per_output_fF": 150.0,
+      "peak_mA": 2.311238607561,
+      "charge_abs_pC": 70.43311996405944,
+      "max_injection_fraction_1MHz": 0.0691021891841333,
+      "estimated_peak_on_one_V4_mA": 0.15971164750935304,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 35.21655998202972,
+          "rms_uA": 235.14623791481284,
+          "max_V4_mean_abs_uA": 2.433541390292596,
+          "max_V4_rms_uA": 16.249119818326616
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 23.477706654686482,
+          "rms_uA": 191.99609927546229,
+          "max_V4_mean_abs_uA": 1.6223609268617307,
+          "max_V4_rms_uA": 13.267350774748634
+        }
+      ]
+    },
+    {
+      "name": "typ_open",
+      "per_output_fF": 150.0,
+      "peak_mA": 2.298676291305,
+      "charge_abs_pC": 21.379387839196593,
+      "max_injection_fraction_1MHz": 0.069152246653417,
+      "estimated_peak_on_one_V4_mA": 0.1589586298726852,
+      "estimates": [
+        {
+          "period_us": 2,
+          "mean_abs_uA": 10.689693919598296,
+          "rms_uA": 129.13472629014302,
+          "max_V4_mean_abs_uA": 0.7392163505775934,
+          "max_V4_rms_uA": 8.929956443937463
+        },
+        {
+          "period_us": 3,
+          "mean_abs_uA": 7.126462613065531,
+          "rms_uA": 105.43806249493953,
+          "max_V4_mean_abs_uA": 0.49281090038506226,
+          "max_V4_rms_uA": 7.291278904308455
+        }
+      ]
+    }
+  ],
+  "largest_estimated_V4_mA": 0.27138771488451846,
+  "largest_total_peak_mA": 3.813259171685
+}

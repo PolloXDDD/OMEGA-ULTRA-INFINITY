@@ -1,0 +1,28 @@
+{
+  "method": "Exact per-pin logic DAGs. Same named state boundaries. Strip only non-inverting buffers and SG13G2 drive-strength suffixes.",
+  "inputs": {
+    "core.v": "bb43a382d0302c97f758570160a76b7e533f587b02c4c7030b05c994e3cba2e5",
+    "route.v": "7eaa94eb5a628dce31ad4e586400516d4a13715f068a61ea9b64e99f8ee6b1db"
+  },
+  "mapped": {
+    "input_bits": 1019,
+    "output_bits": 46,
+    "registers": 3984,
+    "clock_loads_without_output": 0,
+    "noninverting_buffers": 0
+  },
+  "routed": {
+    "input_bits": 1019,
+    "output_bits": 46,
+    "registers": 3984,
+    "clock_loads_without_output": 41,
+    "noninverting_buffers": 3621
+  },
+  "resized_registers": 1020,
+  "matched_sink_pins": 11998,
+  "matched_data": 3984,
+  "matched_clock": 3984,
+  "matched_reset": 3984,
+  "matched_output_bits": 46,
+  "mismatches": 0
+}

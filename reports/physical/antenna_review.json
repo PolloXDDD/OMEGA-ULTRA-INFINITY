@@ -1,0 +1,14 @@
+{
+  "flagged_nets": 694,
+  "flagged_layer_checks": 791,
+  "grouped_sources": {
+    "driver": 295,
+    "receiver": 396,
+    "input_protection": 3
+  },
+  "min_output_diffusion_um2": 0.6772,
+  "above_threshold": 694,
+  "openroad_unprotected_limit": 200,
+  "largest_openroad_ratio": 1083.99,
+  "comment": "Port-to-cell association from DEF, output diffusion in library geometries read from the delivered GDS. The IHP antenna deck determines final ratios."
+}

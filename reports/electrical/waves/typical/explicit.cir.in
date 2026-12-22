@@ -1,0 +1,36 @@
+* OMEGA SG13G2 typ / open - 4 sensing receivers
+* Standard cell MOS definitions from IHP Open PDK (Apache-2.0)
+.temp 25
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerDIO.lib dio_tt
+.include @PDK_ELECTRICAL@/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
+Vdd vd 0 1.2
+Vrx vr 0 1.2
+Vcl vc 0 1.2
+Vin input 0 pulse(0 1.2 20n 0.5n 0.5n 180n 420n)
+Xdrive drv input vd 0 sg13g2_buf_8
+Vmeas drv source 0
+Raccess source mesh 3.725483639
+Cmetal mesh 0 4.839252021p
+Xr0 out mesh vr vr 0 sg13g2_nand2_1
+Xq0 mesh vc 0 sg13g2_antennanp
+Xr1 out mesh vr vr 0 sg13g2_nand2_1
+Xq1 mesh vc 0 sg13g2_antennanp
+Xr2 out mesh vr vr 0 sg13g2_nand2_1
+Xq2 mesh vc 0 sg13g2_antennanp
+Xr3 out mesh vr vr 0 sg13g2_nand2_1
+Xq3 mesh vc 0 sg13g2_antennanp
+Cload out 0 100.0f
+.options method=gear maxord=2 reltol=0.001 abstol=1p vntol=1u chgtol=1f itl4=100
+.tran 0.05n 420n 0 0.10n
+.control
+pre_osdi @OSDI_DIR@/psp103.osdi
+pre_osdi @OSDI_DIR@/psp103_nqs.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=12
+run
+wrdata explicit.dat v(input) v(drv) v(mesh) v(out) i(Vmeas) i(Vdd) i(Vrx) i(Vcl)
+quit
+.endc
+.end

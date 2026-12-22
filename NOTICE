@@ -1,0 +1,14 @@
+OMEGA ULTRA INFINITY
+Copyright 2026 PolloXDDD
+Licensed under the Apache License, Version 2.0.
+
+The layout and associated netlists incorporate SG13G2 standard cells, SPICE
+and CDL definitions from IHP Open PDK, copyright IHP PDK Authors. The D25
+display profile adapts the original IHP layer colors. The SPICE study scales
+the multiplicity of selected gates. The files retain the Apache-2.0 license.
+https://github.com/IHP-GmbH/IHP-Open-PDK
+
+The project is based on the Tiny Tapeout analog template and uses block pin
+locations from tt-support-tools. The RTL, physical generator, experiments,
+test fixtures and project documentation have been changed for this design.
+https://github.com/TinyTapeout/tt-support-tools

@@ -1,0 +1,410 @@
+{
+  "format": "ngspice wrdata, whitespace columns, time in s, voltages in V, currents in A",
+  "grid_hash": "f043074bc5d36878ef3626da4b5698c309aedaef5cef8b0f380de684dff5697c",
+  "runs": [
+    {
+      "group": "typical",
+      "name": "audit",
+      "rows": 4249,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "03067f87ccd2e8f88f2be96da3b29a2e9fbbf3bbd9ff274db8e9101cf5918f61",
+      "deck_sha256": "e50ec9d9fb438b7b25be9679ca0440ebfa97ef074adac18ebd8c78ad05bcc8f7"
+    },
+    {
+      "group": "typical",
+      "name": "explicit",
+      "rows": 4249,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "5050e74a72429a1d3b0bd642518c0dfdcb44909a21e699fd47b0db9106be86a3",
+      "deck_sha256": "704870a490706e663b102f69fe5918b5870dccfd9e9650ecbc3b37ebbf2527af"
+    },
+    {
+      "group": "typical",
+      "name": "max_both",
+      "rows": 4237,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "850d7e016c1dccb705ae704818f4f1061babd2a777aaf93d086fbe30ff0ebde5",
+      "deck_sha256": "3489f973b3ac3a8c92c9b0f56b6efad9ec7c4c048a3ae96e5919e5541ba948e4"
+    },
+    {
+      "group": "typical",
+      "name": "min_open",
+      "rows": 4257,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "7349809c71f9b949c8288ad11f0b077f408b45865a3aaf0a6caefef2a1ee0487",
+      "deck_sha256": "6bbbe1187999f37302bbff5498125a8fd6306c86663c66242dfb9dff203ae97a"
+    },
+    {
+      "group": "typical",
+      "name": "typ_both",
+      "rows": 4244,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "eb589e3465199d69a61c3b663d5521ec7aa5e9a548ead375f4530277f2e36abf",
+      "deck_sha256": "e3cb0a3b8d0a45928d48b1327c5a4fdd9b249d8e4d8ce2bec35d67b09a302363"
+    },
+    {
+      "group": "typical",
+      "name": "typ_lower",
+      "rows": 4241,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "ab61258bb0b9559756de106d2fe2c422c8dad53577c9ce8a0a1762a60989a094",
+      "deck_sha256": "4d8fb3bd3b9bbe4854e16fbe069e1ed5a104f0de5ff799783820cffa68988407"
+    },
+    {
+      "group": "typical",
+      "name": "typ_open",
+      "rows": 4249,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "1d83ac1c57d6222a31a20a0ff2a051f42e22082689b9bf6414f5ca8b66edca45",
+      "deck_sha256": "f5aba482a96814424417681a074208be3b4cbf35e928650336260e0f141d59e8"
+    },
+    {
+      "group": "heavy",
+      "name": "audit",
+      "rows": 4243,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "7019ef9096c101d2c81e2f46a2fbc0ab6de442a81e028e4dd083906cffff1930",
+      "deck_sha256": "9d439ee8b24df3fc10d8c3d10923ef39c76826de363d0cbdb36826200723dc7a"
+    },
+    {
+      "group": "heavy",
+      "name": "explicit",
+      "rows": 4243,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "30510c90aa5f2947dcb0dd87459034c26a8e5d9cc8a076d823ee2c07b0ddae19",
+      "deck_sha256": "8b520496fc59dfb6a4f80137a368112b5bce239f54d4ee370a74b48d0fb6ca6a"
+    },
+    {
+      "group": "heavy",
+      "name": "max_both",
+      "rows": 4237,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "fcb4614a084b4852c3d1168a3aaeedf73a4c05a324ae0343066c7ab2a99f9d21",
+      "deck_sha256": "94145b303c24d345921f3a7608b44be134d7b0c9a5aabb0d9b825de5cd4a354d"
+    },
+    {
+      "group": "heavy",
+      "name": "min_open",
+      "rows": 4251,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "3de787b25215d65f02873af3c3d5f32ee3009b53f6e6ce62892444fa9a27db70",
+      "deck_sha256": "6ebe9e9a15075006d7d886f269ee3d14494450c0b90293fed022efaa77a48919"
+    },
+    {
+      "group": "heavy",
+      "name": "typ_both",
+      "rows": 4244,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "982099f3eae25b979af553a9337a8adadc4f06e969ec6019b265803a4f35c28a",
+      "deck_sha256": "eaa32fd23c67af397e5c9e36aca6215cb593045008ef056b8a3ce1ac9f231bbd"
+    },
+    {
+      "group": "heavy",
+      "name": "typ_lower",
+      "rows": 4241,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "f318264a026b868902637eb3cc504129515607922de89b5ba1e15c26ce4e1bc7",
+      "deck_sha256": "312ac06caddb03705ea9b4dd6a7fcbe118348aac8596252df9feb3f2d4d9a4bb"
+    },
+    {
+      "group": "heavy",
+      "name": "typ_open",
+      "rows": 4244,
+      "columns": [
+        "time",
+        "v(input)",
+        "v(drv)",
+        "v(mesh)",
+        "v(out)",
+        "i(Vmeas)",
+        "i(Vdd)",
+        "i(Vrx)",
+        "i(Vcl)"
+      ],
+      "trace_sha256": "4ee53271529f07fc473e303105db8efd178338cbb00509c4a07f8c2439ab4a75",
+      "deck_sha256": "c2bb6fcc936105f58f29d1c8cf03a05e91faf1669123569fd017be3f0570cf40"
+    },
+    {
+      "group": "path",
+      "name": "early_row534_level0",
+      "rows": 1718,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "800b8e15aef95035ed8787e37c40349d99c74f4aa00a807b821c2af43a8929b7",
+      "deck_sha256": "1dad129f1f070b88326c27cd18c6083a5878bc4f0e97e1d21e457c85653a6588"
+    },
+    {
+      "group": "path",
+      "name": "early_row534_level1",
+      "rows": 1698,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "9a36c50cd8eb2a6c2093bdf5ebb21045c9b6178ad9b179d69dde5cd55f391920",
+      "deck_sha256": "18bcb13c18c71e9df92600753e09c89c5cac758899d9f71cb593800735af80f8"
+    },
+    {
+      "group": "path",
+      "name": "repeater_row326_level0",
+      "rows": 1672,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "7d6f1f265e5991208029d1005606673b06db1fa243e9eba76887c1c975d01772",
+      "deck_sha256": "ccdc66968eddad5d1a447476f8291f49e70a3d7fa2b34ccdd03c94e6514204ec"
+    },
+    {
+      "group": "path",
+      "name": "repeater_row326_level1",
+      "rows": 1662,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "9ae9b8702897df11b395c7c281fa6d6b1cc333cd8e303a50f5bab14f4df2f097",
+      "deck_sha256": "47dd0c2868b6e46090aa61949835bd421b5bf1511b648b8f8acfac19c47e233a"
+    },
+    {
+      "group": "path",
+      "name": "slow_row475_level0",
+      "rows": 1671,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "7088d65190f73b0adff48a4fb9a041b91e7a1e636452529a1d4649494eac4719",
+      "deck_sha256": "85329ccb8aec47f90dc644d09641a5bc5cb1fdae4b380ac7b7825b6d1574301b"
+    },
+    {
+      "group": "path",
+      "name": "slow_row475_level1",
+      "rows": 1661,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "8dbd104f5e854a1c61ec4a0a7502bd712d6f3e08fab3e19ba1bb88adb57aa11d",
+      "deck_sha256": "790077395cfde3c219771fb197c5117bcb69cba669becbfde903b2ae000eef3d"
+    },
+    {
+      "group": "path",
+      "name": "typ_row475_level0",
+      "rows": 1724,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "df7762778f4b91425451d12f3891d47b4a1e36e7453f9ec046f5d40a3bff99cc",
+      "deck_sha256": "671af8da5cf7cdf5003378bdf7a3b3c377219bde629cb7048590c16f850d875d"
+    },
+    {
+      "group": "path",
+      "name": "typ_row475_level1",
+      "rows": 1710,
+      "columns": [
+        "time",
+        "v(clk)",
+        "v(input)",
+        "v(ben)",
+        "v(ena)",
+        "v(mesh)",
+        "v(y)",
+        "v(d)",
+        "v(q)",
+        "i(Vdd)"
+      ],
+      "trace_sha256": "f6219164aa2d02563d0e0aa5474b904bea6281a70137163c5feec7938d467160",
+      "deck_sha256": "5910817737974639816f2f847d3b0cd3a3244562a3d01691eb1cecb767c69abb"
+    }
+  ]
+}

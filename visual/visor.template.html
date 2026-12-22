@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA ULTRA INFINITY · Inspección física</title>
+<style>
+*{box-sizing:border-box} html{color-scheme:dark;font:15px/1.46 system-ui,sans-serif;--muted:#99adc3;--edge:#283b53;--main:#eef5fc;--teal:#28deca;--rose:#ff6298;--amber:#ffbf65;background:#081221;color:var(--main)}
+body{max-width:1480px;margin:auto;padding:20px clamp(12px,3.8vw,62px) 30px}button,input{font:inherit;color:inherit;accent-color:var(--teal)}button,input[type=number],select,summary{cursor:pointer}button,input[type=number]{border-radius:7px;border:1px solid var(--edge);background:#122238;padding:6px 12px}button:hover{background:#28405a}button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+header,.row,.tools,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:5px 0 20px;border-bottom:1px solid var(--edge);flex-wrap:wrap}.brand{gap:15px}.omega{font:500 47px Georgia;color:var(--teal)}h1{font-size:clamp(18px,2vw,25px);line-height:1.15;letter-spacing:.045em;margin:0}h2{font-size:17px;font-weight:650;line-height:1.3;margin:0}.brand small{display:block;margin-top:5px}
+small,.hint,footer,dt{font-size:13px;color:var(--muted)}code,output,dd,.mono,input[type=number]{font:14px/1.45 ui-monospace,'DejaVu Sans Mono',monospace;font-variant-numeric:tabular-nums}.kicker{text-transform:uppercase;letter-spacing:.115em;color:var(--teal);font-size:11px;font-weight:650}.stamp{text-align:right}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,30%);gap:20px;padding-top:20px}section,aside{min-width:0}section,.panel{border:1px solid var(--edge);border-radius:13px;background:#0d1a2b;overflow:hidden}
+section{display:flex;flex-direction:column}.tools{flex-wrap:wrap;padding:15px 18px}.group{display:flex;align-items:center;gap:6px}#angle button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#052b2b;font-weight:650}
+.plot{position:relative;flex:1;min-height:455px;border-block:1px solid var(--edge);background:radial-gradient(ellipse,#162843,#071220 76%)}canvas{display:block;width:100%;touch-action:none;user-select:none;cursor:crosshair}#scene{position:absolute;height:100%;inset:0}#scene.drag{cursor:grab}#scene.drag:active{cursor:grabbing}
+.plot .anno{position:absolute;top:14px;left:18px;color:var(--muted);pointer-events:none}.anno b{color:var(--main);font-weight:570}.legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.legend label{display:flex;gap:7px;align-items:center;cursor:pointer;font-size:13px;color:#d3e2f4}.legend input{margin:0;width:16px;height:16px;accent-color:var(--tone)}.legend strong{color:var(--tone)}.deck{padding:15px 18px}.zoom{display:flex;align-items:center;gap:8px}.zoom input{width:clamp(68px,10vw,160px)}#tips{margin:10px 0 1px}.panel{padding:16px 17px}.panel+.panel{margin-top:14px}
+.map{position:relative;margin:14px 0 9px;isolation:isolate;border:1px solid #2c4057;background:#071220}.map img{display:block;width:100%}#die{position:absolute;inset:0;height:100%}
+.set{display:grid;grid-template-columns:66px 1fr 75px;gap:10px;align-items:center;margin-top:10px}.set input{min-width:0;width:100%}.set input[type=number]{text-align:right;padding:5px 6px}.pos{border-top:1px solid var(--edge);margin-top:15px;padding-top:12px}.pos output{display:block;color:#dbe7f6;font-size:13px;white-space:nowrap}
+dl{display:grid;gap:7px 6px;grid-template-columns:auto 1fr;margin:14px 0 0}dd{margin:0;text-align:right;color:#f3f6fe;font-size:13px}.badge{font-size:12px;color:var(--teal);background:#0a373a;border-radius:5px;padding:3px 7px}
+details{margin:16px 0 0;padding:12px 3px;color:#c0d0e3}summary{font-weight:600}details code{overflow-wrap:anywhere;font-size:12px}details p{font-size:14px;margin:.65em 0;max-width:94ch}
+footer{border-top:1px solid var(--edge);padding-top:16px;flex-wrap:wrap}footer strong{color:#ecd69b;font-weight:550}
+@media(max-width:960px){main{grid-template-columns:1fr;gap:14px}aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel+.panel{margin:0}.plot{min-height:475px}.stamp{text-align:left}}
+@media(max-width:630px){body{padding-top:8px}.stamp{display:none}aside{display:block}.panel+.panel{margin-top:14px}.plot{min-height:360px}h1{font-size:16px}.legend{gap:13px}.legend label{font-size:12px}.tools,.deck{padding:12px}.tools h2{width:100%}#tips{font-size:12px}.legend small{display:none}.omega{font-size:39px}.anno{font-size:12px}}
+</style>
+<header>
+ <div class="brand"><span class="omega">Ω</span><div><h1>OMEGA ULTRA INFINITY</h1><small>Inspección física · IHP SG13G2 · 130 nm</small></div></div>
+ <div class="stamp"><div class="kicker">Tiny Tapeout &nbsp; / &nbsp; 8 × 4</div><small id="signature"></small></div>
+</header>
+<main>
+ <section>
+  <div class="tools">
+   <h2>Detalle de la malla</h2>
+   <div class="group" id="angle"><button id="plane" aria-pressed="false">Planta 2D</button><button id="volume" aria-pressed="true">Vista 3D</button></div>
+   <div class="group"><label class="zoom" for="zoom"><span class="hint">Zoom</span><input type="range" id="zoom" min="4" max="40" value="34"></label><button id="reset" title="Restablecer vista">Inicio</button></div>
+  </div>
+  <div class="plot">
+   <canvas id="scene" tabindex="0" aria-label="Cruces de Metal4 y Metal5 unidos por Via4. Las flechas desplazan la selección."></canvas>
+   <div class="anno"><b id="window"></b> &nbsp; · &nbsp; <span id="amount"></span></div>
+  </div>
+  <div class="deck">
+   <div class="legend">
+    <label style="--tone:#16d8c3"><input type="checkbox" id="m4" checked><strong>M4</strong> Filas <small>260 nm</small></label>
+    <label style="--tone:#ff598d"><input type="checkbox" id="v4" checked><strong>V4</strong> Uniones <small>190 nm</small></label>
+    <label style="--tone:#ffb445"><input type="checkbox" id="m5" checked><strong>M5</strong> Columnas <small>240 nm</small></label>
+   </div>
+   <p class="hint" id="tips"></p>
+  </div>
+ </section>
+ <aside>
+  <div class="panel">
+   <div class="row"><h2>Ubicación en el chip</h2><span class="badge">1000 × 1000</span></div>
+   <div class="map"><img src="data:image/png;base64,@OVERVIEW@" alt="Vista general del GDS con el CMOS a la izquierda y la malla a la derecha"><canvas id="die" aria-label="Seleccionar una zona del rectángulo de la malla"></canvas></div>
+   <div class="row"><small>◯ &nbsp;Registro D</small><small style="color:#9ff8eb">＋ &nbsp;Cruce seleccionado</small></div>
+   <div class="set"><label for="ri">Fila</label><input type="range" id="rs" min="0" max="999" aria-label="Fila seleccionada"><input type="number" id="ri" min="0" max="999"></div>
+   <div class="set"><label for="ci">Columna</label><input type="range" id="cs" min="0" max="999" aria-label="Columna seleccionada"><input type="number" id="ci" min="0" max="999"></div>
+   <div class="pos"><small>Centro de V4 · coordenadas del GDS</small><output id="coord"></output></div>
+  </div>
+  <div class="panel">
+   <div class="row"><h2>Recorrido al CMOS</h2><span class="badge" id="bank"></span></div>
+   <dl>
+    <dt>Variable</dt><dd id="variable"></dd>
+    <dt>Puerta A · X</dt><dd id="gate"></dd>
+    <dt>Salida Y · interfaz M3</dt><dd id="terminal"></dd>
+    <dt>Trayecto a D</dt><dd id="path"></dd>
+    <dt>Registro</dt><dd id="ff"></dd>
+    <dt>Pin D · X, Y (µm)</dt><dd id="capture"></dd>
+   </dl>
+  </div>
+ </aside>
+</main>
+<details><summary>Procedencia, escalas y alcance de la inspección</summary>
+<p>El recorte se obtiene de las cajas de M4 (50/0) y M5 (67/0) y de la ocupación de V4 (66/0) leídas en el GDSII. Se comprobó la recuperación de las 1.002.000 cajas en nanómetros. El visor recorta los extremos fuera de la ventana. La vista 3D usa las alturas del archivo D25 de IHP. No hay exageración vertical.</p>
+<p>El contorno turquesa indica dónde elegir un cruce. El punto blanco en el CMOS localiza el pin D real de la fila. El recorrido procede de la extracción de conectividad, almacenada en <code>reports/taps.csv</code>. Las columnas y filas comparten una red conductora. Elegir una columna cambia la inspección visual y conserva el receptor de esa fila.</p>
+<p>La vista general oculta detalles por resolución. Los colores distinguen capas físicas. Para inspeccionar otras formas o el conjunto de la alimentación, abre el GDSII u OASIS en KLayout con <code>config/omega.lyp</code>.</p>
+<p>SHA-256 del GDSII<br><code id="fullsha"></code></p><p>SHA-256 de las cajas ordenadas<br><code id="boxsha"></code></p></details>
+<footer><span>1.000.000 de uniones V4 &nbsp;·&nbsp; 1.000 receptores &nbsp;·&nbsp; 21 bancos</span><strong>Diseño experimental · Sin mediciones en silicio</strong></footer>
+<script>
+"use strict";
+const DATA=/*OMEGA_DATA*/null;
+const el=id=>document.getElementById(id),clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+const X=DATA.cols.map(b=>(b[0]+b[2])/2),Y=DATA.rows.map(b=>(b[1]+b[3])/2);
+const occupied=atob(DATA.cuts), present=(r,c)=>{let i=r*X.length+c;return occupied.charCodeAt(i>>3)&1<<(i&7)};
+const um=x=>(x/1000).toFixed(3).replace('.',','), put=(n,v)=>el(n).textContent=v;
+let row=475,col=500,theta=.62,tilt=.62,three=true,scheduled=false,projection=null;
+const tones={50:['#18d8c2','#12867d','#0f6968','#062d32'],66:['#ff669c','#d23b78','#9b305d','#511c3d'],67:['#ffc061','#cb8730','#a06522','#603f24']};
+function screen(c){
+ let w=c.clientWidth,h=c.clientHeight,ratio=Math.min(window.devicePixelRatio||1,2),g=c.getContext('2d');
+ c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);
+ g.setTransform(ratio,0,0,ratio,0,0);g.lineJoin='round';g.lineCap='round';
+ return [g,w,h];
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(refresh)}}
+function select(r,c){row=clamp(Math.round(r),0,Y.length-1);col=clamp(Math.round(c),0,X.length-1);schedule()}
+function drawMap(d){
+ const [g,w,h]=screen(el('die')),sx=x=>x/DATA.size[0]*w,sy=y=>(1-y/DATA.size[1])*h;
+ const x=sx(X[col]),y=sy(Y[row]),left=sx(DATA.rows[0][0]),top=sy(DATA.cols[0][3]),
+ right=sx(DATA.rows[0][2]),bottom=sy(DATA.cols[0][1]);
+ g.lineWidth=1;g.strokeStyle='#43eadc';g.strokeRect(left,top,right-left,bottom-top);
+ g.fillStyle='#040d1d50';g.fillRect(0,0,w,h);
+ g.beginPath();g.moveTo(x-7,y);g.lineTo(x+7,y);g.moveTo(x,y-7);g.lineTo(x,y+7);
+ g.strokeStyle='#021732';g.lineWidth=4;g.stroke();g.lineWidth=2;g.strokeStyle='#9ffff0';g.stroke();
+ g.beginPath();g.arc(sx(d.D_x_nm),sy(d.D_y_nm),4,0,2*Math.PI);
+ g.strokeStyle='#0b1624';g.lineWidth=5;g.stroke();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
+}
+function refresh(){
+ scheduled=false;
+ const d=DATA.receivers[row];
+ for(let id of ['rs','ri'])el(id).value=row;
+ for(let id of ['cs','ci'])el(id).value=col;
+ put('coord',um(X[col])+' µm  ×  '+um(Y[row])+' µm');put('bank','Banco '+d.bank);
+ put('variable','x['+row+']');put('gate',um(d.gate1_x_nm)+' µm');
+ put('terminal','Y = '+um(d.interface_y_nm)+' µm');put('path',d.buffers?'1 búfer':'Directo');
+ put('ff',d.ff);put('capture',um(d.D_x_nm)+' · '+um(d.D_y_nm));
+ drawMap(d);
+ const cv=el('scene'), [g,w,h]=screen(cv);
+ const nx=44-Number(el('zoom').value),ny=Math.round(nx*.8);
+ const i=clamp(row-Math.floor(ny/2),0,Y.length-ny),j=clamp(col-Math.floor(nx/2),0,X.length-nx);
+ const left=Math.max(DATA.rows[0][0],X[j]-(X[1]-X[0])/2),right=Math.min(DATA.rows[0][2],X[j+nx-1]+(X[1]-X[0])/2);
+ const low=Math.max(DATA.cols[0][1],Y[i]-(Y[1]-Y[0])/2),high=Math.min(DATA.cols[0][3],Y[i+ny-1]+(Y[1]-Y[0])/2);
+ const cx=(left+right)/2,cy=(low+high)/2,cz=(DATA.z[50][0]+DATA.z[67][1])/2;
+ const sn=three?Math.sin(theta):0,cs=three?Math.cos(theta):1,u=three?Math.sin(tilt):1,v=three?Math.cos(tilt):0;
+ const spanX=Math.abs(cs)*(right-left)+Math.abs(sn)*(high-low);
+ const spanY=u*(Math.abs(sn)*(right-left)+Math.abs(cs)*(high-low))+v*(DATA.z[67][1]-DATA.z[50][0]);
+ const scale=Math.min((w-58)/spanX,(h-98)/spanY),midY=h/2+5;
+ const point=(x,y,z)=>[w/2+scale*((x-cx)*cs-(y-cy)*sn),midY-scale*(u*((x-cx)*sn+(y-cy)*cs)+v*(z-cz))];
+ projection=(x,y)=>{let a=(x-w/2)/scale,b=(midY-y)/(scale*u);return [cx+cs*a+sn*b,cy-sn*a+cs*b]};
+ function face(points,fill,stroke,lw=.68){
+  g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();
+  g.fillStyle=fill;g.fill();g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();
+ }
+ const bins={50:[],66:[],67:[]};
+ function prism(m,a,b,x,y){bins[m].push([sn*(a+x)+cs*(b+y),a,b,x,y])}
+ for(let r=i;r<i+ny;r++)prism(50,left,DATA.rows[r][1],right,DATA.rows[r][3]);
+ for(let c=j;c<j+nx;c++)prism(67,DATA.cols[c][0],low,DATA.cols[c][2],high);
+ let half=DATA.via/2;
+ for(let r=i;r<i+ny;r++)for(let c=j;c<j+nx;c++)if(present(r,c))prism(66,X[c]-half,Y[r]-half,X[c]+half,Y[r]+half);
+ let layers=three?[50,66,67]:[50,67,66];
+ let enabled={50:el('m4').checked,66:el('v4').checked,67:el('m5').checked};
+ for(let m of layers)if(enabled[m]){
+  let [z0,z1]=DATA.z[m],palette=tones[m];
+  bins[m].sort((a,b)=>b[0]-a[0]);
+  for(let [depth,a,b,x,y] of bins[m]){
+   let q=[[a,b],[x,b],[x,y],[a,y]],up=q.map(p=>point(...p,z1)),down=q.map(p=>point(...p,z0));
+   if(three){
+    let edges=[cs>=0?0:2,sn>=0?3:1];
+    edges.forEach((k,n)=>{let j=(k+1)%4;face([down[k],down[j],up[j],up[k]],palette[n+1],palette[3])})
+   }
+   face(up,palette[0],palette[3],.55);
+  }
+ }
+ if(Object.values(enabled).some(Boolean)){
+  let hz=enabled[67]?DATA.z[67][1]:enabled[66]?DATA.z[66][1]:DATA.z[50][1];
+  const p=point(X[col],Y[row],three?hz:cz);
+  g.beginPath();g.arc(...p,Math.max(6,scale*161),0,2*Math.PI);
+  g.strokeStyle='#031123';g.lineWidth=4.5;g.stroke();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
+ }else{
+  g.textAlign='center';g.fillStyle='#bacce5';g.font='14px system-ui';g.fillText('Activa una capa para verla.',w/2,h/2)
+ }
+ if(!three){
+  const unit=nx>25?2000:nx>6?1000:500;
+  g.beginPath();g.moveTo(21,h-21);g.lineTo(21+scale*unit,h-21);g.strokeStyle='#d5e1f0';g.lineWidth=2;g.stroke();
+  g.textAlign='left';g.font='12px system-ui';g.fillStyle='#c6d5eb';g.fillText(unit>=1000?unit/1000+' µm':'500 nm',31+scale*unit,h-17);
+ }
+ put('window',nx+' × '+ny+' cruces');put('amount',bins[66].length+' vías en la ventana');
+}
+function view(threeD){
+ three=threeD;
+ el('volume').setAttribute('aria-pressed',String(three));el('plane').setAttribute('aria-pressed',String(!three));
+ el('scene').classList.toggle('drag',three);
+ put('tips',three?'Arrastra para girar. Usa las flechas para mover el círculo de selección. Oculta M5 para ver las vías.':'Pulsa sobre un cruce para seleccionarlo. Usa las flechas para moverte y la rueda para acercar la vista.');
+ schedule();
+}
+el('plane').onclick=()=>view(false);el('volume').onclick=()=>view(true);
+el('reset').onclick=()=>{theta=.62;tilt=.62;el('zoom').value=34;for(let k of ['m4','m5','v4'])el(k).checked=true;select(475,500);view(true)};
+for(let k of ['m4','v4','m5','zoom'])el(k).oninput=schedule;
+for(let k of ['rs','cs','ri','ci'])el(k).addEventListener(k.endsWith('s')?'input':'change',e=>{
+ let v=Number(e.target.value);select(k.startsWith('r')?v:row,k.startsWith('c')?v:col);
+});
+let drag=null;
+const cv=el('scene');
+cv.onpointerdown=e=>{
+ cv.focus({preventScroll:true});
+ if(three){drag=[e.clientX,e.clientY,theta,tilt];cv.setPointerCapture(e.pointerId)}
+ else if(projection){
+  let rect=cv.getBoundingClientRect();let [x,y]=projection(e.clientX-rect.left,e.clientY-rect.top);
+  select((y-Y[0])/(Y[1]-Y[0]),(x-X[0])/(X[1]-X[0]));
+ }
+};
+cv.onpointermove=e=>{if(drag){theta=drag[2]+(e.clientX-drag[0])*.009;tilt=clamp(drag[3]+(e.clientY-drag[1])*.006,.11,1.52);schedule()}};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{drag=null};
+cv.addEventListener('wheel',e=>{e.preventDefault();el('zoom').value=Number(el('zoom').value)-Math.sign(e.deltaY);schedule()},{passive:false});
+cv.onkeydown=e=>{let v={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowDown:[-1,0],ArrowUp:[1,0]}[e.key];if(v){e.preventDefault();select(row+v[0],col+v[1])}};
+el('die').onpointerdown=e=>{
+ let a=e.currentTarget.getBoundingClientRect(),x=DATA.size[0]*(e.clientX-a.left)/a.width,y=DATA.size[1]*(1-(e.clientY-a.top)/a.height);
+ if(x>=DATA.rows[0][0]&&x<=DATA.rows[0][2]&&y>=DATA.cols[0][1]&&y<=DATA.cols[0][3])select((y-Y[0])/(Y[1]-Y[0]),(x-X[0])/(X[1]-X[0]));
+};
+put('signature','GDSII · '+DATA.sha.slice(0,12));put('fullsha',DATA.sha);put('boxsha',DATA.hash);
+new ResizeObserver(schedule).observe(cv);new ResizeObserver(schedule).observe(el('die'));
+view(true);
+</script></html>

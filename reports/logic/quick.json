@@ -1,0 +1,185 @@
+{
+ "kind": "quick",
+ "packets": 10856,
+ "counts": {
+  "rejected": 39,
+  "UNSAT": 2,
+  "exact": 13,
+  "SAT": 16,
+  "captures": 5,
+  "readback": 67,
+  "stream": 11,
+  "INDETERMINATE": 6
+ },
+ "max_stream_words": 5042,
+ "cases": [
+  {
+   "n": 0,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "UNSAT"
+  },
+  {
+   "n": 0,
+   "words": 1,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2000,
+   "words": 5041,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2000,
+   "words": 5042,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 9,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 4,
+   "exact": true,
+   "trials": 4,
+   "result": "UNSAT"
+  },
+  {
+   "n": 2,
+   "words": 5,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 10,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": true,
+   "trials": 2,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 21,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 15,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 15,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": true,
+   "trials": 5,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": true,
+   "trials": 3,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 1,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 3,
+   "words": 2,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 3,
+   "words": 2,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 11,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 4,
+   "words": 11,
+   "exact": false,
+   "trials": 1,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 9,
+   "exact": true,
+   "trials": 4,
+   "result": "SAT"
+  },
+  {
+   "n": 2,
+   "words": 9,
+   "exact": false,
+   "trials": 1,
+   "result": "UNKNOWN"
+  },
+  {
+   "n": 1,
+   "words": 64,
+   "exact": true,
+   "trials": 1,
+   "result": "SAT"
+  }
+ ]
+}

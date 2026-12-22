@@ -1,44 +1,24 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
+# OMEGA ULTRA INFINITY
 
-# Tiny Tapeout Custom GDS / Analog Project Template
+Macro experimental para Tiny Tapeout en IHP SG13G2 de 130 nm. La interfaz externa es digital y la red pasiva está integrada en las máscaras del chip.
 
-- [Read the documentation for project](docs/info.md)
+**Avance publicado.** La revisión de 16 vías de inyección pasó el DRC principal de IHP y el LVS de puertos estrictos. Quedan comprobaciones complementarias de proceso e integración. El diseño todavía no tiene autorización de fabricación ni mediciones en silicio.
 
-## What is Tiny Tapeout?
+[Descargar GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Visor interactivo descargable](figures/omega.html) · [Modelo 3D completo](figures/grid_1000x1000.glb)
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital designs manufactured on a real chip.
+![Detalle físico de los cruces M4, V4 y M5](figures/crop3d.png)
 
-To learn more and get started, visit https://tinytapeout.com.
+## Evidencia física
 
-## Custom GDS and analog projects
+- [Metrología de los dos formatos](reports/geometry.json) y [comparación geométrica](reports/streams.json). Hay 1.000 pistas M4, 1.000 pistas M5 y 1.000.000 de cortes V4 únicos. Las 16 vías del excitador se cuentan aparte.
+- [Conectividad](reports/connectivity.json) y [trazado de las 1.000 filas hasta sus registros](reports/taps.csv). El conductor experimental está separado de VDPWR y VGND.
+- [DRC principal](reports/physical/drc.log), [LVS estricto](reports/physical/lvs.log) y [prueba de las 24.868 celdas extraídas](reports/logic/lvs_results.json).
+- [Simulaciones de proceso](reports/electrical) y [pruebas digitales](reports/logic).
 
-This template is for projects where you draw the layout yourself (e.g. in Magic or KLayout) and submit the GDS and LEF files, with or without analog pins.
+La matriz ocupa 599,72 × 629,67 µm. La plantilla original de 1 × 2 no admite esas dimensiones. El diseño utiliza el contorno 8 × 4 de Tiny Tapeout, de 1.724,16 × 710,64 µm. La disponibilidad de esa superficie en una lanzadera requiere confirmación.
 
-The template targets the IHP SG13CMOS5L PDK by default. To target IHP SG13G2 instead, change `pdk` in [.github/workflows/gds.yaml](.github/workflows/gds.yaml) to `ihp-sg13g2`.
+## Circuit-SAT
 
-If your design uses analog pins, set `analog_pins` in [info.yaml](info.yaml) and uncomment the `ua` port in [src/project.v](src/project.v). Otherwise, keep `analog_pins: 0` and leave the `ua` port commented out.
+Los 21 bancos capturan 1.000 entradas. Dos páginas permiten comprobar una asignación de hasta 2.000 variables. Un fallo del candidato deja el resultado indeterminado. Solo el modo exhaustivo, limitado a 12 variables y 64 instrucciones, puede devolver UNSAT. La malla es una sola red eléctrica y sus lecturas pueden estar muy correlacionadas.
 
-Keep the power ports (`VGND`, `VDPWR` and, if you use it, `VAPWR`) inside the `` `ifdef USE_POWER_PINS `` block: the IHP shuttle integrates the Verilog stub without power ports, while your GDS and LEF still need the power pins.
-
-For specifications and instructions, see the [analog specs page](https://tinytapeout.com/specs/analog/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Consulta el [protocolo de pines](docs/info.md) y los [ejemplos AIGER](examples). El flujo usa la plantilla analógica de GDS personalizado con cero puertos analógicos. El módulo en src/project.v declara la interfaz para Tiny Tapeout. El procesador sintetizable está en rtl/omega_core.v.
