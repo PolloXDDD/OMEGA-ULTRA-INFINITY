@@ -1,0 +1,45 @@
+{
+  "inputs": [
+    {
+      "path": "gds/tt_um_polloxddd_omega.gds",
+      "sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3"
+    },
+    {
+      "path": "study/omega_fill_study.oas",
+      "sha256": "8169a932dbe351dd8a4a04a06186453ba4d388dcd92358e2df46a2e04ffa32b4"
+    }
+  ],
+  "tool": "KLayout 0.30.14",
+  "tolerance_nm": 0,
+  "compared_cells": 74,
+  "additional_fill_cells": [
+    "Act_FILL_CELL",
+    "GatP_FILL_CELL",
+    "Met1_M_FILL_CELL",
+    "Met1_S_FILL_CELL",
+    "Met2_M_FILL_CELL",
+    "Met2_S_FILL_CELL",
+    "Met3_M_FILL_CELL",
+    "Met3_S_FILL_CELL",
+    "Met4_M_FILL_CELL",
+    "Met4_S_FILL_CELL",
+    "Met5_M_FILL_CELL",
+    "Met5_S_FILL_CELL",
+    "TM1_FILL_CELL",
+    "TM2_FILL_CELL"
+  ],
+  "additional_fill_masks": {
+    "134/22": 11236,
+    "126/22": 8003,
+    "67/22": 49736,
+    "50/22": 57094,
+    "30/22": 54039,
+    "10/22": 62404,
+    "8/22": 26196,
+    "5/22": 17280,
+    "1/22": 17280
+  },
+  "identical_including_multiplicity": true,
+  "matching_masks_ignoring_identical_duplicates": true,
+  "cells_with_different_record_counts": []
+}

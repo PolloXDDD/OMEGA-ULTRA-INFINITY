@@ -1,0 +1,58 @@
+{
+  "technology": "ihp-sg13g2",
+  "layout_rev": "22f43352dd8219f9007eb659e422e0d5fe28c5fb",
+  "model_rev": "e73adb4045731ddec21634146d536380057f6a26",
+  "tt_support_rev": "a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd",
+  "template": {
+    "tech/ihp-sg13g2/def/tt_block_8x4_pgvdd.def": "d8bd3e2b9b32c71d45dbda211ca42d8e118f5a1f93ab229fe083a67bd52f2dd5"
+  },
+  "identical_in_both": {
+    "libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice": "e9d9d5f58f118326588323dbb7a0c669ddfc19af700d838d0772e0e31f0841ac",
+    "libs.ref/sg13g2_stdcell/gds/sg13g2_stdcell.gds": "ab9f2802c78935d4463093c24860f9d3f244057a839179fb19fc0243a18cf3f4",
+    "libs.ref/sg13g2_stdcell/cdl/sg13g2_stdcell.cdl": "6f629dc6b0d21df83fba7deb462a11217dd4b0737e99cd18a0a05ab876667c9a",
+    "libs.tech/verilog-a/psp103/Changelog": "620be89aca4d27fd8e6f62bd43b7cbddfe4344dec88edf88217c76d3046bf2f7",
+    "libs.tech/verilog-a/psp103/Common103_macrodefs.include": "14fb6781da0b440a7627aa605c3c59fbf9f755c8eca2b641765bb8d6248029e7",
+    "libs.tech/verilog-a/psp103/JUNCAP200_InitModel.include": "335c2b2e8d1ffc9a9c7d820cbe82308e4a91894455f6bbae0e62cdfa9049c690",
+    "libs.tech/verilog-a/psp103/JUNCAP200_macrodefs.include": "00d5153fe0a5f1da6523e67354e05c1ae08db2196bf711534fe44b65fb907b65",
+    "libs.tech/verilog-a/psp103/JUNCAP200_parlist.include": "d4350de852c966098f74adbd24f70b3e2ed8fec87c7f7d3569ee18168ece5901",
+    "libs.tech/verilog-a/psp103/JUNCAP200_varlist.include": "ee30317a2f4a03bfb6bdca471d72feacfa02d5f7cce664fe6ede99482fed37e7",
+    "libs.tech/verilog-a/psp103/PSP103_macrodefs.include": "fcb3d0830353c28710645cd28c9caf7610ebc0a05ed1ef89e0ef3e0799581d2b",
+    "libs.tech/verilog-a/psp103/PSP103_module.include": "1a37803aea033a823a472d13c9a4fcd98fd8c0e069d8b95474e01a49647cc069",
+    "libs.tech/verilog-a/psp103/PSP103_nqs_macrodefs.include": "d4e44d3c8634ce08502f9b25b4f6a56fbe75ce5b8a7d7be987af535b83f16746",
+    "libs.tech/verilog-a/psp103/PSP103_parlist.include": "7adbc8e7010fdc6b9c906dace441f2a443c4079693733387dad0d3e3a737ec6f",
+    "libs.tech/verilog-a/psp103/PSP103_scaling.include": "1a560ceffd722940f3aa67d64bcfc8f7925d4aa55a0c2caf0c933cf7a47dd54b",
+    "libs.tech/verilog-a/psp103/README.md": "b5301fb60c1f92250c4f1a08c637e25b5ecf6c08ba9647aea3d773cb24c7cf39",
+    "libs.tech/verilog-a/psp103/juncap200.va": "4833ba0c95cd9922d2277fe41ba7aa81028866b1850357273c4f62cd635d96e0",
+    "libs.tech/verilog-a/psp103/psp103.va": "9bab5086f8e203a820043538ede898d0812d07371b1aa6f081d806aaad95cd50",
+    "libs.tech/verilog-a/psp103/psp103_nqs.va": "084ca6b4932a7db2717e7143345c9a9ff1bd62a1fb0db9af3100f7428aba91dd",
+    "libs.tech/verilog-a/psp103/psp103t.va": "856166de39aaa247204763e8e347c912fde8f27312f6a34e4cac975389810fd2",
+    "libs.tech/verilog-a/psp103/releasenotesPSP103.8.2.txt": "64cd7bc8090e4a2aaa495918f8f9ae44424205934edfd96dde96683135a872be"
+  },
+  "deck_entry_points_and_fill_macros": {
+    "libs.tech/klayout/tech/drc/ihp-sg13g2.drc": "22a570bfb43d564b7ce3de9d7df0795197be79f86c8a484b4959932c8dd75961",
+    "libs.tech/klayout/tech/drc/rule_decks/density.drc": "ef143b293fbbb1722f590d59cd3d942fec5bde6ae216e8a8224d46b87010f8dd",
+    "libs.tech/klayout/tech/drc/rule_decks/sg13g2_maximal.drc": "d12e1947f570ce16f04dfd94769f2c38fdbda3920c5f7479272ef517864eae4b",
+    "libs.tech/klayout/tech/drc/rule_decks/antenna.drc": "e3e925d918d2d4e2067751326122fd1a9be9bc3cb4fa10a8aca2fc9349975362",
+    "libs.tech/klayout/tech/drc/rule_decks/sg13g2_tech_default.json": "07930b016cdffe14c2cb82b47fbec193643347607db6d44aa1abfdece056cd2f",
+    "libs.tech/klayout/tech/lvs/sg13g2.lvs": "866c32c88e6e3fbf25fefaf2c19bb710cfce74645a313d91ec06ae05aa051c10",
+    "libs.tech/klayout/tech/macros/sg13g2_filler_ActGatP.lym": "ea36de0e0485bc876481a35a0ebae5039d8d47272e52f7b3488b7b1984278d11",
+    "libs.tech/klayout/tech/macros/sg13g2_filler_Metal.lym": "bf1fb2dcdba695ed87d0c7b8cfa5e9829e40e3239d2a43366d1cb88e7df95131",
+    "libs.tech/klayout/tech/macros/sg13g2_filler_TopMetal.lym": "85f428cb34955f4c31b172d4a6830d6bc56e640dc229160e6a11959b5b410b5c"
+  },
+  "electrical_inputs": {
+    "libs.tech/ngspice/models/diodes.lib": "e6211bd0318122fbeb707498ede893223c332098cbb21c441b28b9d8c365e83d",
+    "libs.tech/ngspice/models/cornerDIO.lib": "28e747e8f7437a3f539c5cc36f50c9d17c57c03ed463a4c9ee8f0a93a823fe0b",
+    "libs.tech/ngspice/models/cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+    "libs.tech/parasitics/itf/sg13g2_min.itf": "befa8871717b02333e065e913ec148bd5e152f6bc149af925a0ab0c652a6230e",
+    "libs.tech/parasitics/itf/sg13g2_typ.itf": "c73498a236bbc2cea74d992c396a18742f1a1df082afa6f0d46582ac7e6983ab",
+    "libs.tech/parasitics/itf/sg13g2_max.itf": "7c1f51f6fda3f4f6a024ec383b4011fbea6c047e3ced76f33e5e47d8a6c56007"
+  },
+  "layout_revision_inputs": {
+    "libs.tech/ngspice/models/diodes.lib": "66fa37819fa8a5c8af4dbb85f11208c3e38faa49c117de55c35a1538786715e8",
+    "libs.tech/ngspice/models/cornerDIO.lib": "28e747e8f7437a3f539c5cc36f50c9d17c57c03ed463a4c9ee8f0a93a823fe0b",
+    "libs.tech/ngspice/models/cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+    "libs.tech/parasitics/itf/sg13g2_min.itf": null,
+    "libs.tech/parasitics/itf/sg13g2_typ.itf": "050d57c9764c0ea84ace0ad5da19f07715bdc10effeb0c169b4fbf64d93d9f3f",
+    "libs.tech/parasitics/itf/sg13g2_max.itf": null
+  }
+}

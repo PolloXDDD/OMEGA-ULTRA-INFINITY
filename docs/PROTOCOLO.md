@@ -78,3 +78,16 @@ python3 tools/omega.py examples/and2000.aag --mode stream --source raw --pulse -
 ```
 
 Crea `build/` antes del último comando. Las líneas son paquetes que deben respetar el protocolo de aceptación. Para un controlador real, importa `AIG` y `transact`. Proporciona una función `tick(paquete)` que devuelva el byte de salida después de un flanco. El controlador verifica cada SAT releyendo el testigo sobre el grafo AAG original. La prueba [host_test.py](../sim/host_test.py) ilustra el enlace.
+
+## Barrido por los pines digitales
+
+El controlador [acquire.py](../tools/acquire.py) recorre los 16 tiempos de espera y las cuatro combinaciones de nivel de reposo e inversión. Un barrido comprende 64 adquisiciones y 64.000 lecturas individuales. La función recibe una interfaz síncrona y solo observa los ocho bits de salida. Acepta diferencias respecto al nivel de continua y las registra por fila. Un error de protocolo interrumpe la medición. El controlador termina dejando el excitador en cero.
+
+```python
+# El controlador de placa debe aplicar el reset síncrono antes de llamar a sweep.
+# Añade tools al directorio de búsqueda de Python.
+from acquire import sweep
+datos = sweep(tick, repetitions=1)
+```
+
+Cada registro contiene la palabra completa en hexadecimal, con la fila cero en el bit menos significativo, el peso por banco, el número de lecturas altas y las diferencias respecto al nivel de excitación previsto. La función opcional `save` recibe cada registro terminado para poder conservar mediciones anteriores ante una interrupción. Los ensayos digitales usan el netlist extraído por LVS con celdas sin retardo. El método se puede reutilizar con un controlador de placa sustituyendo `tick`.

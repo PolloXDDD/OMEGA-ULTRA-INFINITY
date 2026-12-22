@@ -2,13 +2,13 @@
 
 Macro experimental para Tiny Tapeout en IHP SG13G2 de 130 nm. La interfaz externa es digital y la red pasiva está integrada en las máscaras del chip.
 
-**Avance publicado.** La revisión de 16 vías de inyección pasó el DRC principal de IHP y el LVS de puertos estrictos. La macro previa al relleno presenta [nueve mínimos de densidad](reports/physical/density_status.log). Está en curso una prueba de relleno separada. El diseño todavía no tiene autorización de fabricación ni mediciones en silicio.
+**Avance publicado.** La revisión de 16 vías de inyección pasó el DRC principal de IHP y el LVS de puertos estrictos. La macro previa al relleno presenta [nueve mínimos de densidad](reports/physical/density_status.log). Se ha generado una [copia de estudio separada](study/omega_fill_study.oas) que agrega nueve máscaras de relleno. La [comparación de las figuras originales](reports/fill/masks.json) confirma que la malla y los conductores no cambiaron. Las comprobaciones de esa copia siguen en curso. El diseño todavía no tiene autorización de fabricación ni mediciones en silicio.
 
 [Descargar GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Visor interactivo descargable](figures/omega.html) · [Modelo 3D completo](figures/grid_1000x1000.glb)
 
 ![Plano de la macro y detalle de los cruces M4, V4 y M5](figures/plano.png)
 
-[Arquitectura e inspección en KLayout](docs/ARQUITECTURA.md) · [Protocolo digital](docs/PROTOCOLO.md) · [Reproducción del diseño](docs/REPRODUCIR.md)
+[Resultados y límites](docs/VALIDACION.md) · [Arquitectura e inspección en KLayout](docs/ARQUITECTURA.md) · [Protocolo digital](docs/PROTOCOLO.md) · [Reproducción del diseño](docs/REPRODUCIR.md)
 
 ## Evidencia física
 
@@ -30,6 +30,8 @@ Consulta el [protocolo de pines en español](docs/PROTOCOLO.md) y los [ejemplos 
 ![Respuesta de la interfaz en ngspice](figures/respuesta.png)
 
 ## GitHub Actions
+
+La [compilación con la prueba de límites](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51185887572) terminó correctamente. El [trabajo de empaquetado](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51184475850/job/158087230148) verificó las dos representaciones de la malla en la entrega de Tiny Tapeout. Los [informes generados en el servidor](reports/actions/submission) coinciden con la medición local.
 
 La [compilación con pruebas de la extracción LVS](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51184475899) pasó ambas tareas. Los [extractos de los registros](reports/actions/processor.json) incluyen 17.488 ciclos de simulación, los 21 bancos y los tres controles negativos de geometría y conectividad.
 

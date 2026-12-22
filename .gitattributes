@@ -1,0 +1,13 @@
+# Preserve exact stream bytes, generated traces and the PDK tools' raw logs.
+*.gds binary
+*.oas binary
+*.glb binary
+*.zst binary
+*.gz binary
+*.png binary
+*.pdf binary
+reports/**/*.csv -text
+reports/**/*.log -text whitespace=-blank-at-eol
+reports/**/*.xml -text
+reports/**/*.lyrdb -text
+reports/**/*.cir -text

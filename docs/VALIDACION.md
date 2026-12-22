@@ -1,0 +1,107 @@
+# Resultados y límites experimentales
+
+El objeto de esta revisión es la macro `tt_um_polloxddd_omega` con 16 vías de inyección. Las máscaras, los ensayos eléctricos y el verificador digital tienen criterios de aceptación distintos. No se ha fabricado ni medido una oblea.
+
+## 1. Evidencia en las máscaras
+
+La [metrología](../reports/geometry.json) con gdstk parte de la raíz única, expande las matrices y mide áreas, cajas y pasos sin importar los nombres de las celdas de la malla. Obtuvo los siguientes resultados en los dos archivos del repositorio.
+
+| Medida | Resultado |
+|---|---|
+| Extensión de la macro | 1724,16 × 710,64 µm |
+| M4, M5 y V4 de la matriz | 1.000 filas, 1.000 columnas y 1.000.000 de uniones únicas |
+| Pares de índices ausentes o repetidos | 0 y 0 |
+| Conductor de inyección | 16 pilas V1–V3 y 16 V4 adicionales |
+| Recubrimiento mínimo M4 y M5 | 35 nm y 25 nm |
+| Igualdad GDSII y OASIS | 74 celdas comparadas a tolerancia de 0 nm |
+| Lecturas | 1.000 salidas de NAND distintas y 1.000 registros de captura distintos |
+| Puertos de la macro | 43 señales digitales y dos redes de alimentación |
+
+La [segunda inspección](../reports/connectivity.json) usa KLayout LayoutToNetlist, reconstruye la continuidad por solape entre metales y vías y consulta 20.365 puntos. Distingue la red de prueba, la alimentación y la masa. El conductor experimental no llega a un pin exterior. Las [coordenadas de lectura](../reports/taps.csv) son idénticas en GDSII y OASIS. Las dos comprobaciones utilizan implementaciones distintas de los lectores y están disponibles para inspección externa. No constituyen una certificación de terceros.
+
+Los [controles negativos](../reports/negative_controls.json) emplean copias temporales. Un cambio duplica una vía sobre la vecina, conservando la cantidad total de cortes. Otro conecta la malla a la alimentación y el tercero interrumpe una toma. El auditor rechazó las tres copias. El [GLB de la malla](../reports/glb.json) también se volvió a leer y se compararon las cajas a resolución de 1 nm.
+
+**Resultados de trazado.** La última iteración del [enrutador](../reports/implementation/route.log) terminó con cero infracciones. La [comparación LVS](../reports/physical/lvs.log) usó el CDL y el GDSII con coincidencia estricta de puertos. Los mensajes con `build/drive16` corresponden al directorio de ensamblaje de esta revisión. El [ensamblaje a partir del DEF](../reports/implementation/rebuild.log) recupera los mismos bytes. El análisis de conectividad de OpenROAD en la partición digital se complementa con la extracción conductora en todo el conjunto.
+
+**Antena.** El estimador de OpenROAD señaló 694 redes en el abstracto. Usa una razón límite de 200 sin reconocer toda la difusión física y notificó una razón máxima de 1083,99. La [revisión de los puntos de conexión](../reports/physical/antenna_review.json) relacionó 396 con el receptor, 295 con el excitador de una red y 3 con protección de entrada. La menor difusión de salida medida fue 0,6772 µm². Este análisis explica la discrepancia. La comprobación que cuenta las uniones y la geometría completa es la regla específica de antena del PDK.
+
+## 2. Red eléctrica y receptores
+
+El [inventario de modelos](../reports/pdk.json) fija las entradas de dos revisiones públicas. La geometría y los decks de fabricación se tomaron de la versión que usa Tiny Tapeout para SG13G2. La revisión eléctrica suministra ITF mínimo, típico y máximo y actualiza las uniones de protección de ngspice. Las bibliotecas GDS, CDL, SPICE y la carpeta de fuentes PSP103 comparadas son idénticas entre las dos. El archivo de modelos de diodo cambia, incluida la parametrización para convergencia. Sustituir la versión de modelos modifica el experimento.
+
+### Capacitancia y resistencia
+
+El [modelo de campo](../electrical/field.py) resuelve el potencial en un cuarto del período M4–V4–M5 con simetría lateral y los metales de la malla al mismo potencial. La permitividad relativa típica es 4,1. Se estimó la carga hacia el entorno para tres condiciones idealizadas. Los planos de referencia adicionales representan escenarios de acoplamiento. El relleno físico real y el marco de la lanzadera tendrán otra distribución.
+
+| Condición | Paso 40 nm | Paso 20 nm | Paso 10 nm |
+|---|---:|---:|---:|
+| Sustrato, parte superior abierta | 3,352 pF | 3,350 pF | 3,350 pF |
+| Referencia inferior próxima | 23,911 pF | 23,838 pF | 23,807 pF |
+| Referencias inferior y superior | 39,439 pF | 39,347 pF | 39,310 pF |
+
+La [red distribuida](../reports/electrical/modal.json) tiene dos millones de nodos metálicos, 1.998.000 segmentos entre cruces y un millón de resistencias de vía. Se mantienen las 16 entradas de la rama de inyección y 1.000 cargas laterales. Las resistencias de hoja M4 y M5 son 0,073 / 0,088 / 0,103 Ω por cuadrado y las de V4 son 5 / 9 / 20 Ω. El cálculo por modos se contrastó con una matriz nodal directa de 23 × 23 a 10 GHz como prueba numérica. La diferencia relativa máxima fue 8,73 × 10⁻¹¹. La red física y el análisis de la matriz de 1.000 × 1.000 se conservan íntegros.
+
+### Simulación con el PDK
+
+![Transitorios de ngspice en cinco escenarios](../figures/respuesta.png)
+
+El ensayo de gran señal usa una reducción de modo común para el metal, un búfer de IHP, 48 NAND activas, 952 deshabilitadas y 1.000 protecciones. Los dispositivos se agrupan por multiplicidad bajo la hipótesis de simetría. Se contrastó esa agrupación con una prueba explícita de cuatro ramas. Los transitorios usan PSP103 y modelos de las uniones. Las cargas lineales de puerta y diodo de la solución AC se reemplazan por los dispositivos en ngspice para evitar duplicarlas.
+
+Las dos últimas columnas miden el retardo hasta el 50 % de la caída de Y desde el cruce del 50 % de la subida de la orden de excitación. La resistencia es la parte real de la impedancia de entrada a 1 MHz. La capacitancia AC incluye la carga de las tomas.
+
+| Esquina y entorno | Alimentación y temperatura | C total | R de entrada | Y a 25 fF | Y a 150 fF |
+|---|---|---:|---:|---:|---:|
+| FF abierto | 1,32 V y −40 °C | 9,426 pF | 2,468 Ω | 2,562 ns | 3,372 ns |
+| TT abierto | 1,20 V y 25 °C | 9,379 pF | 3,725 Ω | 4,079 ns | 5,374 ns |
+| TT inferior | 1,20 V y 25 °C | 29,836 pF | 3,759 Ω | 11,713 ns | 13,919 ns |
+| TT doble | 1,20 V y 25 °C | 45,339 pF | 3,766 Ω | 17,355 ns | 20,006 ns |
+| SS doble | 1,08 V y 125 °C | 46,194 pF | 6,792 Ω | 27,865 ns | 32,424 ns |
+
+El [archivo de ondas](../reports/electrical/waveforms.json) registra 22 ensayos y 72.945 muestras. Los [decks y datos originales](../reports/electrical/waves) permiten contrastar los valores de la tabla. El peor retardo hasta el 10 % en Y fue de 36,32 ns. La transición más lenta entre 80 % y 20 % duró 6,74 ns. Excede el supuesto de transición de la prueba de frontera de 2,5 ns y parte de la caracterización de las celdas. Se necesita confirmar los márgenes eléctricos antes de fabricar.
+
+### Variación entre filas y corriente
+
+El [cálculo espacial](../reports/electrical/spatial.json) combina la tensión común no lineal de ngspice con las diferencias lineales de la red distribuida en 33 frecuencias. Se resta el término común y se aplica la respuesta a la corriente medida en la simulación. Se reconstruyen 16.384 instantes en 420 ns. La mayor separación simultánea entre filas es 2,04 mV. La máxima dispersión del cruce del 50 % en subida es 33,71 ps y en bajada 33,85 ps. La precisión de interpolación y las cargas idealizadas limitan estas estimaciones.
+
+Con umbrales de observación del 20 % y 80 %, las mil tomas coincidieron en alto a 190 ns y en bajo a 410 ns en los cinco casos. Estos dos instantes pertenecen al estímulo de ngspice. El controlador a 1 MHz toma la muestra como mínimo un ciclo después del cambio de excitación. Esperar más facilita la estabilización y reduce la visibilidad de las diferencias transitorias. No se observó evidencia de 1.000 bits aleatorios independientes.
+
+La [evaluación de corriente](../reports/electrical/current.json) estima picos de 3,813 mA en la excitación y 8,138 mA en la alimentación de los receptores. Con el reparto de corriente de 1 MHz el máximo por vía de inyección se estima en 0,2714 mA. Como referencias se usaron 4,84 mA para el bus M4 de 2,42 µm y 0,4 mA por V4 según la especificación del proceso Rev. 1.2, tabla 2.15 a 105 °C. No se han calificado electromigración, calentamiento, variación local, límites de pulsos, ruido de alimentación ni caída IR. La simulación de 125 °C queda fuera de la temperatura de esa referencia.
+
+## 3. Llegada a los registros
+
+![Cargas de las mil filas y llegada a los registros](../figures/muestreo.png)
+
+La [extracción OpenRCX](../reports/implementation/extract.log) cubre 23.700 redes del núcleo, 125.944 segmentos resistivos y 201.631 acoplamientos. Las [cargas por fila](../reports/electrical/loads.csv) combinan SPEF, la extensión local y la entrada del primer receptor digital. Se obtuvo una mediana de 20,23 fF en TT y un máximo de 149,93 fF considerando las tres esquinas.
+
+Los [ocho ensayos de camino](../reports/electrical/paths.json) comprueban los dos niveles en un recorrido largo de la fila 475, uno corto de la 534 y uno con repetidor de la 326. Se probaron las tres esquinas y se duplicó la contribución de acoplamiento en el recorrido lento de la 475 para aproximar la conmutación opuesta. Los ocho capturaron el nivel esperado en Q. El mayor tiempo para entrar en el margen del 10 % en D fue de 40,63 ns al aplicar el estímulo. El intervalo de referencia es 1.000 ns.
+
+| STA del núcleo a 1 MHz | Margen de establecimiento | Margen de retención | TNS |
+|---|---:|---:|---:|
+| [TT](../reports/timing/tt.log) | 974,463 ns | 0,224 ns | 0 ns |
+| [SS](../reports/timing/ss.log) | 971,685 ns | 0,385 ns | 0 ns |
+| [FF](../reports/timing/ff.log) | 976,106 ns | 0,134 ns | 0 ns |
+
+Se usó el mismo SPEF típico con tres archivos Liberty. Los 16 extremos sin restricción corresponden a salidas y habilitaciones bidireccionales fijas a cero. Las 41 salidas sin carga de la compensación del árbol de reloj carecen de anotación. La [prueba de frontera](../reports/timing/boundary.json) introdujo una llegada de 100 ns a las entradas de captura y obtuvo un margen de al menos 899,06 ns en ese modelo. La STA del núcleo y la simulación de ocho recorridos dejan pendientes la extracción parasitaria completa del bloque mixto, variación entre dispositivos y verificación de metaestabilidad.
+
+## 4. Capacidad lógica observada
+
+| Experimento | Cobertura y resultado |
+|---|---|
+| [RTL frente al evaluador](../reports/logic/full.json) | 187 instancias exhaustivas y 183 en flujo. Se observaron 260 SAT, 15 UNSAT y 95 indeterminadas. Se rechazaron 39 secuencias no válidas. |
+| [Límites de recursos](../reports/logic/bounds.json) | 688.115 ciclos. Dos programas de 64 tokens recorrieron las 4.096 asignaciones. Un caso fue UNSAT y el otro satisfizo solo el último ensayo. |
+| [Flujo de dos páginas](../reports/logic/bounds.json) | Se releyeron y comprobaron los 2.000 bits de un testigo en 76.492 instrucciones. Un bit cambiado produjo indeterminado. |
+| [Equivalencia estructural](../reports/logic/cones.json) | 11.998 destinos comparados entre síntesis y enrutado. Coinciden datos, reloj y reset de 3.984 registros y 46 bits de salida. |
+| [Controlador AIGER](../reports/logic/host_route.json) | 3.620 comparaciones de verdad del compilador y 23 transacciones por nivel de simulación. Se aplicaron los niveles estabilizados de las simulaciones eléctricas. |
+| [Circuito extraído](../reports/logic/lvs_results.json) | 24.868 instancias enlazadas a modelos sin retardo. Se activaron todas las salidas de los 21 bancos. Tres SAT, un UNSAT y dos resultados indeterminados en 17.488 ciclos. |
+
+Los ensayos de puerta emplean modelos digitales de IHP con las entradas de las comprobaciones temporales vinculadas a la señal sin retardo para Icarus. La prueba extraída deduce la conectividad de los receptores del netlist SPICE de KLayout. El valor lógico se propaga mediante celdas digitales. Los tiempos eléctricos se analizaron por separado.
+
+Un testigo SAT se puede verificar evaluando el circuito de entrada. UNSAT se emite solo al recorrer el dominio completo de un programa válido de hasta 12 variables y 64 instrucciones. La multiplexación duplica la memoria de asignación accesible y conserva los límites de pila y de temporales. No se ha demostrado aceleración computacional por la malla ni un método general de búsqueda de capacidad ilimitada.
+
+## 5. Ensayo propuesto en silicio
+
+1. Tras la integración y revisión de la lanzadera, verificar tensiones, límites de corriente y reloj permitidos por la placa. Usar reset síncrono y empezar con una referencia constante.
+2. Ejecutar el [barrido digital](PROTOCOLO.md#barrido-por-los-pines-digitales). Guardar las palabras de 1.000 bits, fecha, identificador de muestra, alimentación, temperatura, reloj y espera. Registrar fallos del protocolo por separado.
+3. Repetir en varias muestras y condiciones autorizadas. Comparar las dos polaridades y las referencias constantes. Analizar tasa de error por fila, correlación entre bancos y dependencia del historial. Conservar también los barridos sin variación.
+4. Cargar las mismas asignaciones con SHIFT y con SAMPLE más máscara. Comprobar en el host cada testigo y cada UNSAT acotado con una enumeración independiente. Mantener los casos indeterminados en el recuento.
+5. Informar por separado errores de captura, errores del evaluador y porcentaje de candidatos satisfactorios. Sin mediciones sobre piezas físicas, las cifras de este informe describen resultados de diseño y simulación.

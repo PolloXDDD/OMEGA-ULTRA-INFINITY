@@ -15,7 +15,7 @@ for name in ['ActGatP','Metal','TopMetal']:
     assert 'EdgeSeal.holes' in src
     src=src.replace('EdgeSeal.holes','extent.sized(-3.2.um)')
     if name=='Metal':
-        for j,spacing in enumerate([1.2,0.75,0.75,1.1,0.85],1):
+        for j,spacing in enumerate([1.2,0.61,0.75,1.1,0.85],1):
             key="'distance_m%d' => "%j
             old=key+('1.5' if j<3 else '2.0')
             assert old in src
