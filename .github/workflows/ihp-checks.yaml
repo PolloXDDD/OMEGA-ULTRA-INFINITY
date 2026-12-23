@@ -37,13 +37,14 @@ jobs:
           repository: IHP-GmbH/IHP-Open-PDK
           ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
           path: pdk
-          sparse-checkout: ihp-sg13g2/libs.tech/klayout/tech
+          sparse-checkout: ihp-sg13g2/libs.tech/klayout
       - name: Install the KLayout 0.30.12 binary used for Tiny Tapeout
         shell: bash
         run: |
           set -euo pipefail
           source config/versions.env
           test "$(git -C pdk rev-parse HEAD)" = "$IHP_LAYOUT_REV"
+          test -s pdk/ihp-sg13g2/libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech_mod.json
           curl -fLsS --retry 3 -o klayout.deb https://github.com/TinyTapeout/klayout/releases/download/v0.30.12/klayout_0.30.12-1_ubuntu24.04_amd64.deb
           echo '23480767fec91bc9a15e075a9bd6906ba85cd7fdda8b4040dde4ffc95c26a742  klayout.deb' | sha256sum -c -
           sudo apt-get update -q

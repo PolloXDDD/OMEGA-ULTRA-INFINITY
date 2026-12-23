@@ -35,6 +35,7 @@
     "libs.tech/klayout/tech/drc/rule_decks/antenna.drc": "e3e925d918d2d4e2067751326122fd1a9be9bc3cb4fa10a8aca2fc9349975362",
     "libs.tech/klayout/tech/drc/rule_decks/sg13g2_tech_default.json": "07930b016cdffe14c2cb82b47fbec193643347607db6d44aa1abfdece056cd2f",
     "libs.tech/klayout/tech/lvs/sg13g2.lvs": "866c32c88e6e3fbf25fefaf2c19bb710cfce74645a313d91ec06ae05aa051c10",
+    "libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech_mod.json": "229029e23785f3ae58c9645d47acfe326c56f0ec41d940bf9383c7063380f9ff",
     "libs.tech/klayout/tech/macros/sg13g2_filler_ActGatP.lym": "ea36de0e0485bc876481a35a0ebae5039d8d47272e52f7b3488b7b1984278d11",
     "libs.tech/klayout/tech/macros/sg13g2_filler_Metal.lym": "bf1fb2dcdba695ed87d0c7b8cfa5e9829e40e3239d2a43366d1cb88e7df95131",
     "libs.tech/klayout/tech/macros/sg13g2_filler_TopMetal.lym": "85f428cb34955f4c31b172d4a6830d6bc56e640dc229160e6a11959b5b410b5c"

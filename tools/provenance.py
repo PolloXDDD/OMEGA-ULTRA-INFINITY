@@ -32,6 +32,7 @@ def evidence():
     rules = [deck+'drc/'+name for name in ('ihp-sg13g2.drc','rule_decks/density.drc',
             'rule_decks/sg13g2_maximal.drc','rule_decks/antenna.drc','rule_decks/sg13g2_tech_default.json')]
     rules.append(deck+'lvs/sg13g2.lvs')
+    rules.append('libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech_mod.json')
     rules += [deck+'macros/sg13g2_filler_'+n+'.lym' for n in ('ActGatP','Metal','TopMetal')]
     model_files = ['libs.tech/ngspice/models/'+name for name in ('diodes.lib','cornerDIO.lib','cornerMOSlv.lib')]
     model_files += ['libs.tech/parasitics/itf/sg13g2_'+n+'.itf' for n in ('min','typ','max')]
