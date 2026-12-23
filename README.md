@@ -1,50 +1,64 @@
+[![gds](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/gds.yaml/badge.svg?branch=main)](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/gds.yaml) [![docs](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/docs.yaml/badge.svg?branch=main)](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/docs.yaml)
+
 # OMEGA ULTRA INFINITY
 
-Macro experimental para Tiny Tapeout en IHP SG13G2 de 130 nm. La interfaz externa es digital y la red pasiva está integrada en las máscaras del chip.
+OMEGA ULTRA INFINITY is an experimental 130 nm IHP SG13G2 macro built with the Tiny Tapeout analog template. It combines a driven passive metal grid with a digital Circuit-SAT processor. All external user signals are digital.
 
-**Estado de la macro.** Pasaron el DRC principal, el LVS de puertos estrictos y las diez comprobaciones de Tiny Tapeout en [local](reports/tiny/results.md) y en [GitHub](reports/actions/51183281286/results.md). Se verificaron un millón de uniones físicas y mil caminos hasta registros distintos. No se ha fabricado ni medido en silicio.
+[Read the project documentation](docs/info.md) · [Design report](output/pdf/OMEGA_ULTRA_INFINITY.pdf) · [Verification results](reports/validation.json) · [File checksums](SHA256SUMS)
 
-**Densidad.** La macro previa al relleno presenta [nueve mínimos incumplidos](reports/physical/density_status.log). La [copia de estudio](study/README.md) pasó el análisis local con [cero marcadores](reports/fill/density_status.log). Sus nueve capas de relleno están [excluidas por Tiny Tapeout](reports/fill/layer_policy.json). Se requiere repetir la verificación en el chip completo.
+[Download GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Offline 2D and 3D viewer](figures/omega.html) · [Full grid model](figures/grid_1000x1000.glb)
 
-[Informe técnico en PDF](output/pdf/OMEGA_ULTRA_INFINITY.pdf) · [Resultados verificables](reports/validation.json) · [Manifiesto](SHA256SUMS)
+![Full macro and an enlarged view of the Metal4, Via4 and Metal5 intersections](figures/plano.png)
 
-[Descargar GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Visor interactivo descargable](figures/omega.html) · [Modelo 3D completo](figures/grid_1000x1000.glb)
+## What is in the layout
 
-![Plano de la macro y detalle de los cruces M4, V4 y M5](figures/plano.png)
+The grid occupies **599.72 × 629.67 µm**. The template's original 1 × 2 footprint is too small. The implementation uses an 8 × 4 Tiny Tapeout outline measuring 1,724.16 × 710.64 µm. This preserves the full grid and requires 32 tiles on a compatible shuttle.
 
-[Resultados y límites](docs/VALIDACION.md) · [Arquitectura e inspección en KLayout](docs/ARQUITECTURA.md) · [Protocolo digital](docs/PROTOCOLO.md) · [Reproducción del diseño](docs/REPRODUCIR.md)
+- [Independent metrology](reports/geometry.json) found 1,000 Metal4 rows, 1,000 Metal5 columns and 1,000,000 unique Via4 joints in both streams. The 16 drive contacts are counted separately.
+- [Physical connectivity extraction](reports/connectivity.json) traced the grid to 1,000 protected receivers and [1,000 different sampling registers](reports/taps.csv). The grid is separate from the VDPWR and VGND conductors. It has no external pin.
+- [GDSII and OASIS comparison](reports/streams.json) matched all 74 cells at zero coordinate tolerance. [Negative controls](reports/negative_controls.json) detected a missing and duplicated joint, a power short and a broken tap.
 
-## Evidencia física
+Download and open [omega.html](figures/omega.html) locally to select a row and column, isolate each layer and find the destination register. For a direct inspection, open the GDSII in KLayout with the [layer colors](config/omega.lyp) and [3D process stack](config/omega.lyd25).
 
-- [Metrología de los dos formatos](reports/geometry.json) y [comparación geométrica](reports/streams.json). Hay 1.000 pistas M4, 1.000 pistas M5 y 1.000.000 de cortes V4 únicos. Las 16 vías del excitador se cuentan aparte.
-- [Conectividad](reports/connectivity.json) y [trazado de las 1.000 filas hasta sus registros](reports/taps.csv). El conductor experimental está separado de VDPWR y VGND.
-- [DRC principal](reports/physical/drc.log), [LVS estricto](reports/physical/lvs.log) y [prueba de las 24.868 celdas extraídas](reports/logic/lvs_results.json).
-- [Simulaciones de proceso](reports/electrical) y [pruebas digitales](reports/logic).
+## Circuit-SAT and sampling
 
-La matriz ocupa 599,72 × 629,67 µm. La plantilla original de 1 × 2 no admite esas dimensiones. El diseño utiliza el contorno 8 × 4 de Tiny Tapeout, de 1.724,16 × 710,64 µm. La disponibilidad de esa superficie en una lanzadera requiere confirmación.
+The controller samples 21 banks into a 1,000-bit page. It can copy the page, acquire another one and evaluate a stream of variable-length postfix instructions. A host can also load a digital mask or assignment. The [synthesizable processor](rtl/omega_core.v) is separate from the [Tiny Tapeout interface declaration](src/project.v).
 
-## Circuit-SAT
+| Mode | Capacity | Interpretation |
+|---|---|---|
+| Streaming | One assignment for up to 2,000 variables, 32 stack entries and 32 temporary bits | A true output gives SAT. A false output is indeterminate. |
+| Exhaustive | Up to 12 variables and 64 instructions | A satisfying assignment gives SAT. Only an exhausted search gives UNSAT. |
 
-Los 21 bancos capturan 1.000 entradas. Dos páginas permiten comprobar una asignación de hasta 2.000 variables. Un fallo del candidato deja el resultado indeterminado. Solo el modo exhaustivo, limitado a 12 variables y 64 instrucciones, puede devolver UNSAT. La malla es una sola red eléctrica. En las simulaciones, las mil lecturas estabilizadas coincidieron para cada nivel de excitación. No hay evidencia de una aceleración de Circuit-SAT por la malla.
+The [capacity test](reports/logic/bounds.json) verified a 2,000-bit witness across 76,492 instructions. The [truth-table test](reports/logic/tables.json) checked all 256 three-input Boolean functions at every seed in both modes. The [interruption test](reports/logic/interruptions.json) checked that aborted searches discard their state.
 
-El [barrido sobre las conexiones extraídas](reports/logic/acquisition.json) verificó 64.000 lecturas por los pines digitales, cubriendo las cuatro combinaciones de nivel y pulso para cada una de las 16 esperas.
+The million intersections form **one electrical network**. The modeled rows settled to the same bit at each drive level. These measurements provide no evidence of independent random bits or a speedup for Circuit-SAT. Some receiver transitions exceeded the digital library limit even when the register captured the expected bit.
 
-En la [prueba de límites](reports/logic/bounds.json), el RTL verificó un testigo completo de 2.000 bits en un programa de 76.492 instrucciones. Las dos búsquedas exhaustivas de 4.096 asignaciones alcanzaron 266.240 ciclos cada una.
+![IHP PSP103 simulations of grid voltage and receiver response](figures/respuesta.png)
 
-Consulta el [protocolo de pines en español](docs/PROTOCOLO.md) y los [ejemplos AIGER](examples). El flujo usa la plantilla analógica de GDS personalizado con cero puertos analógicos. El módulo en src/project.v declara la interfaz para Tiny Tapeout. El procesador sintetizable está en rtl/omega_core.v.
+## Verification and submission status
 
-![Respuesta de la interfaz en ngspice](figures/respuesta.png)
+[![Processor tests](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/processor.yaml/badge.svg?branch=main)](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/processor.yaml) [![IHP checks](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/ihp-checks.yaml/badge.svg?branch=main)](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/ihp-checks.yaml)
 
-La [comparación de dos secuencias de lectura](docs/VALIDACION.md#efecto-del-instante-de-excitación) detectó transiciones más lentas que el límite de la biblioteca, aunque el bit capturado fue correcto en los casos simulados. La excitación previa mejora las transiciones en el registro. Queda pendiente caracterizar el receptor analógico.
+| Check | Evidence |
+|---|---|
+| Tiny Tapeout | All ten [local](reports/tiny/results.md) and [remote](reports/actions/51249898904/results.md) prechecks passed. |
+| Physical rules | Zero markers in the [main DRC](reports/physical/drc.log), [extended DRC](reports/physical/maximal.log) and [antenna check](reports/physical/antenna_repeat/antenna.lyrdb). |
+| Connectivity | [Strict LVS](reports/physical/lvs.log) matched the schematic. The [extracted circuit](reports/logic/lvs_results.json) exercised all 21 banks. |
+| Independent runs | The [seven IHP artifacts](reports/actions/ihp/index.json) include the compressed OASIS LVS and the separate fill study. |
+| Density | The pre-fill macro has [nine global density violations](reports/physical/density_status.log). The [separate fill study](study/README.md) has zero density markers. Its nine added layer pairs are [excluded from individual TT submissions](reports/fill/layer_policy.json). |
 
-## GitHub Actions
+**Before fabrication**, confirm the shuttle, available area and final fill procedure with Tiny Tapeout. Repeat density, DRC, LVS and mixed-signal timing checks in the integrated chip. No wafer has been fabricated or measured. A successful workflow does not reserve space or submit an order.
 
-Se incluyen los informes de Tiny Tapeout de [la primera ejecución](reports/actions/51183281286/) y [la segunda](reports/actions/51184475850/). El [flujo de comprobaciones físicas de IHP](.github/workflows/ihp-checks.yaml) ejecuta por separado las reglas adicionales, antena, el LVS de la copia comprimida y los ensayos de la copia de relleno.
+[Architecture and KLayout inspection](docs/ARQUITECTURA.md) · [Digital protocol](docs/PROTOCOLO.md) · [Validation and limitations](docs/VALIDACION.md) · [Build instructions](docs/REPRODUCIR.md) · [Tiny Tapeout submission portal](https://app.tinytapeout.com/)
 
-Se conservan los [ZIP de las reglas de IHP](reports/actions/ihp/), incluidos el LVS del OASIS comprimido y el DRC principal, la densidad y el LVS de la copia de estudio. Las pruebas de Circuit-SAT incluyen [4.096 programas](reports/logic/tables.json) para todas las funciones booleanas de tres entradas, las ocho semillas y los dos modos de evaluación.
+## Quick checks
 
-La [compilación con la prueba de límites](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51185887572) terminó correctamente. El [trabajo de empaquetado](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51184475850/job/158087230148) verificó las dos representaciones de la malla en la entrega de Tiny Tapeout. Los [informes generados en el servidor](reports/actions/submission) coinciden con la medición local.
+From the repository root with Python 3.12, GNU Make and Icarus Verilog installed, run the integrity and RTL checks. The layout audit additionally needs the Python packages below.
 
-La [compilación con pruebas de la extracción LVS](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51184475899) pasó ambas tareas. Los [extractos de los registros](reports/actions/processor.json) incluyen 17.488 ciclos de simulación, los 21 bancos y los tres controles negativos de geometría y conectividad.
+```bash
+make verify test bounds tables
+python3 -m pip install -r config/verification-requirements.txt
+make review-sequence audit
+```
 
-La [síntesis y auditoría remotas](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51183281261) terminaron correctamente. Al descargar los artefactos se verificó la [identidad de ocho archivos](reports/actions/identity.json), incluidos el GDSII y el procesador sintetizado. El OASIS que Tiny Tapeout comprime al empaquetar elimina duplicados idénticos. La [comparación de máscaras](reports/actions/tt_masks.json) y la [extracción de las conexiones](reports/actions/tt_connectivity.json) se realizaron sobre ese nuevo archivo.
+The audit reads the mask geometry directly from the two layout files. The verification reports distinguish mask geometry, modeled electrical behavior and digital test results.

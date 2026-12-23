@@ -5,7 +5,7 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test bounds tables study-pair replay-ihp sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence coupled review-sequence
+.PHONY: help test bounds tables study-pair replay-ihp interruptions sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence coupled review-sequence
 help:
 	@echo "make verify | test | bounds | tables | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
@@ -127,6 +127,10 @@ study:
 	python3 phys/layer_policy.py >build/verify/layer_policy.json
 	bash phys/check.sh lvs study/omega_fill_study.oas build/verify/fill_lvs $(CDL)
 	for kind in density drc maximal; do bash phys/check.sh $$kind study/omega_fill_study.oas build/verify/fill_$$kind; done
+
+interruptions: extracted
+	python3 sim/interruptions.py
+	cmp build/extracted/interruptions.json reports/logic/interruptions.json
 
 sweep: extracted
 	python3 sim/acquire_test.py

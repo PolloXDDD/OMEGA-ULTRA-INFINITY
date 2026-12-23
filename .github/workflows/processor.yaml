@@ -49,9 +49,11 @@ jobs:
           bash phys/cones.sh build/cones.json build/graph
           bash sim/extracted.sh | tee build/extracted.log
           cmp reports/logic/lvs_results.json build/extracted/results.json
+          python3 sim/interruptions.py | tee build/interruptions.log
+          cmp reports/logic/interruptions.json build/extracted/interruptions.json
           python3 sim/acquire_test.py | tee build/sweep.log
           cmp reports/logic/acquisition.json build/extracted/acquisition.json
-          grep -h '^PASS' build/{rtl,bounds,tables,mapped,routed,extracted,sweep}.log >>"$GITHUB_STEP_SUMMARY"
+          grep -h '^PASS' build/{rtl,bounds,tables,mapped,routed,extracted,interruptions,sweep}.log >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-sg13g2-synthesis

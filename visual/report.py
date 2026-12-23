@@ -183,10 +183,11 @@ header('03   /   Verificación física','Qué comprueban las reglas de IHP')
 t=para(108,'Se compararon 74 celdas con tolerancia de 0 nm. El GDSII y el OASIS publicados tienen las mismas figuras y multiplicidades. El OASIS comprimido por Tiny Tapeout conserva las máscaras y elimina registros idénticos repetidos.')
 t=table(t+14,['Comprobación','Evidencia','Resultado'],
         [['DRC principal','KLayout, 560 categorías','0 marcadores'],
+         ['DRC ampliado','272 categorías, incluidas 5 LU','0 marcadores'],
          ['LVS estricto','GDSII y OASIS de Tiny Tapeout','Coinciden los puertos y las redes'],
          ['Antena','31 categorías de IHP','0 marcadores en local y GitHub'],
          ['Geometría','1.000 × 1.000 coordenadas','Sin huecos ni repeticiones']],
-        [125,182,212],align=['left']*3,step=24,size=9)
+        [125,182,212],align=['left']*3,step=21,size=9)
 t=title(t+19,'Densidad global por capa')
 t=para(t,'El diseño de entrega está en la etapa previa al relleno. Para estudiar el margen se generó otra copia con los generadores de IHP. El estudio agrega nueve máscaras de tipo 22 y deja intactas las figuras originales.',size=10.1,lh=14.5)
 before=s['prefill_percent']
@@ -200,7 +201,7 @@ for layer,label,low,hi in layers:
 t=table(t+11,['Capa','Intervalo del PDK','Macro publicada','Estudio local'],rows,[122,130,135,132],step=19.3,size=9.3,highlight=True)
 t=para(t+13,'El precheck de Tiny Tapeout limita las capas admisibles en la macro. La integración final incluye el entorno del chip, el anillo y la distribución de alimentación. Se debe verificar de nuevo tras integrar y rellenar el conjunto.',size=10,lh=14.4)
 note(t+13,'Criterio de entrega','La copia de estudio pasa el DRC principal, la densidad y el LVS. Tiny Tapeout excluye sus nueve capas adicionales. La macro publicada en la carpeta gds conserva nueve incumplimientos de densidad antes del relleno.',h=73)
-para(t+103,'Se verificaron los diez controles de la plantilla de Tiny Tapeout y se releyeron los archivos comprimidos por GitHub. Los resultados de los análisis adicionales y las bases de datos se conservan por separado en el repositorio.',size=9.6,lh=13.7,col=gray)
+para(t+103,'Se verificaron los diez controles de Tiny Tapeout. Los siete informes de IHP conservan los archivos originales, sus huellas y la revisión del PDK. Las reglas LU comprueban la geometría de las tomas de pozo y sustrato.',size=9.6,lh=13.7,col=gray)
 footer('docs/VALIDACION.md','DRC, LVS y criterios de revisión')
 
 # ngspice

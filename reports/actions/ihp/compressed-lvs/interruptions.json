@@ -1,0 +1,95 @@
+{
+  "input_sha256": "962029d0491150dc4ad55765b19bbdc03bb61077d2515353623be1ffd33a1491",
+  "scope": "LVS circuit, zero-delay SG13G2 models, digital pins.",
+  "cycles": 2017,
+  "interruptions": [
+    {
+      "abort": "rst_n",
+      "phase": "SHIFT",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "rst_n",
+      "phase": "ARM",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "rst_n",
+      "phase": "WAIT_RX",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "rst_n",
+      "phase": "CAPTURE",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "rst_n",
+      "phase": "STORE",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "rst_n",
+      "phase": "STREAM",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "rst_n",
+      "phase": "RUN",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "SHIFT",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "ARM",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "WAIT_RX",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "CAPTURE",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "STORE",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "STREAM",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    },
+    {
+      "abort": "ena",
+      "phase": "RUN",
+      "discarded_both_pages": true,
+      "recovered_sat": true
+    }
+  ],
+  "stale_answers": 0,
+  "pending_read_accepted_after_ready": true,
+  "completed_contradiction_trials": 8,
+  "completed_contradiction_result": "UNSAT"
+}

@@ -53,13 +53,17 @@ Se repitieron los siguientes análisis en [GitHub Actions](https://github.com/Po
 
 | Archivo examinado | Informe original | Resultado |
 |---|---|---|
+| GDSII de la macro | [Reglas ampliadas](../reports/actions/ihp/macro-maximal.zip) | 272 categorías, cero marcadores |
 | GDSII de la macro | [Antena](../reports/actions/ihp/macro-antenna.zip) | 31 categorías, cero marcadores |
 | OASIS comprimido como en el paquete de TT | [LVS](../reports/actions/ihp/compressed-lvs.zip) | Puertos y redes coincidentes |
 | OASIS del estudio de relleno | [DRC principal](../reports/actions/ihp/study-drc.zip) | 560 categorías, cero marcadores |
+| OASIS del estudio de relleno | [Reglas ampliadas](../reports/actions/ihp/study-maximal.zip) | 272 categorías, cero marcadores |
 | OASIS del estudio de relleno | [Densidad](../reports/actions/ihp/study-density.zip) | Cero marcadores |
 | OASIS del estudio de relleno | [LVS](../reports/actions/ihp/study-lvs.zip) | Puertos y redes coincidentes |
 
-La conversión independiente con `strm2oas` produjo el mismo SHA-256 que la [copia comprimida de Tiny Tapeout](../reports/actions/submission/artifacts.json). Se recuperaron los netlists de los dos ZIP de LVS y se leyeron las declaraciones de puertos de cada celda para resolver las diferencias de orden entre extracciones. Los ensayos sobre la [copia comprimida](../reports/actions/ihp/compressed-lvs/) y el [estudio](../reports/actions/ihp/study-lvs/) se ejecutaron localmente sobre celdas lógicas sin retardo. Las pruebas aplican señales solo a los pines digitales. El barrido no simula las tensiones del metal.
+Los dos registros del deck adicional [para la macro](../reports/physical/maximal.log) y [con relleno](../reports/fill/maximal.log) contienen 292 salidas de reglas agrupadas en 272 categorías. Incluyen LU.a, LU.c, LU.c1, LU.d y LU.d1. Las [bases de la macro](../reports/physical/maximal.lyrdb) y [del estudio](../reports/fill/maximal.lyrdb) se pueden abrir en KLayout. La densidad global se comprueba por separado.
+
+La conversión independiente con `strm2oas` produjo el mismo SHA-256 que la [copia comprimida de Tiny Tapeout](../reports/actions/submission/artifacts.json). Se recuperaron los netlists de los dos ZIP de LVS y se leyeron las declaraciones de puertos de cada celda para resolver las diferencias de orden entre extracciones. Los ensayos sobre la [copia comprimida](../reports/actions/ihp/compressed-lvs/) y el [estudio](../reports/actions/ihp/study-lvs/) se ejecutaron localmente sobre celdas lógicas sin retardo. Las pruebas aplican señales solo a los pines digitales. En ambos se reprodujeron las seis pruebas de 17.488 ciclos y el barrido de 64 adquisiciones y 64.000 lecturas. Los resultados coinciden con la extracción del GDSII. El barrido digital no simula las tensiones del metal.
 
 La copia de estudio también se exportó a [GDSII](../study/omega_fill_study.gds). La [comparación con su OASIS](../reports/fill/streams.json) cubre 88 celdas a 0 nm. La medición de [uniones](../reports/fill/geometry_gds.json), la prueba [de densidad del GDSII](../reports/fill/gds/density.log) y las extracciones conductoras de [GDSII](../reports/fill/gds/connectivity.json) y [OASIS](../reports/fill/oas/connectivity.json) son independientes de la conversión. Ambos formatos conservan las 1.000 rutas de captura de la macro sin relleno.
 
@@ -167,6 +171,8 @@ Las 32 capturas de los cuatro registros dieron el nivel previsto. En los ocho ca
 | [Circuito extraído](../reports/logic/lvs_results.json) | 24.868 instancias enlazadas a modelos sin retardo. Se activaron todas las salidas de los 21 bancos. Tres SAT, un UNSAT y dos resultados indeterminados en 17.488 ciclos. |
 
 La [prueba de tablas completas](../sim/tables.py) convierte cada una de las 256 tablas de verdad de tres entradas en una expresión de hasta 59 instrucciones. El evaluador de referencia solo consulta bits de esa tabla. En modo exhaustivo hubo 2.040 SAT y ocho UNSAT, uno por semilla para la función siempre falsa. En flujo continuo se obtuvieron 1.024 SAT y 1.024 indeterminados. Se contrastaron la latencia, los bits de cada testigo y el efecto de ciclos sin `valid`. La cobertura es completa para esas funciones y esas codificaciones de tres entradas.
+
+Se probaron [14 interrupciones](../reports/logic/interruptions.json) en los circuitos extraídos de la macro, de su copia comprimida y del estudio. Se aplicaron por separado reset y deshabilitación durante SHIFT, ARM, WAIT_RX, CAPTURE, STORE, STREAM y RUN. En cada caso se descartaron las dos páginas y se aceptó una expresión verdadera nueva. Dos búsquedas se interrumpieron después de 247 ciclos de evaluación sin emitir UNSAT. Al final se completó una contradicción de tres variables en ocho ensayos y se comprobó UNSAT. Las tres extracciones coincidieron durante los 2.017 ciclos de este ensayo de protocolo.
 
 El [barrido por los pines](../reports/logic/acquisition.json) del modelo de celdas extraído recorrió los 16 códigos de espera y los cuatro pares de nivel e inversión. En 78.241 ciclos tras el reset se leyeron 64.000 bits. Las 64 adquisiciones devolvieron dos palabras distintas, todo unos y todo ceros, sin discrepancias respecto al nivel ordenado. Esta comprobación observa el byte de salida. La respuesta eléctrica distribuida se estima en el estudio de ngspice.
 

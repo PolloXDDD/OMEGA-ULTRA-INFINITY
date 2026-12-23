@@ -206,7 +206,15 @@ def logic():
     need(tables['outcomes']=={'exact':{'SAT':2040,'UNSAT':8},
                               'stream':{'SAT':1024,'INDETERMINATE':1024}}, 'table outcomes')
     need(tables['witness_bits_read']==9192 and sum(tables['exact_trials'].values())==2048,'table witnesses')
-    return dict(rtl=counts,truth_table_tests=tables['programs'],longest_stream_tokens=bounds['results'][2]['tokens'],
+    aborts=load('logic/interruptions')
+    need(aborts['input_sha256']==b['source_sha256'],'abort test source')
+    tests=aborts['interruptions']
+    need(len(tests)==14 and all(t['discarded_both_pages'] and t['recovered_sat'] for t in tests),'abort handling')
+    need({(t['phase'],t['abort']) for t in tests}=={(p,q) for q in ['rst_n','ena']
+         for p in ['SHIFT','ARM','WAIT_RX','CAPTURE','STORE','STREAM','RUN']},'abort coverage')
+    need(aborts['stale_answers']==0 and aborts['pending_read_accepted_after_ready'] and
+         aborts['completed_contradiction_result']=='UNSAT' and aborts['completed_contradiction_trials']==8,'recovery')
+    return dict(rtl=counts,interrupted_cases=len(tests),truth_table_tests=tables['programs'],longest_stream_tokens=bounds['results'][2]['tokens'],
                 max_exact_cycles=bounds['results'][0]['cycles_after_finish'], extracted_cells=b['instances'],
                 extracted_cycles=gl['cycles'], extracted_outcomes=gl['outcomes'])
 

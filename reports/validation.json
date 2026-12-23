@@ -28,6 +28,7 @@
       "stream": 183,
       "INDETERMINATE": 95
     },
+    "interrupted_cases": 14,
     "truth_table_tests": 4096,
     "longest_stream_tokens": 76492,
     "max_exact_cycles": 266240,
@@ -219,6 +220,10 @@
       "passed": 10,
       "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51184475850/job/158095739265"
     },
+    "51249898904": {
+      "passed": 10,
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51249898904/job/158316531178"
+    },
     "local": {
       "passed": 10,
       "path": "reports/tiny/results.xml"
@@ -246,6 +251,7 @@
         "cells": 24868,
         "mesh_terminals": 2001,
         "digital_test_cycles": 17488,
+        "interrupted_cases": 14,
         "digital_sweep_bits": 64000,
         "digital_sweep_mismatches": 0
       },
@@ -255,6 +261,15 @@
         "categories": 31,
         "markers": 0,
         "rules": {}
+      },
+      "macro-maximal": {
+        "job": 158301499803,
+        "input_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+        "categories": 272,
+        "markers": 0,
+        "rules": {},
+        "logged_rule_results": 292,
+        "latchup_checks": 5
       },
       "study-density": {
         "job": 158301499791,
@@ -278,8 +293,18 @@
         "cells": 24868,
         "mesh_terminals": 2001,
         "digital_test_cycles": 17488,
+        "interrupted_cases": 14,
         "digital_sweep_bits": 64000,
         "digital_sweep_mismatches": 0
+      },
+      "study-maximal": {
+        "job": 158301499733,
+        "input_sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+        "categories": 272,
+        "markers": 0,
+        "rules": {},
+        "logged_rule_results": 292,
+        "latchup_checks": 5
       }
     }
   }

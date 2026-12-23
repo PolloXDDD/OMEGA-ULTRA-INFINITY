@@ -3,6 +3,14 @@
   "run": 51248400581,
   "commit": "44f790846f4f660916ecf4f9180d3a623c147e9b",
   "items": {
+    "macro-maximal": {
+      "job": 158301499803,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499803",
+      "artifact_id": 17628661154,
+      "digest": "sha256:18d913207645ccf040dd088fde03de093990d653a8d23867fd87c2a239cd551c",
+      "size_in_bytes": 7327
+    },
     "macro-antenna": {
       "job": 158301499744,
       "conclusion": "success",
@@ -10,6 +18,14 @@
       "artifact_id": 17627801302,
       "digest": "sha256:7d6ef15f3927e323de11e4b90c39dd30a0e435a76b2edeadf3e0faa763b41b3c",
       "size_in_bytes": 3198
+    },
+    "study-maximal": {
+      "job": 158301499733,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499733",
+      "artifact_id": 17626929639,
+      "digest": "sha256:a1c34d4983b4b3831763dacabea69883dd469df79a877198ddc18c98076d7029",
+      "size_in_bytes": 7335
     },
     "study-density": {
       "job": 158301499791,
