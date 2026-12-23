@@ -5,8 +5,8 @@ from atlas import np, plt, text, read, sim, save, ink, gray, paper, teal, coral,
 def render():
     data=read(sim/'sequence.json')
     runs=data['experiments']
-    scenarios={'ff_short':'FF · 534','tt_open':'TT · 475','tt_both':'TT · 475 D',
-               'ss_long':'SS · 475 D','ss_coupled':'SS · 475 D ×2','ss_buffer':'SS · 326 D'}
+    scenarios={'ff_short':'FF · 534','tt_open':'TT · 475','tt_both':'TT · 475 2P',
+               'ss_long':'SS · 475 2P','ss_coupled':'SS · 475 2P ×2','ss_buffer':'SS · 326 2P'}
     f=plt.figure(figsize=(14,8.2),facecolor=paper)
     text(f,.05,.945,'OMEGA ULTRA INFINITY     /     SECUENCIAS DE LECTURA',10,teal,'bold')
     text(f,.05,.878,'Cuándo conviene excitar la malla',23,ink,'bold')
@@ -46,7 +46,7 @@ def render():
     hh,ll=zip(*(ax.get_legend_handles_labels() for ax in (a,b)))
     f.legend(sum(hh,[]),sum(ll,[]),loc='center',bbox_to_anchor=(.5,.146),frameon=False,
              fontsize=11,columnspacing=3,handlelength=2.1,labelcolor=ink,ncol=3)
-    text(f,.05,.075,'D indica doble apantallamiento y ×2 duplica la capacidad de acoplamiento. Se muestran los máximos por modo con paso de 0,5 ns.',10,gray)
+    text(f,.05,.075,'2P indica dos planos de referencia y ×2 duplica la capacidad de acoplamiento. Se muestran los máximos por modo con paso de 0,5 ns.',10,gray)
     text(f,.05,.037,'En la fila 475 con ×2, el máximo con excitación previa cambió de 2,519 a 2,503 ns al reducir el paso a 0,1 ns. El margen es incierto.',10,gray)
     save(f,'secuencia')
 

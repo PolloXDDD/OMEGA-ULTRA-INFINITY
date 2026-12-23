@@ -163,6 +163,25 @@ def sequence(s):
     summary.update(modes=data['counts'],refinement=data['step_checks'])
     return summary
 
+def coupled(s):
+    data,summary=readout(s,'coupled',8)
+    hood=data['neighborhood']
+    need(hood['resistors']==28 and hood['capacitors']==44,'neighborhood RC')
+    expected={('sense_n[474]','sense_n[475]'):0.225713, ('sense_n[475]','sense_n[483]'):61.3425,
+              ('sense_ff[478]','sense_n[475]'):61.4522}
+    need({tuple(x['nets']):x['fF'] for x in hood['couplings']}==expected,'coupling terms')
+    summary['cases']={}
+    for run in data['experiments']:
+        need(set(run['captures'])=={'474','475','478','483'},run['run'])
+        for key,values in run['captures'].items():
+            goal=1 if key=='483' else 1-run['level']
+            need(values['expected_Q']==goal and abs(values['Q_after_V']/run['VDD']-goal)<.1,run['run'])
+        summary['cases'][run['run']]=dict(captures=4,max_D475_ns=max(run['D_ns_20_80'].values(),default=None),
+                                        exceeds_limit=run['over_limit'])
+    summary['explicit_couplings']=len(expected)
+    summary['captures']=sum(x['captures'] for x in summary['cases'].values())
+    return summary
+
 def logic():
     need('Netlists match.' in log('physical/lvs') and 'strict port mode' in log('physical/lvs'), 'LVS')
     b=load('logic/lvs_binding')
@@ -260,6 +279,7 @@ def main():
     data = dict(scope='Consistency of archived evidence. Not fabrication approval or silicon results.',
                 streams=s, electrical=simulation(s), logic=logic())
     data['sequence']=sequence(s)
+    data['coupled']=coupled(s)
     data['physical']={k:db(REPORTS/'physical'/(k+'.lyrdb')) for k in ('drc','antenna','density')}
     need(data['physical']['drc']['markers']==0 and data['physical']['antenna']['markers']==0, 'primary DRC')
     need(data['physical']['density']['markers']==9, 'prefill density')

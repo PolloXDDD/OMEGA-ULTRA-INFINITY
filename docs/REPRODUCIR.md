@@ -92,6 +92,8 @@ El flujo lee la geometría, calcula el campo electrostático, resuelve la red di
 
 El objetivo `make sequence` incluido en `make electrical` compara la excitación previa y el pulso con los retardos de las rutas. Los [26 decks y trazas](../reports/electrical/sequence/) llevan sus propias huellas en [sequence.json](../reports/electrical/sequence.json). Con Python 3.12 y NumPy 2.3.5, `make review-sequence` mide otra vez las tensiones en el flanco y los tiempos del 20 % al 80 % sin ngspice ni PDK. Los archivos de entrada usan los marcadores `@PDK_ELECTRICAL@` y `@OSDI_DIR@` para poder cambiar las rutas de instalación.
 
+Con el SPEF restaurado, `make coupled` parte de los decks anteriores y reconstruye los tres acoplamientos directos de la fila 475. Conserva los [ocho ensayos](../reports/electrical/coupled/) y sus [medidas](../reports/electrical/coupled.json). Se incluye en `make electrical`. El objetivo `make review-sequence` también comprueba las 32 capturas de esta segunda serie a partir de las formas de onda.
+
 ## Visualización
 
 - Abre [omega.html](../figures/omega.html) descargado en un navegador. Todos sus datos están incluidos.

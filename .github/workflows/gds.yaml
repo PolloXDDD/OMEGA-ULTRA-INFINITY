@@ -14,6 +14,10 @@ on:
       - 'phys/masks.py'
       - 'phys/compare.py'
       - 'phys/metrology.py'
+      - 'phys/trace.py'
+      - 'reports/taps.csv'
+      - 'checkpoints/core.v.gz'
+      - 'checkpoints/route.def.gz'
       - 'config/verification-requirements.txt'
   workflow_dispatch:
 
@@ -58,7 +62,13 @@ jobs:
           cmp src/project.v "tt_submission/$top.v"
           python phys/metrology.py "tt_submission/$top.gds" "tt_submission/$top.oas" --output build/submission/geometry.json
           python phys/masks.py "gds/$top.gds" "tt_submission/$top.oas" build/submission/masks.json
-          echo 'Checked 1,000,000 unique physical V4 joints in both Tiny Tapeout streams and compared the masks at 0 nm tolerance.' >> "$GITHUB_STEP_SUMMARY"
+          gzip -dc checkpoints/core.v.gz > build/core.v
+          gzip -dc checkpoints/route.def.gz > build/route.def
+          for ext in gds oas; do
+            python phys/trace.py "tt_submission/$top.$ext" "build/submission/$ext"
+            cmp reports/taps.csv "build/submission/$ext/taps.csv"
+          done
+          echo 'Checked 1,000,000 unique physical V4 joints in each submitted stream, the masks at 0 nm tolerance, rail isolation and all 1,000 routes to the intended sampling registers.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-submission-masks

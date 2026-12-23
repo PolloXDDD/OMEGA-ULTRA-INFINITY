@@ -25,7 +25,9 @@ Output bits from 0 to 7 are ready, the two result bits (low bit first), done, fa
 
 Send only zero in unused fields. Token values 0 to 1999 push a variable below the declared count. Hexadecimal 800 to 807 mean zero, one, NOT, duplicate, AND, OR, XOR and NAND respectively. Values 900 to 91F pop into a register and 920 to 93F push its saved value. Finish with exactly one value. Initialize page 0 for a nonzero variable count and also page 1 when using more than 1000 variables.
 
-For a first test send hexadecimal packets 8000 and A002, then wait for ready. Read row zero with C000. Compare against a second acquisition using A000. For a contradiction send D801 E000 E803 E802 E804 F000 and wait for done. The result should be 2 with fault low. Replace E804 with E805 for a tautology, with expected result 1. Read the witness with C000 before sending another command.
+For a first test send hexadecimal packets 8001 and A000, wait for ready, then read row zero with C000. Expect a high bit. Repeat with 8000 and A000 for a low bit, then 8000 and A002 for a pulsed high. Compare all 1000 bits at multiple wait settings and retain the raw words. Precharging the grid before selecting a bank reduces input transition times at the sampling registers in the tested paths. Some grid transitions exceed the standard cell library slew limit. Correct simulated capture at 1 MHz does not establish operation across process variation.
+
+For a contradiction send D801 E000 E803 E802 E804 F000 and wait for done. The result should be 2 with fault low. Replace E804 with E805 for a tautology, with expected result 1. Read the witness with C000 before sending another command.
 
 ## External hardware
 

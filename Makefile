@@ -5,7 +5,7 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test bounds sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence review-sequence
+.PHONY: help test bounds sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence coupled review-sequence
 help:
 	@echo "make verify | test | bounds | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
@@ -74,8 +74,11 @@ precheck:
 	bash phys/precheck.sh
 sequence:
 	python3 electrical/sequence.py
+coupled:
+	python3 electrical/coupled.py
 review-sequence:
 	python3 electrical/sequence.py --review
+	python3 electrical/coupled.py --review
 electrical:
 	mkdir -p reports/electrical
 	python3 electrical/loads.py build/route.spef reports/electrical
@@ -88,6 +91,7 @@ electrical:
 	python3 electrical/archive.py
 	python3 electrical/spatial.py
 	$(MAKE) sequence
+	$(MAKE) coupled
 replay:
 	python3 electrical/archive.py --restore
 	bash sim/host.sh rtl build/replay/transient_heavy

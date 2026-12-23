@@ -84,6 +84,54 @@
       }
     ]
   },
+  "coupled": {
+    "transients": 8,
+    "recorded_points": 104866,
+    "cases": {
+      "tt_both_static1": {
+        "captures": 4,
+        "max_D475_ns": 0.8713304600300944,
+        "exceeds_limit": false
+      },
+      "tt_both_static0": {
+        "captures": 4,
+        "max_D475_ns": null,
+        "exceeds_limit": false
+      },
+      "tt_both_pulse1": {
+        "captures": 4,
+        "max_D475_ns": 4.0223526275324275,
+        "exceeds_limit": true
+      },
+      "tt_both_pulse0": {
+        "captures": 4,
+        "max_D475_ns": 3.2957407853791665,
+        "exceeds_limit": true
+      },
+      "ss_long_static1": {
+        "captures": 4,
+        "max_D475_ns": 1.418637971246767,
+        "exceeds_limit": false
+      },
+      "ss_long_static0": {
+        "captures": 4,
+        "max_D475_ns": null,
+        "exceeds_limit": false
+      },
+      "ss_long_pulse1": {
+        "captures": 4,
+        "max_D475_ns": 6.782241484454062,
+        "exceeds_limit": true
+      },
+      "ss_long_pulse0": {
+        "captures": 4,
+        "max_D475_ns": 5.6595646087673686,
+        "exceeds_limit": true
+      }
+    },
+    "explicit_couplings": 3,
+    "captures": 32
+  },
   "physical": {
     "drc": {
       "categories": 560,

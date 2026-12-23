@@ -1,0 +1,368 @@
+{
+  "layout_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "spef_sha256": "5461551d44a5bdefda89d19f381fda62fc7db624d702c79c984936878cc7f741",
+  "scope": "Only three capacitive neighbors of sense_n[475] explicit. Other coupling to ground. Common-mode grid. Local time shifts from STA. No silicon measurement.",
+  "neighborhood": {
+    "couplings": [
+      {
+        "nets": [
+          "sense_n[474]",
+          "sense_n[475]"
+        ],
+        "terminals": [
+          "*18604:11",
+          "*18605:11"
+        ],
+        "fF": 0.225713
+      },
+      {
+        "nets": [
+          "sense_n[475]",
+          "sense_n[483]"
+        ],
+        "terminals": [
+          "*18605:13",
+          "*18614:13"
+        ],
+        "fF": 61.3425
+      },
+      {
+        "nets": [
+          "sense_ff[478]",
+          "sense_n[475]"
+        ],
+        "terminals": [
+          "*17608:12",
+          "*18605:13"
+        ],
+        "fF": 61.4522
+      }
+    ],
+    "wire_fF": {
+      "sense_n[474]": 56.935478999999994,
+      "sense_n[475]": 147.77047299999998,
+      "sense_n[478]": 9.458591999999998,
+      "sense_n[483]": 99.909306,
+      "net2865": 68.32665479999999,
+      "sense_ff[478]": 115.304673
+    },
+    "resistors": 28,
+    "capacitors": 44
+  },
+  "experiments": [
+    {
+      "run": "tt_both_static1",
+      "VDD": 1.2,
+      "process": "tt",
+      "mode": "static",
+      "level": 1,
+      "D_ns_20_80": {
+        "fall": 0.8713304600300944,
+        "rise": 0.672940763448878
+      },
+      "over_limit": false,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 7.746723914580567e-09,
+          "Q_after_V": 5.546389823032876e-08,
+          "expected_Q": 0
+        },
+        "475": {
+          "D_before_V": 2.2738731367654382e-07,
+          "Q_after_V": 5.546389818134113e-08,
+          "expected_Q": 0
+        },
+        "478": {
+          "D_before_V": -7.276304909202998e-07,
+          "Q_after_V": 7.910358121391954e-08,
+          "expected_Q": 0
+        },
+        "483": {
+          "D_before_V": 1.2000005395126097,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": 0.6792511589997048,
+      "min_inactive_D483_V": 1.081612816076,
+      "samples": 13197,
+      "deck_sha256": "6d15789e2637dbf28f50223ec36085371756b13fa1c1020b587a0ee05e6920a7",
+      "trace_sha256": "7b9539fcae9c8b277da34a8d5676fe09590f18e1a7fb091b8eb78b1594caab42"
+    },
+    {
+      "run": "tt_both_static0",
+      "VDD": 1.2,
+      "process": "tt",
+      "mode": "static",
+      "level": 0,
+      "D_ns_20_80": {},
+      "over_limit": false,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 1.2000000603353163,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        },
+        "475": {
+          "D_before_V": 1.1999992368344803,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        },
+        "478": {
+          "D_before_V": 1.1999943161185893,
+          "Q_after_V": 1.1999999233633771,
+          "expected_Q": 1
+        },
+        "483": {
+          "D_before_V": 1.1999987273075112,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": null,
+      "min_inactive_D483_V": 1.172662659675,
+      "samples": 13105,
+      "deck_sha256": "b1d757fc65329d35f929d22dcc17aa02ff404befcfb32d566ad87b4e4acb6bba",
+      "trace_sha256": "c14e9d025db2c42c58f3524e1c43149ac91884ec4b2273e28aea9004600b21dd"
+    },
+    {
+      "run": "tt_both_pulse1",
+      "VDD": 1.2,
+      "process": "tt",
+      "mode": "pulse",
+      "level": 1,
+      "D_ns_20_80": {
+        "fall": 4.0223526275324275,
+        "rise": 0.6830733078149933
+      },
+      "over_limit": true,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": -3.1676626138816385e-08,
+          "Q_after_V": 5.546389859610692e-08,
+          "expected_Q": 0
+        },
+        "475": {
+          "D_before_V": 4.145455622229954e-07,
+          "Q_after_V": 5.546389840198149e-08,
+          "expected_Q": 0
+        },
+        "478": {
+          "D_before_V": -9.520078779000513e-07,
+          "Q_after_V": 1.8839778029869313e-07,
+          "expected_Q": 0
+        },
+        "483": {
+          "D_before_V": 1.20000056724331,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": 0.2708245489998262,
+      "min_inactive_D483_V": 1.094137191798,
+      "samples": 13193,
+      "deck_sha256": "89d89491679c21c1533621133cb46ae2e3cd00756085e0dafe797f0930ccbfbd",
+      "trace_sha256": "daee0ccadea70c91e81d00a250bc03325887cccea336a2236f7fb4d5b8bbea1c"
+    },
+    {
+      "run": "tt_both_pulse0",
+      "VDD": 1.2,
+      "process": "tt",
+      "mode": "pulse",
+      "level": 0,
+      "D_ns_20_80": {
+        "fall": 0.8693401633845497,
+        "rise": 3.2957407853791665
+      },
+      "over_limit": true,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 1.200000137417482,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        },
+        "475": {
+          "D_before_V": 1.1999990640706248,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        },
+        "478": {
+          "D_before_V": 1.199994762242398,
+          "Q_after_V": 1.1999997963233293,
+          "expected_Q": 1
+        },
+        "483": {
+          "D_before_V": 1.1999986846487705,
+          "Q_after_V": 1.199999955013,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": 0.2960371680001117,
+      "min_inactive_D483_V": 1.081611078667,
+      "samples": 13218,
+      "deck_sha256": "13cfe52e517df4d506c9843c4518703fb657382f8f9775d179a5e14b81f6fb57",
+      "trace_sha256": "79eca40a05a516a47975d10f5dd326e6cafd2dd2bd5e953a54954c46bdbb3d9a"
+    },
+    {
+      "run": "ss_long_static1",
+      "VDD": 1.08,
+      "process": "ss",
+      "mode": "static",
+      "level": 1,
+      "D_ns_20_80": {
+        "fall": 1.418637971246767,
+        "rise": 1.014179843210968
+      },
+      "over_limit": false,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 2.0358442911923344e-06,
+          "Q_after_V": 6.563599608622634e-07,
+          "expected_Q": 0
+        },
+        "475": {
+          "D_before_V": 5.666549198847267e-06,
+          "Q_after_V": 6.563599611372942e-07,
+          "expected_Q": 0
+        },
+        "478": {
+          "D_before_V": 9.71097638523448e-06,
+          "Q_after_V": 6.717009398103685e-07,
+          "expected_Q": 0
+        },
+        "483": {
+          "D_before_V": 1.0800044073392534,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": 0.4879771900000378,
+      "min_inactive_D483_V": 0.9886993480716,
+      "samples": 13068,
+      "deck_sha256": "64d21e1220226b2bff6793d93f14f5adfc5f291cf2e873b1d5cfc4817c923769",
+      "trace_sha256": "f61a4f2f4001dc4995596b2185c1291ad0eddd5cf2f7bc71544156bb927eb6ec"
+    },
+    {
+      "run": "ss_long_static0",
+      "VDD": 1.08,
+      "process": "ss",
+      "mode": "static",
+      "level": 0,
+      "D_ns_20_80": {},
+      "over_limit": false,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 1.0800034282775304,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        },
+        "475": {
+          "D_before_V": 1.0800032658109586,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        },
+        "478": {
+          "D_before_V": 1.0800115899291916,
+          "Q_after_V": 1.079999689509611,
+          "expected_Q": 1
+        },
+        "483": {
+          "D_before_V": 1.080003246881685,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": null,
+      "min_inactive_D483_V": 1.078209629531,
+      "samples": 12978,
+      "deck_sha256": "b0273cfd2399fc333c89d81a6ef0c7b2660002228805128c1fb281290d906d81",
+      "trace_sha256": "ab8e073d8c788f549ce08441f915c39fd8f01ac230edbceb61a8f36dd000f8c2"
+    },
+    {
+      "run": "ss_long_pulse1",
+      "VDD": 1.08,
+      "process": "ss",
+      "mode": "pulse",
+      "level": 1,
+      "D_ns_20_80": {
+        "fall": 6.782241484454062,
+        "rise": 1.0230102931705005
+      },
+      "over_limit": true,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 2.0080616895703083e-06,
+          "Q_after_V": 6.563599622233513e-07,
+          "expected_Q": 0
+        },
+        "475": {
+          "D_before_V": 5.9342060585257445e-06,
+          "Q_after_V": 6.563599623142572e-07,
+          "expected_Q": 0
+        },
+        "478": {
+          "D_before_V": 9.647645633022635e-06,
+          "Q_after_V": 8.658405281494908e-07,
+          "expected_Q": 0
+        },
+        "483": {
+          "D_before_V": 1.0800045204325075,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": 0.3897980930000813,
+      "min_inactive_D483_V": 1.020691400499,
+      "samples": 13048,
+      "deck_sha256": "4326502bfeb0373a0b4dd9d3a9586173e0de678e6a2d90150f849411e7c2ab89",
+      "trace_sha256": "439e21c7df95dd159d5bffb18dd7092765ecae072c6223c4e4dfe6046a9aebdc"
+    },
+    {
+      "run": "ss_long_pulse0",
+      "VDD": 1.08,
+      "process": "ss",
+      "mode": "pulse",
+      "level": 0,
+      "D_ns_20_80": {
+        "fall": 1.4166515425740727,
+        "rise": 5.6595646087673686
+      },
+      "over_limit": true,
+      "limit_ns": 2.5074,
+      "captures": {
+        "474": {
+          "D_before_V": 1.0800034700299652,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        },
+        "475": {
+          "D_before_V": 1.0800029714990103,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        },
+        "478": {
+          "D_before_V": 1.0800117281272934,
+          "Q_after_V": 1.079999523314396,
+          "expected_Q": 1
+        },
+        "483": {
+          "D_before_V": 1.0800031097141303,
+          "Q_after_V": 1.079999696415,
+          "expected_Q": 1
+        }
+      },
+      "first_D475_exit_ns_after_clock": 0.4510153100000025,
+      "min_inactive_D483_V": 0.988710745373,
+      "samples": 13059,
+      "deck_sha256": "56e7cf76fe31c0aa6022b37f74e2a91f30c9e977025808782b7beeb0c70a8b80",
+      "trace_sha256": "cac87f3d5e2a9ab4ba9f05e09304f7a44bab195df39280efe0f196e6e0c4f6c0"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+* OMEGA neighborhood of row 475
+.temp 25
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerDIO.lib dio_tt
+.include @PDK_ELECTRICAL@/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
+Vdd vdd 0 1.2
+Vclk475 clk475 0 pulse(0 1.2 19.875n .25n .25n 499.75n 1000n)
+Vstep input 0 PWL(0 0.0 20.4750n 0.0 20.7250n 1.2)
+Vgate ben 0 PWL(0 0 1020.4750n 0 1020.7250n 1.2 3020.3250n 1.2 3020.5750n 0)
+Xdrive drv input vdd 0 sg13g2_buf_8
+Rmesh drv mesh 3.7661594683662463
+Cmesh mesh 0 40.79917892296592p
+Xclamp mesh vdd 0 sg13g2_antennanp m=1000
+
+Xbuf bout b474 vdd 0 sg13g2_buf_2
+Xff474 q474 clk474 d474 vdd vdd 0 sg13g2_dfrbpq_1
+Xread474 y474 mesh en474 vdd 0 sg13g2_nand2_1
+Cext474 y474 0 0.38027592f
+Cout474 q474 0 20f
+Xff475 q475 clk475 d475 vdd vdd 0 sg13g2_dfrbpq_1
+Xread475 y475 mesh en475 vdd 0 sg13g2_nand2_1
+Cext475 y475 0 0.6501754799999999f
+Cout475 q475 0 20f
+Xff478 q478 clk478 d478 vdd vdd 0 sg13g2_dfrbpq_2
+Xread478 y478 mesh en478 vdd 0 sg13g2_nand2_1
+Cext478 y478 0 1.6167559199999997f
+Xload logic478 load478 0 vdd 0 sg13g2_xnor2_1
+Clogic logic478 0 20f
+Xff483 q483 clk483 d483 vdd vdd 0 sg13g2_dfrbpq_1
+Xread483 y483 mesh 0 vdd 0 sg13g2_nand2_1
+Cext483 y483 0 1.22359212f
+Cout483 q483 0 20f
+R0_0 y474 p1 44.0392
+R0_1 p1 p2 126.386
+R0_2 p2 p3 40.4576
+R0_3 p3 p4 34.9072
+R0_4 p4 p5 40.0
+R0_5 p5 b474 20.0
+R1_0 y475 p8 42.8248
+R1_1 p8 p9 252.472
+R1_2 p9 p10 40.0
+R1_3 p10 d475 40.0
+R2_0 y478 p13 30.7976
+R2_1 p13 p14 47.304
+R2_2 p14 d478 20.0
+R3_0 y483 p17 43.6432
+R3_1 p17 p18 241.49
+R3_2 p18 p19 42.9832
+R3_3 p19 d483 40.0
+R4_0 bout p22 40.0
+R4_1 p22 p23 40.0
+R4_2 p23 p24 14.6696
+R4_3 p24 p25 120.102
+R4_4 p25 p26 40.4576
+R4_5 p26 d474 40.0
+R5_0 q478 p29 40.0
+R5_1 p29 p30 40.0
+R5_2 p30 p31 258.174
+R5_3 p31 p32 43.784
+R5_4 p32 load478 41.5664
+Crc0 y474 0 0.000439434p
+Crc1 p4 0 0.00123524p
+Crc2 p3 0 0.00130532p
+Crc3 p2 0 0.0132722p
+Crc4 p1 0 0.0136415p
+Crc5 p1 p8 0.000225713p
+Crc6 p2 0 0.0166098p
+Crc7 p4 0 0.0036754p
+Crc8 0 p2 0.00602372p
+Crc9 0 p1 0.000507152p
+Crc10 y475 0 0.00029636p
+Crc11 p9 0 0.0120787p
+Crc12 p8 0 0.012375p
+Crc13 p9 p18 0.0613425p
+Crc14 p31 p9 0.0614522p
+Crc15 y478 0 0.00068325p
+Crc16 p14 0 0.000507233p
+Crc17 p13 0 0.00119048p
+Crc18 p13 0 0.00241251p
+Crc19 p14 0 0.00173876p
+Crc20 p14 0 0.000820469p
+Crc21 0 p13 0.00210589p
+Crc22 y483 0 0.000377069p
+Crc23 p19 0 0.00025453p
+Crc24 p18 0 0.0182035p
+Crc25 p17 0 0.0183261p
+Crc26 p19 0 0.000607516p
+Crc27 0 p17 1.4965e-05p
+Crc28 0 p17 0.000783126p
+Crc29 p26 0 7.59628e-05p
+Crc30 p25 0 0.00746909p
+Crc31 p24 0 0.00884138p
+Crc32 p23 0 0.00144826p
+Crc33 p25 0 0.026281p
+Crc34 0 p25 0.000235602p
+Crc35 0 p25 0.0203234p
+Crc36 0 p24 0.00365196p
+Crc37 load478 0 0.000150972p
+Crc38 p32 0 0.000635884p
+Crc39 p31 0 0.0171401p
+Crc40 p30 0 0.0166551p
+Crc41 0 load478 0.000272666p
+Crc42 load478 0 0.000240451p
+Crc43 0 p31 0.0187573p
+Vclk474 clk474 0 pulse(0 1.2 19.876900n .25n .25n 499.75n 1000n)
+Vclk478 clk478 0 pulse(0 1.2 19.885800n .25n .25n 499.75n 1000n)
+Vclk483 clk483 0 pulse(0 1.2 19.875600n .25n .25n 499.75n 1000n)
+.subckt rx7 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=7
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=7
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=7
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=7
+.ends
+.subckt rx24 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=24
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=24
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=24
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=24
+.ends
+.subckt rx951 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=951
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=951
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=951
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=951
+.ends
+Xsel474 en474 ben vdd 0 sg13g2_buf_2
+Csel474 en474 0 4f
+Xpeers474 peers474 mesh en474 vdd 0 rx7
+Cpeers474 peers474 0 252f
+Xsel475 en475 ben vdd 0 sg13g2_buf_2
+Csel475 en475 0 4f
+Xpeers475 peers475 mesh en475 vdd 0 rx7
+Cpeers475 peers475 0 252f
+Xsel478 en478 ben vdd 0 sg13g2_buf_2
+Csel478 en478 0 4f
+Xpeers478 peers478 mesh en478 vdd 0 rx7
+Cpeers478 peers478 0 252f
+Xothers other ben vdd 0 sg13g2_buf_2 m=3
+Cother other 0 12f
+Xadj adj mesh other vdd 0 rx24
+Cadj adj 0 864f
+Xdisabled off mesh 0 vdd 0 rx951
+Coff off 0 34236f
+.options method=gear maxord=2 reltol=0.0005 abstol=1p vntol=1u chgtol=1f itl4=100
+.tran 0.05n 3140n 0 0.25n
+.control
+pre_osdi @OSDI_DIR@/psp103.osdi
+pre_osdi @OSDI_DIR@/psp103_nqs.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=12
+run
+
+wrdata tt_both_static1.dat v(clk475) v(input) v(ben) v(en475) v(mesh) v(y475) v(d475) v(q475) i(Vdd) v(d474) v(q474) v(d478) v(q478) v(d483) v(q483) v(load478)
+quit
+.endc
+.end

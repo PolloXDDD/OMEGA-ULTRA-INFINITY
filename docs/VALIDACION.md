@@ -123,6 +123,21 @@ En seis capturas a nivel previo bajo, D permaneció alto al seleccionar el banco
 
 El flanco de la malla sigue siendo lento para la entrada de la NAND, incluso con el banco deshabilitado. El resultado en Q demuestra la captura en estos modelos. Falta caracterizar el receptor fuera de las tablas digitales, incluido el efecto sobre su consumo y la respuesta ante ruido. Alargar la espera permite que el nivel se estabilice, pero por sí solo no acorta el flanco.
 
+### Acoplamientos explícitos de la fila 475
+
+El [experimento de vecindad](../reports/electrical/coupled.json) sustituye el multiplicador de acoplamiento en la ruta larga por las tres conexiones capacitivas no nulas que registra el SPEF. La línea de la fila 475 se acopla a la salida del registro 478 en 61,4522 fF, a la línea 483 en 61,3425 fF y a la 474 en 0,225713 fF. Cada pareja aparece en ambos extremos del SPEF y se instancia una sola vez. El subcircuito conserva 28 resistencias, 44 condensadores de cableado, los cuatro registros y el repetidor de la fila 474. Se mantuvo activo el banco 9. La fila 483 pertenece al banco 10 y está inhibida.
+
+Se repitieron los cuatro modos de nivel e inversión en TT y SS con dos planos de referencia. Los relojes de los registros incluyen diferencias de llegada de la STA. Se usó un paso máximo de 0,25 ns. El resto de acoplamientos se aproxima con capacidad a masa. La carga lógica de la salida 478 incluye la puerta XNOR con su segunda entrada fija en cero. Es una prueba local y conserva la reducción de modo común de la malla.
+
+| Mayor intervalo del 20 % al 80 % en D de la fila 475 | TT | SS |
+|---|---:|---:|
+| Nivel alto previo | 0,871 ns | 1,419 ns |
+| Pulso hacia nivel alto | 4,022 ns | 6,782 ns |
+| Pulso hacia nivel bajo | 3,296 ns | 5,660 ns |
+| Nivel bajo previo | Sin flanco | Sin flanco |
+
+Las 32 capturas de los cuatro registros dieron el nivel previsto. En los ocho casos el mínimo en D de la fila inhibida se mantuvo por encima del 90 % de VDD a partir de 20 ns. Los cuatro ensayos con pulso superaron los 2,5074 ns de la biblioteca en D de la fila 475. Estas pruebas respaldan empezar por la excitación previa. El acoplamiento explícito de estos vecinos no cubre todos los posibles estados, cargas o desfases del chip.
+
 ## 4. Capacidad lógica observada
 
 | Experimento | Cobertura y resultado |
