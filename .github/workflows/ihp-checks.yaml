@@ -1,0 +1,90 @@
+name: IHP physical checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ihp-checks.yaml'
+      - 'phys/check.sh'
+      - 'phys/markers.py'
+      - 'gds/**'
+      - 'netlist/**'
+      - 'study/*.oas'
+      - 'config/versions.env'
+
+permissions:
+  contents: read
+
+jobs:
+  ihp:
+    name: ${{ matrix.layout }} / ${{ matrix.rule }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {layout: macro, rule: maximal}
+          - {layout: study, rule: maximal}
+          - {layout: macro, rule: antenna}
+          - {layout: study, rule: drc}
+          - {layout: study, rule: density}
+          - {layout: study, rule: lvs}
+          - {layout: compressed, rule: lvs}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+          path: pdk
+          sparse-checkout: ihp-sg13g2/libs.tech/klayout/tech
+      - name: Install the KLayout 0.30.12 binary used for Tiny Tapeout
+        shell: bash
+        run: |
+          set -euo pipefail
+          source config/versions.env
+          test "$(git -C pdk rev-parse HEAD)" = "$IHP_LAYOUT_REV"
+          curl -fLsS --retry 3 -o klayout.deb https://github.com/TinyTapeout/klayout/releases/download/v0.30.12/klayout_0.30.12-1_ubuntu24.04_amd64.deb
+          echo '23480767fec91bc9a15e075a9bd6906ba85cd7fdda8b4040dde4ffc95c26a742  klayout.deb' | sha256sum -c -
+          sudo apt-get update -q
+          sudo apt-get install -y ./klayout.deb zstd
+          klayout -b -v
+          python3 -m venv "$RUNNER_TEMP/ihp-readers"
+          "$RUNNER_TEMP/ihp-readers/bin/python" -m pip install -r config/verification-requirements.txt
+      - name: Run the official deck on the selected physical stream
+        shell: bash
+        env:
+          STREAM: ${{ matrix.layout }}
+          RULE: ${{ matrix.rule }}
+          QT_QPA_PLATFORM: offscreen
+          THREADS: '3'
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/ihp-readers/bin/activate"
+          export PDK_ROOT="$PWD/pdk"
+          mkdir -p build/signoff
+          top=tt_um_polloxddd_omega
+          input="gds/$top.gds"
+          if [[ "$STREAM" == study ]]; then
+            input=study/omega_fill_study.oas
+          elif [[ "$STREAM" == compressed ]]; then
+            input="build/$top.oas"
+            strm2oas "gds/$top.gds" "$input"
+            python3 phys/masks.py "gds/$top.gds" "$input" build/signoff/oasis_masks.json
+          fi
+          sha256sum "$input" "netlist/$top.cdl" >build/signoff/inputs.sha256
+          git -C pdk rev-parse HEAD >build/signoff/pdk_revision.txt
+          bash phys/check.sh "$RULE" "$input" "build/signoff/$RULE" "netlist/$top.cdl" | tee build/signoff/status.txt
+          cat build/signoff/inputs.sha256 build/signoff/status.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Compress detailed LVS databases
+        if: always()
+        run: |
+          for db in build/signoff/*.lvsdb; do
+            if test -s "$db"; then zstd -q -5 --rm "$db"; fi
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ihp-${{ matrix.layout }}-${{ matrix.rule }}
+          path: build/signoff/
+          if-no-files-found: warn
