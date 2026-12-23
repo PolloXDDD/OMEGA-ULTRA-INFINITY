@@ -1,0 +1,29 @@
+{
+  "input": "study/omega_fill_study.gds",
+  "sha256": "67ccc0f4fc77897847e024baf25f8dbd465630f9e8a330f39bfa3d592ac562b0",
+  "extractor": "KLayout 0.30.14 LayoutToNetlist, polygons only",
+  "probes": 20365,
+  "root": "tt_um_polloxddd_omega",
+  "front_end_only": false,
+  "distinct_PD_and_grid": true,
+  "external_pin_count": 45,
+  "straps": 44,
+  "mesh_on_external_pin": false,
+  "components_local_ids": {
+    "mesh": "OMEGA_FRONTEND:$I1",
+    "VDPWR": "tt_um_polloxddd_omega:$23",
+    "VGND": "tt_um_polloxddd_omega:$1"
+  },
+  "exciter_count": 1,
+  "pickup_stacks": 16,
+  "connected_feed_vias": 16,
+  "unique_row_receiver_paths": 1000,
+  "distinct_Y": 1000,
+  "connected_gate_crossings": 2000,
+  "bank_nets": 21,
+  "local_select_buffers": 126,
+  "protected_taps": 1000,
+  "verified_distinct_sampling_flops": 1000,
+  "paths_with_buffers": 116,
+  "max_buffers": 1
+}

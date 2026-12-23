@@ -1,0 +1,56 @@
+{
+  "method": "KLayout extracted SPICE, bound to IHP zero-delay gate models. No imposed sense inputs.",
+  "cycles": 17488,
+  "passes": [
+    {
+      "name": "contradiction",
+      "mode": "exact",
+      "source": "raw",
+      "result": "UNSAT",
+      "verified_witness_bits": 0
+    },
+    {
+      "name": "shared",
+      "mode": "exact",
+      "source": "raw",
+      "result": "SAT",
+      "verified_witness_bits": 2
+    },
+    {
+      "name": "shared",
+      "mode": "stream",
+      "source": "mix",
+      "result": "INDETERMINATE",
+      "verified_witness_bits": 0
+    },
+    {
+      "name": "and2000",
+      "mode": "stream",
+      "source": "raw",
+      "result": "SAT",
+      "verified_witness_bits": 2000
+    },
+    {
+      "name": "and2000",
+      "mode": "stream",
+      "source": "mix",
+      "result": "INDETERMINATE",
+      "verified_witness_bits": 0
+    },
+    {
+      "name": "and2000",
+      "mode": "stream",
+      "source": "shift",
+      "result": "SAT",
+      "verified_witness_bits": 2000
+    }
+  ],
+  "outcomes": {
+    "UNSAT": 1,
+    "SAT": 3,
+    "INDETERMINATE": 2
+  },
+  "disjoint_banks": 21,
+  "observed_receiver_transitions": 1000,
+  "oversized_exact_rejected": true
+}

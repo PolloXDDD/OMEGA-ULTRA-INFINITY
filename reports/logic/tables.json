@@ -1,0 +1,34 @@
+{
+  "scope": "All three-input truth functions and all initial assignments at the RTL interface.",
+  "rtl_sha256": "85ae6893a338716f12c97e0eaaf51a60fb57582fafaad10b2aa9d556abb0a0e5",
+  "testbench_sha256": "66f78869395371ec5decb4e416fbd468cdb2c56b9fac06e4b7a5fa52a868ade8",
+  "stimulus_sha256": "03dcfbc2b7e7e0356b8ccdc741f03c343c5bf4a924d71bf45f9a46ad47619619",
+  "functions": 256,
+  "seeds": 8,
+  "programs": 4096,
+  "longest_program": 59,
+  "outcomes": {
+    "exact": {
+      "UNSAT": 8,
+      "SAT": 2040
+    },
+    "stream": {
+      "INDETERMINATE": 1024,
+      "SAT": 1024
+    }
+  },
+  "exact_trials": {
+    "1": 1024,
+    "2": 512,
+    "3": 256,
+    "4": 128,
+    "5": 64,
+    "6": 32,
+    "7": 16,
+    "8": 16
+  },
+  "idle_packets": 10798,
+  "witness_bits_read": 9192,
+  "clocks": 257512,
+  "passed": true
+}

@@ -6,7 +6,7 @@
 *.gz binary
 *.png binary
 *.pdf binary
-reports/**/*.csv -text
+reports/**/*.csv -text whitespace=cr-at-eol
 reports/**/*.log -text whitespace=-blank-at-eol
 reports/**/*.xml -text
 reports/**/*.lyrdb -text

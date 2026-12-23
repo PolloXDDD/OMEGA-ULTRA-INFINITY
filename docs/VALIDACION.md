@@ -47,6 +47,22 @@ La macro previa al relleno presenta [nueve marcadores globales de densidad](../r
 
 El [análisis de densidad del estudio](../reports/fill/density.log) dio cero marcadores. Se comprobó la [identidad de las figuras originales](../reports/fill/masks.json) y la [lista de capas de la lanzadera](../reports/fill/layer_policy.json). Los nueve pares de tipo 22 añadidos al estudio están excluidos de la entrega del bloque. El GDSII de la carpeta gds permanece sin ese relleno. La comprobación de densidad en el chip completo, con sus vecinos y distribución final de energía, queda pendiente.
 
+### Comprobación del paquete de entrega y del estudio
+
+Se repitieron los siguientes análisis en [GitHub Actions](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581). El [índice](../reports/actions/ihp/index.json) identifica cada trabajo, el tamaño y la huella del ZIP original. El script [ihp_evidence.py](../tools/ihp_evidence.py) coteja la revisión del PDK, la suma del archivo físico y la del CDL. También abre la base de marcadores o el registro de la comparación LVS.
+
+| Archivo examinado | Informe original | Resultado |
+|---|---|---|
+| GDSII de la macro | [Antena](../reports/actions/ihp/macro-antenna.zip) | 31 categorías, cero marcadores |
+| OASIS comprimido como en el paquete de TT | [LVS](../reports/actions/ihp/compressed-lvs.zip) | Puertos y redes coincidentes |
+| OASIS del estudio de relleno | [DRC principal](../reports/actions/ihp/study-drc.zip) | 560 categorías, cero marcadores |
+| OASIS del estudio de relleno | [Densidad](../reports/actions/ihp/study-density.zip) | Cero marcadores |
+| OASIS del estudio de relleno | [LVS](../reports/actions/ihp/study-lvs.zip) | Puertos y redes coincidentes |
+
+La conversión independiente con `strm2oas` produjo el mismo SHA-256 que la [copia comprimida de Tiny Tapeout](../reports/actions/submission/artifacts.json). Se recuperaron los netlists de los dos ZIP de LVS y se leyeron las declaraciones de puertos de cada celda para resolver las diferencias de orden entre extracciones. Los ensayos sobre la [copia comprimida](../reports/actions/ihp/compressed-lvs/) y el [estudio](../reports/actions/ihp/study-lvs/) se ejecutaron localmente sobre celdas lógicas sin retardo. Las pruebas aplican señales solo a los pines digitales. El barrido no simula las tensiones del metal.
+
+La copia de estudio también se exportó a [GDSII](../study/omega_fill_study.gds). La [comparación con su OASIS](../reports/fill/streams.json) cubre 88 celdas a 0 nm. La medición de [uniones](../reports/fill/geometry_gds.json), la prueba [de densidad del GDSII](../reports/fill/gds/density.log) y las extracciones conductoras de [GDSII](../reports/fill/gds/connectivity.json) y [OASIS](../reports/fill/oas/connectivity.json) son independientes de la conversión. Ambos formatos conservan las 1.000 rutas de captura de la macro sin relleno.
+
 ## 2. Red eléctrica y receptores
 
 El [inventario de modelos](../reports/pdk.json) fija las entradas de dos revisiones públicas. La geometría y los decks de fabricación se tomaron de la versión que usa Tiny Tapeout para SG13G2. La revisión eléctrica suministra ITF mínimo, típico y máximo y actualiza las uniones de protección de ngspice. Las bibliotecas GDS, CDL, SPICE y la carpeta de fuentes PSP103 comparadas son idénticas entre las dos. El archivo de modelos de diodo cambia, incluida la parametrización para convergencia. Sustituir la versión de modelos modifica el experimento.
@@ -143,11 +159,14 @@ Las 32 capturas de los cuatro registros dieron el nivel previsto. En los ocho ca
 | Experimento | Cobertura y resultado |
 |---|---|
 | [RTL frente al evaluador](../reports/logic/full.json) | 187 instancias exhaustivas y 183 en flujo. Se observaron 260 SAT, 15 UNSAT y 95 indeterminadas. Se rechazaron 39 secuencias no válidas. |
+| [Todas las tablas de tres entradas](../reports/logic/tables.json) | 256 funciones por ocho semillas en dos modos. 4.096 programas, 9.192 bits de testigos verificados y 10.798 ciclos con datos ignorados. |
 | [Límites de recursos](../reports/logic/bounds.json) | 688.115 ciclos. Dos programas de 64 tokens recorrieron las 4.096 asignaciones. Un caso fue UNSAT y el otro satisfizo solo el último ensayo. |
 | [Flujo de dos páginas](../reports/logic/bounds.json) | Se releyeron y comprobaron los 2.000 bits de un testigo en 76.492 instrucciones. Un bit cambiado produjo indeterminado. |
 | [Equivalencia estructural](../reports/logic/cones.json) | 11.998 destinos comparados entre síntesis y enrutado. Coinciden datos, reloj y reset de 3.984 registros y 46 bits de salida. |
 | [Controlador AIGER](../reports/logic/host_route.json) | 3.620 comparaciones de verdad del compilador y 23 transacciones por nivel de simulación. Se aplicaron los niveles estabilizados de las simulaciones eléctricas. |
 | [Circuito extraído](../reports/logic/lvs_results.json) | 24.868 instancias enlazadas a modelos sin retardo. Se activaron todas las salidas de los 21 bancos. Tres SAT, un UNSAT y dos resultados indeterminados en 17.488 ciclos. |
+
+La [prueba de tablas completas](../sim/tables.py) convierte cada una de las 256 tablas de verdad de tres entradas en una expresión de hasta 59 instrucciones. El evaluador de referencia solo consulta bits de esa tabla. En modo exhaustivo hubo 2.040 SAT y ocho UNSAT, uno por semilla para la función siempre falsa. En flujo continuo se obtuvieron 1.024 SAT y 1.024 indeterminados. Se contrastaron la latencia, los bits de cada testigo y el efecto de ciclos sin `valid`. La cobertura es completa para esas funciones y esas codificaciones de tres entradas.
 
 El [barrido por los pines](../reports/logic/acquisition.json) del modelo de celdas extraído recorrió los 16 códigos de espera y los cuatro pares de nivel e inversión. En 78.241 ciclos tras el reset se leyeron 64.000 bits. Las 64 adquisiciones devolvieron dos palabras distintas, todo unos y todo ceros, sin discrepancias respecto al nivel ordenado. Esta comprobación observa el byte de salida. La respuesta eléctrica distribuida se estima en el estudio de ngspice.
 

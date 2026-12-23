@@ -199,7 +199,14 @@ def logic():
     need(bounds['results'][2]['verified_witness_bits']==2000, 'stream witness')
     l,r = [load('logic/host_'+kind) for kind in ('rtl','route')]
     need(l['cases']==r['cases'] and l['compiler_truth_cases']==r['compiler_truth_cases']==3620, 'host')
-    return dict(rtl=counts, longest_stream_tokens=bounds['results'][2]['tokens'],
+    tables=load('logic/tables')
+    need(tables['passed'] and tables['programs']==tables['functions']*tables['seeds']*2==4096, 'truth tables')
+    need(tables['rtl_sha256']==file_sha('rtl/omega_core.v') and
+         tables['testbench_sha256']==file_sha('sim/tb.sv'),'table inputs')
+    need(tables['outcomes']=={'exact':{'SAT':2040,'UNSAT':8},
+                              'stream':{'SAT':1024,'INDETERMINATE':1024}}, 'table outcomes')
+    need(tables['witness_bits_read']==9192 and sum(tables['exact_trials'].values())==2048,'table witnesses')
+    return dict(rtl=counts,truth_table_tests=tables['programs'],longest_stream_tokens=bounds['results'][2]['tokens'],
                 max_exact_cycles=bounds['results'][0]['cycles_after_finish'], extracted_cells=b['instances'],
                 extracted_cycles=gl['cycles'], extracted_outcomes=gl['outcomes'])
 
@@ -215,7 +222,20 @@ def check_fill(s):
     result=db(REPORTS/'fill/density.lyrdb')
     need(result['markers']==0, 'study density')
     need(db(REPORTS/'fill/trial/density.lyrdb')['rules']=={'M2.j':1},'initial fill trial')
-    return dict(sha256=geo['sha256'],density=result,excluded_from_tt=fp['study']['disallowed'])
+    alt=load('fill/geometry_gds')['streams'][0]
+    compare=load('fill/streams')
+    need(compare['identical'] and compare['tolerance_nm']==0 and compare['cells']==88,'study hierarchy')
+    for row,rec,ext in zip([alt,geo],compare['files'],['gds','oas'],strict=True):
+        need(row['sha256']==rec['sha256']==file_sha(rec['path']),ext+' fill stream')
+        need(row['grid_hash_sorted_nm']==s['grid_sha256'] and row['unique_pairs']==1000000,ext+' filled array')
+        con=load('fill/'+ext+'/connectivity')
+        need(con['sha256']==rec['sha256'] and con['distinct_PD_and_grid'] and
+             con['verified_distinct_sampling_flops']==1000 and not con['mesh_on_external_pin'],ext+' study nets')
+        need(file_sha(REPORTS/'fill'/ext/'taps.csv')==file_sha(REPORTS/'taps.csv'),ext+' study taps')
+    need(db(REPORTS/'fill/gds/density.lyrdb')==result,'density of the filled GDS')
+    need(density('fill/gds')==density('fill'),'same density percentages')
+    return dict(sha256=geo['sha256'],gds_sha256=alt['sha256'],compared_cells=88,verified_receivers=1000,
+                density=result,excluded_from_tt=fp['study']['disallowed'])
 
 def prechecks(s):
     from zipfile import ZipFile
@@ -293,6 +313,8 @@ def main():
     data['study_percent']=density('fill')
     data['tt_prechecks']=prechecks(s)
     data['acquisition']=sweep_record()
+    from ihp_evidence import verify
+    data['ihp']=verify()
     if opt.record:
         DEST.write_text(json.dumps(data, indent=2)+'\n')
     else:

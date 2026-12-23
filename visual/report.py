@@ -48,7 +48,7 @@ c.setTitle('OMEGA ULTRA INFINITY | Diseño y verificación')
 c.setAuthor('PolloXDDD')
 c.setSubject('IHP SG13G2 de 130 nm. Malla pasiva y verificador CMOS de Circuit-SAT.')
 c.setCreator('OMEGA ULTRA INFINITY / visual/report.py')
-N=8
+N=9
 
 def rect(x,t,w,h,fill):
     c.setFillColor(HexColor(fill));c.rect(x,H-t-h,w,h,stroke=0,fill=1)
@@ -183,8 +183,8 @@ header('03   /   Verificación física','Qué comprueban las reglas de IHP')
 t=para(108,'Se compararon 74 celdas con tolerancia de 0 nm. El GDSII y el OASIS publicados tienen las mismas figuras y multiplicidades. El OASIS comprimido por Tiny Tapeout conserva las máscaras y elimina registros idénticos repetidos.')
 t=table(t+14,['Comprobación','Evidencia','Resultado'],
         [['DRC principal','KLayout, 560 categorías','0 marcadores'],
-         ['LVS estricto','CDL y extracción del GDSII','Coinciden los puertos y las redes'],
-         ['Antena','Base de resultados de IHP','0 marcadores'],
+         ['LVS estricto','GDSII y OASIS de Tiny Tapeout','Coinciden los puertos y las redes'],
+         ['Antena','31 categorías de IHP','0 marcadores en local y GitHub'],
          ['Geometría','1.000 × 1.000 coordenadas','Sin huecos ni repeticiones']],
         [125,182,212],align=['left']*3,step=24,size=9)
 t=title(t+19,'Densidad global por capa')
@@ -199,7 +199,7 @@ for layer,label,low,hi in layers:
     rows.append([label,band,num(before[layer])+' %',new])
 t=table(t+11,['Capa','Intervalo del PDK','Macro publicada','Estudio local'],rows,[122,130,135,132],step=19.3,size=9.3,highlight=True)
 t=para(t+13,'El precheck de Tiny Tapeout limita las capas admisibles en la macro. La integración final incluye el entorno del chip, el anillo y la distribución de alimentación. Se debe verificar de nuevo tras integrar y rellenar el conjunto.',size=10,lh=14.4)
-note(t+13,'Criterio de entrega','El estudio local pasa el análisis de densidad. Sus nueve capas adicionales quedan fuera de la lista de Tiny Tapeout. El archivo de la carpeta gds es la macro previa al relleno y conserva nueve avisos de densidad.',h=73)
+note(t+13,'Criterio de entrega','La copia de estudio pasa el DRC principal, la densidad y el LVS. Tiny Tapeout excluye sus nueve capas adicionales. La macro publicada en la carpeta gds conserva nueve incumplimientos de densidad antes del relleno.',h=73)
 para(t+103,'Se verificaron los diez controles de la plantilla de Tiny Tapeout y se releyeron los archivos comprimidos por GitHub. Los resultados de los análisis adicionales y las bases de datos se conservan por separado en el repositorio.',size=9.6,lh=13.7,col=gray)
 footer('docs/VALIDACION.md','DRC, LVS y criterios de revisión')
 
@@ -221,7 +221,7 @@ t=table(t+10,['Escenario','VDD','Temp.','C total','R a 1 MHz','Y a 25 fF','Y a 1
         [98,57,57,76,77,73,81],size=8.6,step=20.3)
 t=para(t+10,'Las columnas Y miden el retardo al 50 % de la salida invertida. Los escenarios representan entornos electrostáticos idealizados con sustrato, plano inferior próximo o dos planos de referencia. Las cinco combinaciones usan resistencias y modelos de proceso de IHP.',size=9.85,lh=14.1)
 note(t+13,'Qué se puede inferir','La diferencia simultánea entre filas alcanzó 2,04 mV en el cálculo espacial. En los cinco escenarios, las 1.000 filas coincidieron una vez estabilizadas. No hay evidencia de 1.000 fuentes independientes de aleatoriedad.',h=76)
-footer('reports/electrical/waveforms.json','Índice de los 22 transitorios')
+footer('reports/electrical/waveforms.json','Serie inicial de 22 transitorios')
 
 # Timing
 header('05   /   Muestreo y temporización','Qué llega al registro de captura')
@@ -233,11 +233,30 @@ t=table(t,['Esquina','Establecimiento','Retención','TNS'],
         [['TT','974,463 ns','0,224 ns','0 ns'],['SS','971,685 ns','0,385 ns','0 ns'],['FF','976,106 ns','0,134 ns','0 ns']],
         [95,173,147,104],step=20.5,size=9.1)
 t=para(t+12,'Se usó la misma extracción típica de interconexión en las tres esquinas. Las advertencias corresponden a 16 salidas constantes de los puertos bidireccionales y 41 salidas sin carga del árbol de reloj. Los ensayos de frontera incluyen una llegada de 100 ns.',size=9.9,lh=14)
-note(t+12,'Límite de la caracterización','La transición más lenta del receptor duró 6,74 ns entre 80 % y 20 %. Supera la transición de 2,5 ns del ensayo de frontera. Se necesitan extracción del bloque mixto y revisión de ruido, metaestabilidad y corriente.',h=73)
+note(t+12,'Límite de la caracterización','Una captura correcta en el modelo no garantiza el cumplimiento de los límites de transición. El análisis de frontera supone 2,5 ns en la entrada. Se deben revisar ruido, metaestabilidad, consumo y extracción del bloque mixto.',h=73)
 footer('reports/electrical/paths.json','Pruebas de los caminos físicos')
 
+# Compare both sample timings and the directly coupled neighbors.
+header('06   /   Límites eléctricos','Qué cambia al adelantar la excitación')
+t=img('secuencia',107)
+t=para(t+10,'Se compararon 24 capturas en seis escenarios. El primer modo fija el nivel un ciclo antes de seleccionar el banco. El segundo invierte la excitación con el banco seleccionado. El registro devolvió el bit previsto en todos los casos. Al refinar el paso en dos ensayos, el caso de margen más estrecho cambió de lado respecto al límite.',size=10,lh=14)
+t=title(t+13,'Qué ocurre al incluir las señales vecinas')
+t=para(t,'La fila 475 tiene tres acoplamientos directos en el SPEF. Se incluyeron la línea de la fila 474, la del banco inactivo en la fila 483 y la salida del registro 478. El modelo conserva 28 resistencias y 44 condensadores de cableado. Las demás líneas acopladas se suponen quietas.',size=10,lh=14)
+cc=load('electrical/coupled')
+assert cc['layout_sha256']==geo['sha256'] and s['coupled']['captures']==32
+def dtime(tag):
+    row,=[x for x in cc['experiments'] if x['run']==tag]
+    return num(max(row['D_ns_20_80'].values()),3)+' ns' if row['D_ns_20_80'] else 'Sin flanco'
+t=table(t+10,['Transición más lenta en D','TT a 1,20 V y 25 °C','SS a 1,08 V y 125 °C'],
+        [[label,dtime('tt_both_'+key),dtime('ss_long_'+key)] for label,key in
+         [('Nivel alto previo','static1'),('Nivel bajo previo','static0'),('Pulso hacia nivel alto','pulse1'),('Pulso hacia nivel bajo','pulse0')]],
+        [215,150,154],step=19,size=9.1)
+t=para(t+11,'Las 32 capturas de esta segunda prueba coincidieron con lo previsto. Las dos polaridades del pulso excedieron los 2,5074 ns de Liberty en ambas esquinas. El estudio es local y usa la misma aproximación de modo común para el metal.',size=9.9,lh=14)
+note(t+12,'Primera prueba sugerida','Comenzar con los paquetes 8001 A000 y 8000 A000. Comparar el nivel alto con 8000 A002. La excitación previa mejora el flanco en D. La transición de la malla a la entrada de la NAND sigue fuera de las tablas digitales en varios casos.',h=75)
+footer('reports/electrical/coupled.json','Acoplamientos de la fila 475')
+
 # Circuit-SAT
-header('06   /   Capacidad computacional','Qué significa cada resultado')
+header('07   /   Capacidad computacional','Qué significa cada resultado')
 t=para(108,'El circuito procesa programas de una sola salida en orden posfijo. Conserva dos páginas de 1.000 bits, usa una pila de 32 posiciones y dispone de 32 registros temporales. El compilador acepta el subconjunto combinacional de AIGER en formato AAG.')
 t=table(t+15,['Salida','Cuándo se produce','Qué debe comprobar el host'],
         [['SAT','La expresión vale uno.','Releer y evaluar el testigo.'],
@@ -260,14 +279,14 @@ for j,(label,q,color) in enumerate(outcomes):
     x=X+[0,155,306][j]
     rect(x,t+30,9,9,color)
     txt(x+15,t+26,str(q)+'   '+label,10.3,'B',ink)
-t=para(t+55,'Se compararon 187 programas exhaustivos y 183 de flujo con un evaluador independiente. Se rechazaron otras 39 secuencias inválidas. Los recuentos describen la selección de ensayos. No estiman la probabilidad de resolver un circuito arbitrario.',size=10.1,lh=14.5)
+t=para(t+55,'Se contrastaron 187 programas exhaustivos y 183 de flujo. Se rechazaron otras 39 secuencias inválidas. Una segunda prueba recorrió las 256 funciones de tres entradas con ocho semillas y dos modos. Pasaron 4.096 programas y se verificaron 9.192 bits de testigos SAT.',size=10.1,lh=14.5)
 t=para(t+12,'El enlace a las 24.868 celdas de la extracción LVS ejecutó 17.488 ciclos para seis casos. Se observaron tres SAT, un UNSAT y dos resultados indeterminados. Los modelos digitales sin retardo permiten comprobar el recorrido de las señales.',size=10.1,lh=14.5)
 t=para(t+11,'El barrido digital adicional leyó 64.000 bits por las salidas del bloque. Cubrió los 16 tiempos de espera, los dos niveles de reposo y las dos opciones de inversión.',size=10.1,lh=14.5)
 note(t+16,'Capacidad experimental','El muestreo temporal reutiliza los receptores. El número de variables almacenables es finito y la búsqueda exhaustiva crece de forma exponencial. Las pruebas no demuestran aceleración de Circuit-SAT por la malla.',h=74)
 footer('reports/logic/bounds.json','Pruebas de los límites del procesador')
 
 # Reproduction, evidence
-header('07   /   Entrega','Cómo comprobar esta revisión')
+header('08   /   Entrega','Cómo comprobar esta revisión')
 t=para(109,'El repositorio contiene el diseño, los modelos de inspección, los informes y el código de reproducción. Los enlaces de esta página abren los archivos en GitHub. Las sumas identifican las dos máscaras publicadas con esta revisión.')
 for key,value in [('GDSII',s['streams']['gds_sha256']),('OASIS',s['streams']['oas_sha256'])]:
     t+=13
@@ -292,7 +311,7 @@ t=title(t+18,'Prueba mínima desde una copia limpia')
 rect(X,t,A,72,ink)
 for j,row in enumerate(['python3.12 -m venv ../omega-env && source ../omega-env/bin/activate',
                         'python -m pip install -r config/verification-requirements.txt',
-                        'make verify test bounds audit']):
+                        'make verify review-sequence test bounds tables audit']):
     txt(X+12,t+9+18*j,row,9.15,'M',white,maxw=A-24)
 t=para(t+83,'Se necesitan Linux, Bash, GNU Make, gzip, Python e Icarus Verilog. La comprobación de integridad contrasta los archivos publicados. La auditoría vuelve a medir la geometría y reconstruye los caminos a los receptores en ambos formatos.',size=10.1,lh=14.5)
 t=title(t+18,'Antes de fabricar')

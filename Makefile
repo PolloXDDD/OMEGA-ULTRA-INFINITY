@@ -5,15 +5,20 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test bounds sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence coupled review-sequence
+.PHONY: help test bounds tables study-pair replay-ihp sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence coupled review-sequence
 help:
-	@echo "make verify | test | bounds | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
+	@echo "make verify | test | bounds | tables | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
 test:
 	bash sim/run.sh rtl
 bounds:
 	python3 sim/bounds.py
 	cmp reports/logic/bounds.json build/bounds/bounds.json
+tables:
+	python3 sim/tables.py
+	cmp reports/logic/tables.json build/tables/tables.json
+replay-ihp:
+	python3 tools/ihp_evidence.py --replay
 restore:
 	mkdir -p build
 	for f in core.v route.v route.def route.spef route.odb; do gzip -dc checkpoints/$$f.gz >build/$$f; done
@@ -109,12 +114,18 @@ plots:
 	python3 visual/viewer.py
 	python3 visual/atlas.py
 	python3 visual/sequence.py
+study-pair:
+	python3 phys/study_export.py
+	python3 phys/metrology.py study/omega_fill_study.gds --output reports/fill/geometry_gds.json
+	for ext in gds oas; do python3 phys/trace.py study/omega_fill_study.$$ext reports/fill/$$ext; cmp reports/taps.csv reports/fill/$$ext/taps.csv; done
 study:
 	mkdir -p study build/verify
 	bash phys/study.sh $(GDS) study/omega_fill_study.oas
+	$(MAKE) study-pair
 	python3 phys/metrology.py study/omega_fill_study.oas --output build/verify/filled.json
 	python3 phys/masks.py $(GDS) study/omega_fill_study.oas build/verify/fill_masks.json --fill
 	python3 phys/layer_policy.py >build/verify/layer_policy.json
+	bash phys/check.sh lvs study/omega_fill_study.oas build/verify/fill_lvs $(CDL)
 	for kind in density drc maximal; do bash phys/check.sh $$kind study/omega_fill_study.oas build/verify/fill_$$kind; done
 
 sweep: extracted

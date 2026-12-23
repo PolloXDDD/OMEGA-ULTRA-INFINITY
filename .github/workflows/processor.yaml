@@ -35,6 +35,8 @@ jobs:
           bash sim/run.sh rtl | tee build/rtl.log
           python3 sim/bounds.py | tee build/bounds.log
           cmp build/bounds/bounds.json reports/logic/bounds.json
+          python3 sim/tables.py | tee build/tables.log
+          cmp build/tables/tables.json reports/logic/tables.json
           yosys -c phys/synth.tcl | tee build/synth.log
           bash sim/run.sh synth | tee build/mapped.log
           gzip -dc checkpoints/route.v.gz >build/route.v
@@ -49,7 +51,7 @@ jobs:
           cmp reports/logic/lvs_results.json build/extracted/results.json
           python3 sim/acquire_test.py | tee build/sweep.log
           cmp reports/logic/acquisition.json build/extracted/acquisition.json
-          grep -h '^PASS' build/{rtl,bounds,mapped,routed,extracted,sweep}.log >>"$GITHUB_STEP_SUMMARY"
+          grep -h '^PASS' build/{rtl,bounds,tables,mapped,routed,extracted,sweep}.log >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-sg13g2-synthesis
@@ -60,6 +62,7 @@ jobs:
             build/*.compile
             build/full.json
             build/bounds/bounds.json
+            build/tables/tables.json
             build/quick.json
             build/cones.json
             build/extracted/*.json
@@ -102,6 +105,8 @@ jobs:
           cmp reports/fill/layer_policy.json build/audit/study/layer_policy.json
           python phys/masks.py gds/*.gds study/*.oas build/audit/study/masks.json --fill
           cmp reports/fill/masks.json build/audit/study/masks.json
+          python phys/study_export.py --gds build/audit/study/omega_fill_study.gds --report build/audit/study/streams.json
+          cmp study/omega_fill_study.gds build/audit/study/omega_fill_study.gds
       - name: Rebuild from the routed DEF and compare files
         run: |
           export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt"

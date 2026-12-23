@@ -1,0 +1,136 @@
+{
+  "reader": "gdstk 1.0.3",
+  "streams": [
+    {
+      "path": "study/omega_fill_study.gds",
+      "sha256": "67ccc0f4fc77897847e024baf25f8dbd465630f9e8a330f39bfa3d592ac562b0",
+      "root": "tt_um_polloxddd_omega",
+      "bbox_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          1724160,
+          710640
+        ]
+      ],
+      "cell_count": 88,
+      "rows_M4": 1000,
+      "columns_M5": 1000,
+      "joints_V4": 1000000,
+      "unique_pairs": 1000000,
+      "injection_V4": 16,
+      "exciter": {
+        "M4_bus_nm": [
+          1082170,
+          34660,
+          1113160,
+          37080
+        ],
+        "V1_V2_V3_centers_nm": [
+          [
+            1082330,
+            34835
+          ],
+          [
+            1082330,
+            36440
+          ],
+          [
+            1082330,
+            36930
+          ],
+          [
+            1082840,
+            35215
+          ],
+          [
+            1083350,
+            34835
+          ],
+          [
+            1083350,
+            36440
+          ],
+          [
+            1083350,
+            36930
+          ],
+          [
+            1083860,
+            35215
+          ],
+          [
+            1084370,
+            34835
+          ],
+          [
+            1084370,
+            36440
+          ],
+          [
+            1084370,
+            36930
+          ],
+          [
+            1084880,
+            35215
+          ],
+          [
+            1085390,
+            34835
+          ],
+          [
+            1085390,
+            35720
+          ],
+          [
+            1085390,
+            36440
+          ],
+          [
+            1085390,
+            36930
+          ]
+        ],
+        "M5_stub_width_nm": 240,
+        "feed_y_nm": 35870
+      },
+      "grid_hash_sorted_nm": "f043074bc5d36878ef3626da4b5698c309aedaef5cef8b0f380de684dff5697c",
+      "first_center_nm": [
+        1104000,
+        41895
+      ],
+      "last_center_nm": [
+        1703400,
+        671265
+      ],
+      "layer": [
+        50,
+        66,
+        67
+      ],
+      "datatype": 0,
+      "pitch_x_nm": 600,
+      "pitch_y_nm": 630,
+      "row_width_nm": 260,
+      "column_width_nm": 240,
+      "row_span_nm": 599720,
+      "column_span_nm": 629670,
+      "spaces_nm": {
+        "M4": 370,
+        "M5": 360,
+        "V4x": 410,
+        "V4y": 440
+      },
+      "via_width_nm": 190,
+      "via_enclosure_nm": {
+        "M4": 35,
+        "M5": 25
+      },
+      "missing": 0,
+      "duplicate": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path": "study/omega_fill_study.gds",
+      "sha256": "67ccc0f4fc77897847e024baf25f8dbd465630f9e8a330f39bfa3d592ac562b0"
+    },
+    {
+      "path": "study/omega_fill_study.oas",
+      "sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0"
+    }
+  ],
+  "tool": "KLayout LayoutDiff 0.30.14",
+  "top": "tt_um_polloxddd_omega",
+  "cells": 88,
+  "tolerance_nm": 0,
+  "identical": true,
+  "comparison": "All referenced cells by name, coordinates, shapes, references and texts. Ignore layer names and text presentation. Expand arrays and compare paths/boxes as polygons."
+}

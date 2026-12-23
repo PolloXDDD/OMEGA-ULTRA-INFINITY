@@ -12,10 +12,12 @@ source ../omega-env/bin/activate
 python -m pip install -r config/verification-requirements.txt
 make test
 make bounds
+make tables
 make audit
 ```
 
 - `make test` genera vectores con un evaluador independiente. Comprueba estados, tiempos de espera y testigos del RTL.
+- `make tables` contrasta 4.096 evaluaciones, con todas las funciones de tres entradas y todas sus semillas, frente a los bits de cada tabla.
 - `make bounds` compara el ensayo de 688.115 ciclos con [el registro de referencia](../reports/logic/bounds.json).
 - `make audit` expande ambos archivos desde la única raíz con gdstk, mide todas las intersecciones, compara las jerarquías con KLayout y reconstruye los conductores hasta los registros a partir de las pistas y vías. Contrasta el destino de cada fila con el DEF y el netlist. Tres copias dañadas deben ser rechazadas. Las salidas nuevas quedan en `build/audit`.
 
@@ -71,6 +73,14 @@ make precheck
 ```
 
 Los resultados del chequeo local se guardan en `reports/tiny`. El flujo remoto añade la conversión del GDSII a OASIS con `strm2oas`. El comparador [masks.py](../phys/masks.py) verifica la igualdad de las figuras únicas aunque la compresión quite registros repetidos idénticos. La comparación entre los dos archivos de este repositorio exige además la misma multiplicidad.
+
+## Revisión de los resultados de IHP
+
+Ejecuta `python3 tools/ihp_evidence.py` desde la raíz para volver a leer las pruebas de IHP archivadas en [reports/actions/ihp](../reports/actions/ihp/). Cada ZIP conserva el flujo físico usado en `inputs.sha256`, la revisión de IHP, los registros de ejecución y la base de resultados. Para LVS, descomprime el fichero `lvs.lvsdb.zst` con `zstd -d` antes de abrirlo en KLayout. El circuito extraído en SPICE se incluye por separado dentro del ZIP.
+
+Con el PDK físico instalado e Icarus Verilog disponible, `make replay-ihp` recupera los dos circuitos extraídos, genera el modelo con el orden de pines de cada subcircuito y repite tanto la prueba de 17.488 ciclos como las 64 adquisiciones digitales. Compara las salidas, las lecturas y el enlace de celdas con los registros publicados. Utiliza el directorio `build/extracted`. Evita ejecutar al mismo tiempo `make extracted` o `make sweep` en la misma copia.
+
+Usa `make restore study-pair` para regenerar el GDSII de estudio, comparar sus 88 celdas con el OASIS, medir las vías y rastrear las tomas. `make study` vuelve a ejecutar también los generadores y las reglas de IHP. Para repetir la densidad directamente en ese GDSII usa `bash phys/check.sh density study/omega_fill_study.gds build/verify/study_gds_density`.
 
 ## Modelos y simulación
 

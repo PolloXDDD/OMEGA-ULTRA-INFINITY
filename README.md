@@ -39,7 +39,9 @@ La [comparación de dos secuencias de lectura](docs/VALIDACION.md#efecto-del-ins
 
 ## GitHub Actions
 
-Los dos empaquetados superaron la comprobación oficial de Tiny Tapeout. Se incluyen los informes originales de [la primera ejecución](reports/actions/51183281286/) y [la segunda](reports/actions/51184475850/). El [flujo de comprobaciones físicas de IHP](.github/workflows/ihp-checks.yaml) ejecuta por separado las reglas adicionales, antena, el LVS de la copia comprimida y los ensayos de la copia de relleno.
+Se incluyen los informes de Tiny Tapeout de [la primera ejecución](reports/actions/51183281286/) y [la segunda](reports/actions/51184475850/). El [flujo de comprobaciones físicas de IHP](.github/workflows/ihp-checks.yaml) ejecuta por separado las reglas adicionales, antena, el LVS de la copia comprimida y los ensayos de la copia de relleno.
+
+Se conservan los [ZIP de las reglas de IHP](reports/actions/ihp/), incluidos el LVS del OASIS comprimido y el DRC principal, la densidad y el LVS de la copia de estudio. Las pruebas de Circuit-SAT incluyen [4.096 programas](reports/logic/tables.json) para todas las funciones booleanas de tres entradas, las ocho semillas y los dos modos de evaluación.
 
 La [compilación con la prueba de límites](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51185887572) terminó correctamente. El [trabajo de empaquetado](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51184475850/job/158087230148) verificó las dos representaciones de la malla en la entrega de Tiny Tapeout. Los [informes generados en el servidor](reports/actions/submission) coinciden con la medición local.
 

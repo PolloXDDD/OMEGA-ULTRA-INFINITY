@@ -1,0 +1,47 @@
+{
+  "repo": "PolloXDDD/OMEGA-ULTRA-INFINITY",
+  "run": 51248400581,
+  "commit": "44f790846f4f660916ecf4f9180d3a623c147e9b",
+  "items": {
+    "macro-antenna": {
+      "job": 158301499744,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499744",
+      "artifact_id": 17627801302,
+      "digest": "sha256:7d6ef15f3927e323de11e4b90c39dd30a0e435a76b2edeadf3e0faa763b41b3c",
+      "size_in_bytes": 3198
+    },
+    "study-density": {
+      "job": 158301499791,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499791",
+      "artifact_id": 17627223602,
+      "digest": "sha256:7c064b039416dcb8acbbc26d6a6b74ebe5b0e8f6aae81068eb1db658c80baedc",
+      "size_in_bytes": 3024
+    },
+    "study-drc": {
+      "job": 158301500086,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301500086",
+      "artifact_id": 17628225720,
+      "digest": "sha256:766e3bd941e81ae7c4bd15958096052b17df9b9a188f3a85595ef3a607a2b89e",
+      "size_in_bytes": 15517
+    },
+    "study-lvs": {
+      "job": 158301499674,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499674",
+      "artifact_id": 17627112495,
+      "digest": "sha256:e3de95506f558c702492897e861177074dd9a88322b867d218f7b1870e155d5b",
+      "size_in_bytes": 22589899
+    },
+    "compressed-lvs": {
+      "job": 158301499435,
+      "conclusion": "success",
+      "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499435",
+      "artifact_id": 17627882295,
+      "digest": "sha256:d4bd9502257e7fc96f66f4b26a92a5fe55812998532cfde7efaf9d959ef8dc97",
+      "size_in_bytes": 8926714
+    }
+  }
+}

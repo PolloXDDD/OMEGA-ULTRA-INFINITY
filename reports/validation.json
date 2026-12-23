@@ -28,6 +28,7 @@
       "stream": 183,
       "INDETERMINATE": 95
     },
+    "truth_table_tests": 4096,
     "longest_stream_tokens": 76492,
     "max_exact_cycles": 266240,
     "extracted_cells": 24868,
@@ -177,6 +178,9 @@
   },
   "study": {
     "sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+    "gds_sha256": "67ccc0f4fc77897847e024baf25f8dbd465630f9e8a330f39bfa3d592ac562b0",
+    "compared_cells": 88,
+    "verified_receivers": 1000,
     "density": {
       "categories": 7,
       "markers": 0,
@@ -229,5 +233,54 @@
     "mismatches": 0,
     "mismatches_by_row": {},
     "distinct_observed_words": 2
+  },
+  "ihp": {
+    "workflow_run": 51248400581,
+    "pdk_revision": "22f43352dd8219f9007eb659e422e0d5fe28c5fb",
+    "checks": {
+      "compressed-lvs": {
+        "job": 158301499435,
+        "input_sha256": "690dcf7cd9fb157734d61100d6d8896ebed06d33688d466d4ae50cbc7daac9f8",
+        "strict_lvs_match": true,
+        "extracted_sha256": "962029d0491150dc4ad55765b19bbdc03bb61077d2515353623be1ffd33a1491",
+        "cells": 24868,
+        "mesh_terminals": 2001,
+        "digital_test_cycles": 17488,
+        "digital_sweep_bits": 64000,
+        "digital_sweep_mismatches": 0
+      },
+      "macro-antenna": {
+        "job": 158301499744,
+        "input_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+        "categories": 31,
+        "markers": 0,
+        "rules": {}
+      },
+      "study-density": {
+        "job": 158301499791,
+        "input_sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+        "categories": 7,
+        "markers": 0,
+        "rules": {}
+      },
+      "study-drc": {
+        "job": 158301500086,
+        "input_sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+        "categories": 560,
+        "markers": 0,
+        "rules": {}
+      },
+      "study-lvs": {
+        "job": 158301499674,
+        "input_sha256": "16be1c229c3d331120088a3842b8c2f0105153746f7a3454a9d74329f4ed5ad0",
+        "strict_lvs_match": true,
+        "extracted_sha256": "7818582cdaaba013e2329e3ab124762aaf3c0cbc1848355319dd8c69f39efa2d",
+        "cells": 24868,
+        "mesh_terminals": 2001,
+        "digital_test_cycles": 17488,
+        "digital_sweep_bits": 64000,
+        "digital_sweep_mismatches": 0
+      }
+    }
   }
 }
