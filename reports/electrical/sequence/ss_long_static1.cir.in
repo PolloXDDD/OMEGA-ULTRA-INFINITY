@@ -1,0 +1,68 @@
+* OMEGA single receiving path with SPICE devices and SPEF RC
+.temp 125
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerMOSlv.lib mos_ss
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerDIO.lib dio_ss
+.include @PDK_ELECTRICAL@/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
+Vdd vdd 0 1.08
+Vclk clk 0 pulse(0 1.08 19.875n .25n .25n 499.75n 1000n)
+Vstep input 0 PWL(0 0.0 20.4750n 0.0 20.7250n 1.08)
+Vgate ben 0 PWL(0 0 1020.4750n 0 1020.7250n 1.08 3020.0250n 1.08 3020.2750n 0)
+Xdrive drv input vdd 0 sg13g2_buf_8
+Rmesh drv mesh 6.792344267588596
+Cmesh mesh 0 41.794280847916305p
+Xclamp mesh vdd 0 sg13g2_antennanp m=1000
+Xen ena ben vdd 0 sg13g2_buf_2
+Xbank other ben vdd 0 sg13g2_buf_2 m=5
+Cbranch ena 0 4f
+Cother other 0 20f
+Xreceiver y mesh ena vdd 0 sg13g2_nand2_1
+Clead y 0 0.6501754799999999f
+.subckt rx7 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=7
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=7
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=7
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=7
+.ends
+.subckt rx40 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=40
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=40
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=40
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=40
+.ends
+.subckt rx952 Y A B VDD VSS
+XP1 Y B VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=952
+XP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=952
+XN1 net1 B VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=952
+XN0 Y A net1 VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=952
+.ends
+Xpeers peers mesh ena vdd 0 rx7
+Xadj adjacent mesh other vdd 0 rx40
+Xdisabled off mesh 0 vdd 0 rx952
+Cpeers peers 0 252f
+Cadj adjacent 0 1440f
+Coff off 0 34272f
+R0a1 y s0p0 42.8248
+R0a2 s0p0 s0p1 252.472
+R0a3 s0p1 s0p2 40.0
+R0a4 s0p2 d 40.0
+C0a1 y 0 0.00029636p
+C0a4 s0p1 0 0.0120787p
+C0a5 s0p0 0 0.012375p
+C0a8 s0p1 0 0.0613425p
+C0a10 s0p1 0 0.0614522p
+C0a12 s0p0 0 0.000225713p
+Xsample q clk d vdd vdd 0 sg13g2_dfrbpq_1
+Cq q 0 20f
+.options method=gear maxord=2 reltol=0.001 abstol=1p vntol=1u chgtol=1f itl4=100
+.tran 0.05n 3140n 0 0.5n
+.control
+pre_osdi @OSDI_DIR@/psp103.osdi
+pre_osdi @OSDI_DIR@/psp103_nqs.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=12
+run
+wrdata ss_long_static1.dat v(clk) v(input) v(ben) v(ena) v(mesh) v(y) v(d) v(d) v(q) i(Vdd)
+quit
+.endc
+.end

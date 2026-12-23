@@ -25,7 +25,7 @@ Los [controles negativos](../reports/negative_controls.json) emplean copias temp
 
 **Antena.** El estimador de OpenROAD señaló 694 redes en el abstracto. Usa una razón límite de 200 sin reconocer toda la difusión física y notificó una razón máxima de 1083,99. La [revisión de los puntos de conexión](../reports/physical/antenna_review.json) relacionó 396 con el receptor, 295 con el excitador de una red y 3 con protección de entrada. La menor difusión de salida medida fue 0,6772 µm². Este análisis explica la discrepancia. La comprobación que cuenta las uniones y la geometría completa es la regla específica de antena del PDK.
 
-La [primera base de antena](../reports/physical/antenna.lyrdb) contiene 31 categorías y cero marcadores. El proceso que la generó devolvió un código de error tras ejecutar Ant.i. La base se pudo leer íntegramente. El estado de la repetición se documenta por separado.
+La [primera base de antena](../reports/physical/antenna.lyrdb) contiene 31 categorías y cero marcadores. El proceso que la generó devolvió un código de error tras ejecutar Ant.i. La [repetición local](../reports/physical/antenna_repeat/) registró código 0 de KLayout y la misma base byte a byte. La [ejecución independiente de GitHub](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51248400581/job/158301499744) también pasó con cero marcadores. Su XML solo cambia en la ruta de instalación del deck.
 
 ### Reglas del bloque y estudio de relleno
 
@@ -104,6 +104,24 @@ Los [ocho ensayos de camino](../reports/electrical/paths.json) comprueban los do
 | [FF](../reports/timing/ff.log) | 976,106 ns | 0,134 ns | 0 ns |
 
 Se usó el mismo SPEF típico con tres archivos Liberty. Los 16 extremos sin restricción corresponden a salidas y habilitaciones bidireccionales fijas a cero. Las 41 salidas sin carga de la compensación del árbol de reloj carecen de anotación. La [prueba de frontera](../reports/timing/boundary.json) introdujo una llegada de 100 ns a las entradas de captura y obtuvo un margen de al menos 899,06 ns en ese modelo. La STA del núcleo y la simulación de ocho recorridos dejan pendientes la extracción parasitaria completa del bloque mixto, variación entre dispositivos y verificación de metaestabilidad.
+
+### Efecto del instante de excitación
+
+![Pendiente en D y variación entre modos](../figures/secuencia.png)
+
+La [comparación temporal](../reports/electrical/sequence.json) mide el intervalo del 20 % al 80 % de VDD en cada sentido. Los modelos Liberty de las tres esquinas especifican 2,5074 ns como transición máxima de los pines estudiados. Se ensayaron seis combinaciones de recorrido, esquina, apantallamiento y acoplamiento. Cada una se repitió para dos niveles y dos modos. El primer modo fija el nivel un ciclo antes de seleccionar el banco. El segundo invierte la malla con el banco seleccionado. Se usaron flancos de control de 250 ps, reloj de 1 MHz y un único banco activo, con la habilitación de ese banco en el tiempo de referencia. Cada experimento aísla un acceso, sin reproducir el barrido entero del controlador.
+
+| Paso máximo de 0,5 ns | Nivel previo | Pulso |
+|---|---:|---:|
+| Capturas correctas en Q | 12 de 12 | 12 de 12 |
+| Casos por encima de Liberty en la entrada A de la NAND | 11 de 12 | 11 de 12 |
+| Casos por encima en la primera carga de la salida | 1 de 12 | 8 de 12 |
+| Casos por encima en D del registro | 1 de 12 | 6 de 12 |
+| Mayor transición en D | 2,519 ns | 8,716 ns |
+
+En seis capturas a nivel previo bajo, D permaneció alto al seleccionar el banco. No se contabilizó un flanco en una señal constante. En la fila 475 con carga quieta en SS se midieron 1,394 ns con excitación previa y 6,794 ns con pulso para la caída en D. Duplicar el acoplamiento aproxima un vecino que conmuta en sentido opuesto. Al reducir el paso máximo a 0,1 ns para ese supuesto, la caída del modo previo cambió de 2,519 a 2,503 ns y la del pulso de 8,716 a 8,699 ns. El primer cambio cruza el límite. Con ese margen no se puede afirmar que el modo previo cumpla la especificación en todas las condiciones.
+
+El flanco de la malla sigue siendo lento para la entrada de la NAND, incluso con el banco deshabilitado. El resultado en Q demuestra la captura en estos modelos. Falta caracterizar el receptor fuera de las tablas digitales, incluido el efecto sobre su consumo y la respuesta ante ruido. Alargar la espera permite que el nivel se estabilice, pero por sí solo no acorta el flanco.
 
 ## 4. Capacidad lógica observada
 

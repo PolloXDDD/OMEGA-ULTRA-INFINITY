@@ -35,6 +35,8 @@ Consulta el [protocolo de pines en español](docs/PROTOCOLO.md) y los [ejemplos 
 
 ![Respuesta de la interfaz en ngspice](figures/respuesta.png)
 
+La [comparación de dos secuencias de lectura](docs/VALIDACION.md#efecto-del-instante-de-excitación) detectó transiciones más lentas que el límite de la biblioteca, aunque el bit capturado fue correcto en los casos simulados. La excitación previa mejora las transiciones en el registro. Queda pendiente caracterizar el receptor analógico.
+
 ## GitHub Actions
 
 Los dos empaquetados superaron la comprobación oficial de Tiny Tapeout. Se incluyen los informes originales de [la primera ejecución](reports/actions/51183281286/) y [la segunda](reports/actions/51184475850/). El [flujo de comprobaciones físicas de IHP](.github/workflows/ihp-checks.yaml) ejecuta por separado las reglas adicionales, antena, el LVS de la copia comprimida y los ensayos de la copia de relleno.

@@ -5,7 +5,7 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
-.PHONY: help test bounds sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source
+.PHONY: help test bounds sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence review-sequence
 help:
 	@echo "make verify | test | bounds | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
 	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
@@ -72,6 +72,10 @@ lvs:
 	bash phys/check.sh lvs $(GDS) build/verify/lvs $(CDL)
 precheck:
 	bash phys/precheck.sh
+sequence:
+	python3 electrical/sequence.py
+review-sequence:
+	python3 electrical/sequence.py --review
 electrical:
 	mkdir -p reports/electrical
 	python3 electrical/loads.py build/route.spef reports/electrical
@@ -83,6 +87,7 @@ electrical:
 	python3 electrical/path.py
 	python3 electrical/archive.py
 	python3 electrical/spatial.py
+	$(MAKE) sequence
 replay:
 	python3 electrical/archive.py --restore
 	bash sim/host.sh rtl build/replay/transient_heavy
@@ -99,6 +104,7 @@ plots:
 	env -u LD_LIBRARY_PATH blender -b --factory-startup -noaudio -t 2 --python-exit-code 1 -P visual/render.py
 	python3 visual/viewer.py
 	python3 visual/atlas.py
+	python3 visual/sequence.py
 study:
 	mkdir -p study build/verify
 	bash phys/study.sh $(GDS) study/omega_fill_study.oas

@@ -90,6 +90,8 @@ make host
 
 El flujo lee la geometría, calcula el campo electrostático, resuelve la red distribuida, evalúa los transitorios PSP103 y reconstruye la respuesta espacial. Usa la revisión del PDK físico indicada en el precheck. Para las simulaciones emplea la revisión eléctrica fijada aparte, con las tablas ITF de tres esquinas y una corrección del modelo de diodo que facilita la convergencia de ngspice. Se conservan los decks portátiles y las muestras de cada simulación en [waves](../reports/electrical/waves). Para repetir un solo caso ejecuta `python3 electrical/archive.py --restore` con el entorno eléctrico activo y lanza `ngspice -b -n nombre.cir` dentro de su carpeta en `build/replay`.
 
+El objetivo `make sequence` incluido en `make electrical` compara la excitación previa y el pulso con los retardos de las rutas. Los [26 decks y trazas](../reports/electrical/sequence/) llevan sus propias huellas en [sequence.json](../reports/electrical/sequence.json). Con Python 3.12 y NumPy 2.3.5, `make review-sequence` mide otra vez las tensiones en el flanco y los tiempos del 20 % al 80 % sin ngspice ni PDK. Los archivos de entrada usan los marcadores `@PDK_ELECTRICAL@` y `@OSDI_DIR@` para poder cambiar las rutas de instalación.
+
 ## Visualización
 
 - Abre [omega.html](../figures/omega.html) descargado en un navegador. Todos sus datos están incluidos.

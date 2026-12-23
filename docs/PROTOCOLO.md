@@ -79,6 +79,10 @@ python3 tools/omega.py examples/and2000.aag --mode stream --source raw --pulse -
 
 Crea `build/` antes del último comando. Las líneas son paquetes que deben respetar el protocolo de aceptación. Para un controlador real, importa `AIG` y `transact`. Proporciona una función `tick(paquete)` que devuelva el byte de salida después de un flanco. El controlador verifica cada SAT releyendo el testigo sobre el grafo AAG original. La prueba [host_test.py](../sim/host_test.py) ilustra el enlace.
 
+## Selección del instante de excitación
+
+Para comenzar, envía `8001 A000` y, cuando vuelva `ready`, lee la página. Usa `8000 A000` como referencia baja. Estas parejas fijan la excitación antes de escoger el primer banco. Compara el resultado alto con `8000 A002`, que invierte durante la adquisición. En la [simulación de los receptores](VALIDACION.md#efecto-del-instante-de-excitación), la excitación previa reduce los tiempos de transición en D. El flanco de entrada de la NAND continúa fuera del rango Liberty en varios casos. Mantén separadas las observaciones de los dos modos.
+
 ## Barrido por los pines digitales
 
 El controlador [acquire.py](../tools/acquire.py) recorre los 16 tiempos de espera y las cuatro combinaciones de nivel de reposo e inversión. Un barrido comprende 64 adquisiciones y 64.000 lecturas individuales. La función recibe una interfaz síncrona y solo observa los ocho bits de salida. Acepta diferencias respecto al nivel de continua y las registra por fila. Un error de protocolo interrumpe la medición. El controlador termina dejando el excitador en cero.

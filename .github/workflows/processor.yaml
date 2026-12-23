@@ -95,6 +95,7 @@ jobs:
           set -eu
           export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt"
           python tools/check_release.py
+          python electrical/sequence.py --review
           mkdir -p build/audit/study
           python phys/layer_policy.py >build/audit/study/layer_policy.json
           cmp reports/fill/layer_policy.json build/audit/study/layer_policy.json

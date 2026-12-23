@@ -1,0 +1,1039 @@
+{
+  "layout_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "spef_sha256": "5461551d44a5bdefda89d19f381fda62fc7db624d702c79c984936878cc7f741",
+  "scope": "PSP common-mode, timing at first bank enable with selected SPEF loads. 1 MHz. No silicon measurements.",
+  "trigger_ns": {
+    "drive": 20.6,
+    "select": 1020.6,
+    "arm": 2020.6,
+    "capture": 3020.0
+  },
+  "libraries": {
+    "tt": {
+      "liberty": "sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sha256": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+      "max_transition_ns": {
+        "sg13g2_buf_2/A": 2.5074,
+        "sg13g2_dfrbpq_1/D": 2.5074,
+        "sg13g2_dfrbpq_2/D": 2.5074,
+        "sg13g2_nand2_1/A": 2.5074
+      }
+    },
+    "ff": {
+      "liberty": "sg13g2_stdcell_fast_1p32V_m40C.lib",
+      "sha256": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+      "max_transition_ns": {
+        "sg13g2_buf_2/A": 2.5074,
+        "sg13g2_dfrbpq_1/D": 2.5074,
+        "sg13g2_dfrbpq_2/D": 2.5074,
+        "sg13g2_nand2_1/A": 2.5074
+      }
+    },
+    "ss": {
+      "liberty": "sg13g2_stdcell_slow_1p08V_125C.lib",
+      "sha256": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+      "max_transition_ns": {
+        "sg13g2_buf_2/A": 2.5074,
+        "sg13g2_dfrbpq_1/D": 2.5074,
+        "sg13g2_dfrbpq_2/D": 2.5074,
+        "sg13g2_nand2_1/A": 2.5074
+      }
+    }
+  },
+  "counts": {
+    "static": {
+      "captures": 12,
+      "Q_matches": 12,
+      "mesh_over_limit": 11,
+      "first_pin": {
+        "max_slew_ns": 2.519235189428855,
+        "edges": 12,
+        "cases_over_limit": 1
+      },
+      "D": {
+        "max_slew_ns": 2.519235189428855,
+        "edges": 12,
+        "cases_over_limit": 1
+      }
+    },
+    "pulse": {
+      "captures": 12,
+      "Q_matches": 12,
+      "mesh_over_limit": 11,
+      "first_pin": {
+        "max_slew_ns": 8.715680637784317,
+        "edges": 24,
+        "cases_over_limit": 8
+      },
+      "D": {
+        "max_slew_ns": 8.715680637784317,
+        "edges": 24,
+        "cases_over_limit": 6
+      }
+    }
+  },
+  "step_checks": [
+    {
+      "mode": "static",
+      "max_D_slew_discrepancy_ns": 0.01618423700040239
+    },
+    {
+      "mode": "pulse",
+      "max_D_slew_discrepancy_ns": 0.01637417861047652
+    }
+  ],
+  "experiments": [
+    {
+      "run": "tt_open_static1",
+      "scenario": "tt_open",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "bcdbe66d88f6bff6bee4ccfe1ff768c7b9b16dd1cb1bf99d820699a85f6e502d",
+      "deck_sha256": "a28ce7c97f07134213539cd8980aba89dffbc094ca80ac846f0d53fcdfdaf8ca",
+      "mesh_slew_ns": 4.431700297945728,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 3.755959074245027e-07,
+      "Q_after_clock_V": 5.5463897934092644e-08,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6569,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.8605595083757862,
+          "rise": 0.6480336891959269
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.8605595083757862,
+          "rise": 0.6480336891959269
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "tt_open_static0",
+      "scenario": "tt_open",
+      "mode": "static",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "e41b3fdaf668f8b3a8b290123a8bbefe0b5eed159819ce469bf7f2b0100086fb",
+      "deck_sha256": "5206a6d07db16c3bd49f86620c32a1126f444a4446a5ba1e838077734b65adec",
+      "mesh_slew_ns": 3.377252193044537,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.200001362058,
+      "Q_after_clock_V": 1.199999955013,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6507,
+      "first_pin": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "tt_open_pulse1",
+      "scenario": "tt_open",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "23220a2c5b417ce91968cd532c0ffa2a9733411a6217f996488054db7db80422",
+      "deck_sha256": "1987a95d8b050512e87b56175372445966741b333aca131a52752d2c2112acdb",
+      "mesh_slew_ns": 4.471616145717462,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.0342203536936247e-06,
+      "Q_after_clock_V": 5.546389833236806e-08,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6563,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 1.7231912838608423,
+          "rise": 0.6474847105009758
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 1.7231912838608423,
+          "rise": 0.6474847105009758
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "tt_open_pulse0",
+      "scenario": "tt_open",
+      "mode": "pulse",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "f9f12ae86f8f1652b2a65a14d786f59a492a244ddd50ac6d71f69179ecec6b28",
+      "deck_sha256": "8088f381eb3ce15a05d9b722b32c54335569f3fcc4213b18e60aa375396695bb",
+      "mesh_slew_ns": 3.3916965015475853,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.200001383035,
+      "Q_after_clock_V": 1.199999955013,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6576,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.8609795235628326,
+          "rise": 1.3787687279118472
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.8609795235628326,
+          "rise": 1.3787687279118472
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "tt_both_static1",
+      "scenario": "tt_both",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "34e3ef1421330f8170cd79e76d10e4d5d420f7a5c03a17aabb81e92afab43e52",
+      "deck_sha256": "e3ff21fb41d4cb6de2f847c7c9768ab1087bee6da5fa5ab3202e155f4d7d302c",
+      "mesh_slew_ns": 22.44418881981804,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 3.755942427525406e-07,
+      "Q_after_clock_V": 5.546389828616251e-08,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6565,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.8537792260526658,
+          "rise": 0.6481217606119571
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.8537792260526658,
+          "rise": 0.6481217606119571
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "tt_both_static0",
+      "scenario": "tt_both",
+      "mode": "static",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "6745e6d5cfb930e57c179544187f078cd23c8636bccccc373c38c687d78fea4f",
+      "deck_sha256": "c73cf1c0ad9d9d5952c332fe579ef8c5b2672b267a0fe900ea1a60b26460cadb",
+      "mesh_slew_ns": 16.74769032080698,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.200001362093,
+      "Q_after_clock_V": 1.199999955013,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6520,
+      "first_pin": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "tt_both_pulse1",
+      "scenario": "tt_both",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "0788d548085a0af5c797144e18790e8a5205ad750302a11bfded445a787282e3",
+      "deck_sha256": "1df3da73ccf43f9513eb38c2e861f4699072c2f05cc21e9e2f2319719db92d07",
+      "mesh_slew_ns": 22.49689818082652,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.1003658781381062e-06,
+      "Q_after_clock_V": 5.5463898633116815e-08,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6543,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 4.0389897652737545,
+          "rise": 0.6476383232238732
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 4.0389897652737545,
+          "rise": 0.6476383232238732
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "tt_both_pulse0",
+      "scenario": "tt_both",
+      "mode": "pulse",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "tt",
+      "VDD": 1.2,
+      "temp_C": 25,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "b5f598b8aa38a6a574ead92dd692e857339bc4348f4eacdf880c7a986dc57843",
+      "deck_sha256": "c1d639ed827de621afc4459002b400aa914e24c7b55a6d7834564a9424aa2647",
+      "mesh_slew_ns": 16.78356263980777,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.2000013830340002,
+      "Q_after_clock_V": 1.199999955013,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6578,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.8533634141847415,
+          "rise": 3.298782383699745
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.8533634141847415,
+          "rise": 3.298782383699745
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "ff_short_static1",
+      "scenario": "ff_short",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 534,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29429_",
+      "coupling_factor": 1,
+      "process": "ff",
+      "VDD": 1.32,
+      "temp_C": -40,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "e3f3de8b3ef4160aa246a0e37ed37f72099dcc207cc02b64f1a1c2fd1a05084a",
+      "deck_sha256": "6dc52649bc23b541f0d7b13942b663366512cb774ac0c97e6ffcd4d4581e0636",
+      "mesh_slew_ns": 2.834374642295984,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 9.464172344567203e-07,
+      "Q_after_clock_V": 5.443463182164727e-08,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6561,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.0345414021940087,
+          "rise": 0.02842638282390908
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.0345414021940087,
+          "rise": 0.02842638282390908
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ff_short_static0",
+      "scenario": "ff_short",
+      "mode": "static",
+      "level": 0,
+      "physical_row": 534,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29429_",
+      "coupling_factor": 1,
+      "process": "ff",
+      "VDD": 1.32,
+      "temp_C": -40,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "b0db46e160d287966675e1573f69378f2c7626c4f71cc694b3d10eea3377f6f7",
+      "deck_sha256": "19830c7949be489eea2f1213690c9d76d251adcc3ef2fe1ff5837187633f26d8",
+      "mesh_slew_ns": 2.3106556641949787,
+      "mesh_exceeds_digital_limit": false,
+      "D_at_clock_minus_50ps_V": 1.3199899264222428,
+      "Q_after_clock_V": 1.319999962458,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6501,
+      "first_pin": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ff_short_pulse1",
+      "scenario": "ff_short",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 534,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29429_",
+      "coupling_factor": 1,
+      "process": "ff",
+      "VDD": 1.32,
+      "temp_C": -40,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "b329cc0559e2ebc6ec1b45c6547a8a328578c02c9a2f4c8b03bde12659f6ef76",
+      "deck_sha256": "19ab8dba49162900703bf9495f0a9f1aa6af8d010ff64f81fd964f96d2f14c0f",
+      "mesh_slew_ns": 2.846054440361513,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 5.770967042312987e-07,
+      "Q_after_clock_V": 5.443463197465055e-08,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6549,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.34955397945577715,
+          "rise": 0.02787654911116988
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.34955397945577715,
+          "rise": 0.02787654911116988
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ff_short_pulse0",
+      "scenario": "ff_short",
+      "mode": "pulse",
+      "level": 0,
+      "physical_row": 534,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29429_",
+      "coupling_factor": 1,
+      "process": "ff",
+      "VDD": 1.32,
+      "temp_C": -40,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "0556f6d425f895d2157966ac3e5aaf385f7cb01654dde084695a68f183fea58d",
+      "deck_sha256": "af7f278979f6f0157e6698dccd740aa622ad250f06d4c81ae7d3c46cab696eed",
+      "mesh_slew_ns": 2.3127441041110615,
+      "mesh_exceeds_digital_limit": false,
+      "D_at_clock_minus_50ps_V": 1.3199908649623053,
+      "Q_after_clock_V": 1.319999962458,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6559,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 0.03472633150568072,
+          "rise": 0.2913635519109903
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.03472633150568072,
+          "rise": 0.2913635519109903
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_long_static1",
+      "scenario": "ss_long",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "747e273b64121618c5db8682fb9e4b6a0e0dd042a15c5041a85645623c8b1ae1",
+      "deck_sha256": "db1b19a4fa4358b7be31f960acb96b7501aae34e8a76aa3fec97998403f4c824",
+      "mesh_slew_ns": 35.453138347738715,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 4.1098716170355e-06,
+      "Q_after_clock_V": 6.563599605776467e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6547,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 1.393801302545512,
+          "rise": 0.9871464333518816
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 1.393801302545512,
+          "rise": 0.9871464333518816
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_long_static0",
+      "scenario": "ss_long",
+      "mode": "static",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "cb6a9507680b70d4475f845f272b38abcadf34b9eefc61f7bac113528a0a6081",
+      "deck_sha256": "e15389db3cf976216d33378dbd321f6678775a447f7c67378158ed72f2bae79d",
+      "mesh_slew_ns": 28.373077844207625,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.08000254361,
+      "Q_after_clock_V": 1.079999696415,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6491,
+      "first_pin": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_long_pulse1",
+      "scenario": "ss_long",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "cbc2f31854e7e56d7824d5ec387420d9e18f9cb924d31cb1afefc1438b2e8b3f",
+      "deck_sha256": "f95eb84511cdff04692200378a9211fc0586a76a3f83e13960864146587e480d",
+      "mesh_slew_ns": 35.53140865287014,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 4.112159060534e-06,
+      "Q_after_clock_V": 6.563599617755012e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6517,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 6.793577343590641,
+          "rise": 0.984557843084076
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 6.793577343590641,
+          "rise": 0.984557843084076
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "ss_long_pulse0",
+      "scenario": "ss_long",
+      "mode": "pulse",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "b464638b78e1712f9244264db29ec343ad3559ae7db49f4b2d46290ce7adecc2",
+      "deck_sha256": "d0779064a0ef49be80ca7f099eb30cdd6a41cd9788dc5cdf41f2dd5ccd466056",
+      "mesh_slew_ns": 28.429509134874934,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.0800025396645,
+      "Q_after_clock_V": 1.079999696415,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6532,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 1.3946534836986757,
+          "rise": 5.6626225046773015
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 1.3946534836986757,
+          "rise": 5.6626225046773015
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "ss_coupled_static1",
+      "scenario": "ss_coupled",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 2,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "8c25b2764c30cc59b12c3ca6ddfe084e80c0b728a136ac93bea278bd39891670",
+      "deck_sha256": "e2b30026885136ed5579a3d2820544ac81e74ea70201d1e6137e5e6adcf68914",
+      "mesh_slew_ns": 35.45313985405948,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 3.3211279168045e-06,
+      "Q_after_clock_V": 6.563599606503653e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6548,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 2.519235189428855,
+          "rise": 1.7734532169811246
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 2.519235189428855,
+          "rise": 1.7734532169811246
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "ss_coupled_static0",
+      "scenario": "ss_coupled",
+      "mode": "static",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 2,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "9c9da6ade3171ecd38b6ad228cf9af6bb6c6273378c70e610880f322cc2e85b1",
+      "deck_sha256": "5d3a925887ab22e9e2469ee4f2a640c9ee0339003929243d8036016066b73b19",
+      "mesh_slew_ns": 28.373074319282324,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.0800010527175,
+      "Q_after_clock_V": 1.079999696415,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6490,
+      "first_pin": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_coupled_pulse1",
+      "scenario": "ss_coupled",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 2,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "206e67358330254fb0f252e3f4415038148883e0537911a2db013c2829b71810",
+      "deck_sha256": "0fc224e91b2db13fcf2aba4aabaf4f24835ba94a1d17dd32f48aa0bc7e206160",
+      "mesh_slew_ns": 35.53142044335482,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 3.317025447723e-06,
+      "Q_after_clock_V": 6.563599618910995e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6517,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 8.715680637784317,
+          "rise": 1.7739359953911844
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 8.715680637784317,
+          "rise": 1.7739359953911844
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "ss_coupled_pulse0",
+      "scenario": "ss_coupled",
+      "mode": "pulse",
+      "level": 0,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 2,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "51a666055a1997e6f87121e7b15e727cf45357aa88a2c0eb201f4e8b0885f657",
+      "deck_sha256": "81dd848b04056e0210c396df730c3b2eb90327d80273436b1d49b5f24ed4ce46",
+      "mesh_slew_ns": 28.430109415686957,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.080001060366,
+      "Q_after_clock_V": 1.079999696415,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6525,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 2.519241670460019,
+          "rise": 7.121539387733492
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 2.519241670460019,
+          "rise": 7.121539387733492
+        },
+        "exceeds_limit": true
+      }
+    },
+    {
+      "run": "ss_buffer_static1",
+      "scenario": "ss_buffer",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 326,
+      "first_cell_pin": "sg13g2_buf_2/A",
+      "target_ff": "_29221_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "edc832e5d1d4113ebb87be5d7b16a74e547f2355787a18c285578c95db481e1c",
+      "deck_sha256": "c12110d7e72ed49f6d6332abb853ce125d4e02b7c088f4d019bda2c29822f375",
+      "mesh_slew_ns": 35.45308306829219,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.8099849362636998e-06,
+      "Q_after_clock_V": 6.563599604918758e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6554,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 1.0295276429260412,
+          "rise": 0.7299470700604616
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.14923067592633288,
+          "rise": 0.1674094912646069
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_buffer_static0",
+      "scenario": "ss_buffer",
+      "mode": "static",
+      "level": 0,
+      "physical_row": 326,
+      "first_cell_pin": "sg13g2_buf_2/A",
+      "target_ff": "_29221_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "9fecb265df9bad5432d7791818314b603209a3a04ad719f13565f86c98c92551",
+      "deck_sha256": "13fc798b77b3f7b30e4e01f2506cc818a21ff66f665b752baa549ec60e6b3d3d",
+      "mesh_slew_ns": 28.374297683161664,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.0800043190705,
+      "Q_after_clock_V": 1.079999696415,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6488,
+      "first_pin": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {},
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_buffer_pulse1",
+      "scenario": "ss_buffer",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 326,
+      "first_cell_pin": "sg13g2_buf_2/A",
+      "target_ff": "_29221_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "ff8358be19d5924c476903a1e1c685f9b7896864be9c699a275d6397b05b38ae",
+      "deck_sha256": "a865cabf042f15377ec32a2e5859a3e31f667835e8351257ca18c207f534b12c",
+      "mesh_slew_ns": 35.53109140678703,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.7827419607668e-06,
+      "Q_after_clock_V": 6.563599620059082e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 6524,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 6.033257788431911,
+          "rise": 0.729491642476205
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.31550418124106727,
+          "rise": 0.1633569096688916
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_buffer_pulse0",
+      "scenario": "ss_buffer",
+      "mode": "pulse",
+      "level": 0,
+      "physical_row": 326,
+      "first_cell_pin": "sg13g2_buf_2/A",
+      "target_ff": "_29221_",
+      "coupling_factor": 1,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.5,
+      "limit_ns": 2.5074,
+      "trace_sha256": "516a0adb7863bb7d2f1ba39a8b952956c1926bd5b4478647f2a4b8cfd6b5d195",
+      "deck_sha256": "e37ada8342f9a14c0de2fd64498619f2b5ac810dfbc104d3912bc70c2c372baa",
+      "mesh_slew_ns": 28.429866578635256,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 1.080004343632,
+      "Q_after_clock_V": 1.079999696415,
+      "expected_Q": 1,
+      "observed_Q": 1,
+      "samples": 6538,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 1.029532029132497,
+          "rise": 5.061501928717007
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 0.14923578561968043,
+          "rise": 0.27986136695176356
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_coupled_static1_fine",
+      "scenario": "ss_coupled",
+      "mode": "static",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 2,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.1,
+      "limit_ns": 2.5074,
+      "trace_sha256": "577e7913013b2dfa29f942cde2db933079bbcd4884d9a21449f5e73adbc6bb6c",
+      "deck_sha256": "813fc7124e41af62f2f5ced0007b764f51cabb8ba38235b960443f6e962c8766",
+      "mesh_slew_ns": 35.45113650191074,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 2.7740758575947004e-06,
+      "Q_after_clock_V": 6.563599605246553e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 31593,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 2.5030509524284525,
+          "rise": 1.7634639073839935
+        },
+        "exceeds_limit": false
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 2.5030509524284525,
+          "rise": 1.7634639073839935
+        },
+        "exceeds_limit": false
+      }
+    },
+    {
+      "run": "ss_coupled_pulse1_fine",
+      "scenario": "ss_coupled",
+      "mode": "pulse",
+      "level": 1,
+      "physical_row": 475,
+      "first_cell_pin": "sg13g2_dfrbpq_1/D",
+      "target_ff": "_29370_",
+      "coupling_factor": 2,
+      "process": "ss",
+      "VDD": 1.08,
+      "temp_C": 125,
+      "max_step_ns": 0.1,
+      "limit_ns": 2.5074,
+      "trace_sha256": "4626fcbe484a507104eeca879901229afc1a040fcbc35c3f2daa82d687c85ac6",
+      "deck_sha256": "53043fc2b3f6c019e019f0c62bdf918847d212574316bfe3e3f4a011fefe8b08",
+      "mesh_slew_ns": 35.52924610960531,
+      "mesh_exceeds_digital_limit": true,
+      "D_at_clock_minus_50ps_V": 3.434224252531561e-06,
+      "Q_after_clock_V": 6.563599611866852e-07,
+      "expected_Q": 0,
+      "observed_Q": 0,
+      "samples": 31593,
+      "first_pin": {
+        "slew_ns": {
+          "fall": 8.69930645917384,
+          "rise": 1.7632177420468906
+        },
+        "exceeds_limit": true
+      },
+      "D": {
+        "slew_ns": {
+          "fall": 8.69930645917384,
+          "rise": 1.7632177420468906
+        },
+        "exceeds_limit": true
+      }
+    }
+  ]
+}

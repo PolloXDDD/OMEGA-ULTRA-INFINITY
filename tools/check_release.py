@@ -126,6 +126,43 @@ def simulation(s):
                 worst_D_settled_ns=max(x['D_enter_10pct_ns'] for x in paths),
                 max_spatial_spread_mV=max(x['max_spread_mV'] for x in load('electrical/spatial')['cases']))
 
+def readout(s, name, count):
+    data=load('electrical/'+name)
+    need(data['layout_sha256']==s['gds_sha256'],name+' masks')
+    need(data['spef_sha256']==load('electrical/loads')['spef_sha256'],name+' parasitics')
+    runs=data['experiments']
+    need(len(runs)==len({x['run'] for x in runs})==count, name+' run count')
+    total=0
+    for x in runs:
+        prefix=REPORTS/'electrical'/name/x['run']
+        raw=gzip.decompress(prefix.with_suffix('.dat.gz').read_bytes())
+        need(file_sha(prefix.with_suffix('.cir.in'))==x['deck_sha256'] and sha(raw)==x['trace_sha256'], prefix)
+        need(len(raw.splitlines())==1+x['samples'],prefix)
+        total+=x['samples']
+        need(x['limit_ns']==2.5074, prefix)
+    return data,dict(transients=len(runs),recorded_points=total)
+
+def sequence(s):
+    data,summary=readout(s,'sequence',26)
+    cases=data['experiments']
+    with (REPORTS/'taps.csv').open() as file:
+        taps=list(csv.DictReader(file))
+    for x in cases:
+        need(x['target_ff']==taps[x['physical_row']]['ff'],x['run'])
+        need(x['observed_Q']==x['expected_Q']==1-x['level'],x['run'])
+        need(x['limit_ns']==data['libraries'][x['process']]['max_transition_ns'][x['first_cell_pin']],x['run'])
+    for mode in ('static','pulse'):
+        batch=[c for c in cases if c['mode']==mode and c['max_step_ns']==.5]
+        need(len(batch)==len({(c['level'],c['scenario']) for c in batch})==12,mode)
+        profile=data['counts'][mode]
+        need(profile['captures']==profile['Q_matches']==12,mode)
+        for port in ('first_pin','D'):
+            crossings=[max(c[port]['slew_ns'].values(),default=0) for c in batch]
+            need(max(crossings)==profile[port]['max_slew_ns'] and
+                 sum(v>2.5074 for v in crossings)==profile[port]['cases_over_limit'],mode+port)
+    summary.update(modes=data['counts'],refinement=data['step_checks'])
+    return summary
+
 def logic():
     need('Netlists match.' in log('physical/lvs') and 'strict port mode' in log('physical/lvs'), 'LVS')
     b=load('logic/lvs_binding')
@@ -222,9 +259,15 @@ def main():
     s=streams()
     data = dict(scope='Consistency of archived evidence. Not fabrication approval or silicon results.',
                 streams=s, electrical=simulation(s), logic=logic())
+    data['sequence']=sequence(s)
     data['physical']={k:db(REPORTS/'physical'/(k+'.lyrdb')) for k in ('drc','antenna','density')}
     need(data['physical']['drc']['markers']==0 and data['physical']['antenna']['markers']==0, 'primary DRC')
     need(data['physical']['density']['markers']==9, 'prefill density')
+    rpt=REPORTS/'physical/antenna_repeat'
+    need((rpt/'antenna.rc').read_text().strip()=='KLayout return code 0', 'antenna return code')
+    need((rpt/'antenna.inputs').read_text().split()[0]==s['gds_sha256'],'antenna input')
+    need(file_sha(rpt/'antenna.lyrdb')==file_sha(REPORTS/'physical/antenna.lyrdb'), 'antenna repeat')
+    data['antenna_repeat']=dict(klayout_exit=0,identical_report=True)
     data['prefill_percent']=density('physical')
     data['study']=check_fill(s)
     data['study_percent']=density('fill')

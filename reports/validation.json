@@ -38,6 +38,52 @@
       "INDETERMINATE": 2
     }
   },
+  "sequence": {
+    "transients": 26,
+    "recorded_points": 220048,
+    "modes": {
+      "static": {
+        "captures": 12,
+        "Q_matches": 12,
+        "mesh_over_limit": 11,
+        "first_pin": {
+          "max_slew_ns": 2.519235189428855,
+          "edges": 12,
+          "cases_over_limit": 1
+        },
+        "D": {
+          "max_slew_ns": 2.519235189428855,
+          "edges": 12,
+          "cases_over_limit": 1
+        }
+      },
+      "pulse": {
+        "captures": 12,
+        "Q_matches": 12,
+        "mesh_over_limit": 11,
+        "first_pin": {
+          "max_slew_ns": 8.715680637784317,
+          "edges": 24,
+          "cases_over_limit": 8
+        },
+        "D": {
+          "max_slew_ns": 8.715680637784317,
+          "edges": 24,
+          "cases_over_limit": 6
+        }
+      }
+    },
+    "refinement": [
+      {
+        "mode": "static",
+        "max_D_slew_discrepancy_ns": 0.01618423700040239
+      },
+      {
+        "mode": "pulse",
+        "max_D_slew_discrepancy_ns": 0.01637417861047652
+      }
+    ]
+  },
   "physical": {
     "drc": {
       "categories": 560,
@@ -64,6 +110,10 @@
         "TM2.c": 1
       }
     }
+  },
+  "antenna_repeat": {
+    "klayout_exit": 0,
+    "identical_report": true
   },
   "prefill_percent": {
     "Activ": 22.65,
