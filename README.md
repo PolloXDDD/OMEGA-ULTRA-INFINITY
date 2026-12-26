@@ -2,6 +2,8 @@
 
 # OMEGA ULTRA INFINITY
 
+> **Submission hold.** The [official SG13G2 reference placer](config/SHUTTLE.md) rejected the 8 × 4 layout below. The 6 × 4 outline passed the empty-site test. The 27a shuttle uses a different process.
+
 OMEGA ULTRA INFINITY is an experimental 130 nm IHP SG13G2 macro built with the Tiny Tapeout analog template. It combines a driven passive metal grid with a digital Circuit-SAT processor. All external user signals are digital.
 
 [Project guide](docs/info.md) · [Tiny Tapeout datasheet](output/pdf/TT_datasheet.pdf) · [Design report](output/pdf/OMEGA_ULTRA_INFINITY.pdf) · [Verification results](reports/validation.json) · [File checksums](SHA256SUMS)

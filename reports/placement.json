@@ -1,0 +1,51 @@
+{
+  "module": "tt_um_polloxddd_omega",
+  "scope": "Historical reference, empty placement test. No booking or capacity guarantee.",
+  "sg13g2": {
+    "id": "ttihp26b",
+    "pdk": "ihp-sg13g2",
+    "end_date": "2026-09-21",
+    "revision": "5accd349a38c4c4f4c3c8c0d015daf56bca93d55"
+  },
+  "other_process": {
+    "id": "ttihp27a",
+    "pdk": "ihp-sg13cmos5l",
+    "end_date": "2027-03-08",
+    "revision": "3c66f7c4593b62ca7990b1f4016b801352a6e5d4"
+  },
+  "placer_revision": "d585b9a29afb071c4e1f192d3f32a9d9e6ea3f4f",
+  "grid": [
+    12,
+    20
+  ],
+  "cases": {
+    "8x4": {
+      "accepted": false,
+      "reason": "Module 'polloxddd_omega' has invalid width 8"
+    },
+    "6x4": {
+      "accepted": true,
+      "orient": "FN",
+      "origin_nm": [
+        1850880,
+        1942920
+      ],
+      "size_nm": [
+        1289280,
+        710640
+      ],
+      "slot": {
+        "name": "polloxddd_omega",
+        "x": 11,
+        "y": 10,
+        "mux_id": 3,
+        "blk_id": 10,
+        "width": 6,
+        "height": 4,
+        "pg_vdd": "hp",
+        "pg_vaa": false,
+        "analog": {}
+      }
+    }
+  }
+}
