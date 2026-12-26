@@ -56,7 +56,7 @@ def main():
     obj=dict(sha=meta['sha256'],top=top.name,size=meta['bbox_nm'][1],
         rows=rows.tolist(),cols=cols.tolist(),via=n,cuts=base64.b64encode(raster).decode(),
         z=z,receivers=inst,hash=meta['grid_hash_sorted_nm'])
-    template=Path('visual/visor.template.html').read_text()
+    template=Path('visual/viewer.template.html').read_text()
     doc=template.replace('/*OMEGA_DATA*/null',json.dumps(obj,separators=(',',':')))
     doc=doc.replace('@OVERVIEW@',base64.b64encode(fp.getvalue()).decode())
     html=fig/'omega.html'

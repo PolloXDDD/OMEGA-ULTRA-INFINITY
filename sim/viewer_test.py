@@ -18,8 +18,9 @@ with sync_playwright() as api:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.set_content(root.read_text(),wait_until='load')
         page.wait_for_function('document.querySelector("#variable").textContent==="x[475]"',timeout=12000)
+        assert page.locator('html').get_attribute('lang')=='en'
         assert page.locator('#fullsha').text_content()==sha
-        assert '80 vías' in page.locator('#amount').inner_text()
+        assert '80 vias' in page.locator('#amount').inner_text()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.screenshot(path=str(work/f'viewer_{width}.png'),full_page=True)
         page.locator('#plane').click()
@@ -30,9 +31,9 @@ with sync_playwright() as api:
                 page.locator('#'+key).press('Enter')
                 page.wait_for_function(f'document.querySelector("#{key[0]}s").value==="{x}"')
             assert page.locator('#ff').inner_text()==records[r]['ff']
-            assert page.locator('#bank').inner_text()=='Banco '+records[r]['bank']
+            assert page.locator('#bank').inner_text()=='Bank '+records[r]['bank']
             y=float(records[r]['M4_y_nm'])/1000
-            expect=f'{1104+.6*c:.3f} µm  ×  {y:.3f} µm'.replace('.',',')
+            expect=f'{1104+.6*c:.3f} µm  ×  {y:.3f} µm'
             assert page.locator('#coord').text_content()==expect
         page.locator('#scene').press('ArrowUp')
         page.wait_for_function('document.querySelector("#variable").textContent==="x[501]"')

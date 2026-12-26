@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8">
+<html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMEGA ULTRA INFINITY · Inspección física</title>
+<title>OMEGA ULTRA INFINITY · Physical layout inspector</title>
 <style>
 *{box-sizing:border-box} html{color-scheme:dark;font:15px/1.46 system-ui,sans-serif;--muted:#99adc3;--edge:#283b53;--main:#eef5fc;--teal:#28deca;--rose:#ff6298;--amber:#ffbf65;background:#081221;color:var(--main)}
 body{max-width:1480px;margin:auto;padding:20px clamp(12px,3.8vw,62px) 30px}button,input{font:inherit;color:inherit;accent-color:var(--teal)}button,input[type=number],select,summary{cursor:pointer}button,input[type=number]{border-radius:7px;border:1px solid var(--edge);background:#122238;padding:6px 12px}button:hover{background:#28405a}button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
@@ -20,64 +20,64 @@ footer{border-top:1px solid var(--edge);padding-top:16px;flex-wrap:wrap}footer s
 @media(max-width:630px){body{padding-top:8px}.stamp{display:none}aside{display:block}.panel+.panel{margin-top:14px}.plot{min-height:360px}h1{font-size:16px}.legend{gap:13px}.legend label{font-size:12px}.tools,.deck{padding:12px}.tools h2{width:100%}#tips{font-size:12px}.legend small{display:none}.omega{font-size:39px}.anno{font-size:12px}}
 </style>
 <header>
- <div class="brand"><span class="omega">Ω</span><div><h1>OMEGA ULTRA INFINITY</h1><small>Inspección física · IHP SG13G2 · 130 nm</small></div></div>
+ <div class="brand"><span class="omega">Ω</span><div><h1>OMEGA ULTRA INFINITY</h1><small>Physical layout inspector · IHP SG13G2 · 130 nm</small></div></div>
  <div class="stamp"><div class="kicker">Tiny Tapeout &nbsp; / &nbsp; 8 × 4</div><small id="signature"></small></div>
 </header>
 <main>
  <section>
   <div class="tools">
-   <h2>Detalle de la malla</h2>
-   <div class="group" id="angle"><button id="plane" aria-pressed="false">Planta 2D</button><button id="volume" aria-pressed="true">Vista 3D</button></div>
-   <div class="group"><label class="zoom" for="zoom"><span class="hint">Zoom</span><input type="range" id="zoom" min="4" max="40" value="34"></label><button id="reset" title="Restablecer vista">Inicio</button></div>
+   <h2>Grid detail</h2>
+   <div class="group" id="angle"><button id="plane" aria-pressed="false">2D plan</button><button id="volume" aria-pressed="true">3D view</button></div>
+   <div class="group"><label class="zoom" for="zoom"><span class="hint">Zoom</span><input type="range" id="zoom" min="4" max="40" value="34"></label><button id="reset" title="Reset view">Reset</button></div>
   </div>
   <div class="plot">
-   <canvas id="scene" tabindex="0" aria-label="Cruces de Metal4 y Metal5 unidos por Via4. Las flechas desplazan la selección."></canvas>
+   <canvas id="scene" tabindex="0" aria-label="Metal4 and Metal5 crossings joined by Via4. Use the arrow keys to move the selection."></canvas>
    <div class="anno"><b id="window"></b> &nbsp; · &nbsp; <span id="amount"></span></div>
   </div>
   <div class="deck">
    <div class="legend">
-    <label style="--tone:#16d8c3"><input type="checkbox" id="m4" checked><strong>M4</strong> Filas <small>260 nm</small></label>
-    <label style="--tone:#ff598d"><input type="checkbox" id="v4" checked><strong>V4</strong> Uniones <small>190 nm</small></label>
-    <label style="--tone:#ffb445"><input type="checkbox" id="m5" checked><strong>M5</strong> Columnas <small>240 nm</small></label>
+    <label style="--tone:#16d8c3"><input type="checkbox" id="m4" checked><strong>M4</strong> Rows <small>260 nm</small></label>
+    <label style="--tone:#ff598d"><input type="checkbox" id="v4" checked><strong>V4</strong> Joints <small>190 nm</small></label>
+    <label style="--tone:#ffb445"><input type="checkbox" id="m5" checked><strong>M5</strong> Columns <small>240 nm</small></label>
    </div>
    <p class="hint" id="tips"></p>
   </div>
  </section>
  <aside>
   <div class="panel">
-   <div class="row"><h2>Ubicación en el chip</h2><span class="badge">1000 × 1000</span></div>
-   <div class="map"><img src="data:image/png;base64,@OVERVIEW@" alt="Vista general del GDS con el CMOS a la izquierda y la malla a la derecha"><canvas id="die" aria-label="Seleccionar una zona del rectángulo de la malla"></canvas></div>
-   <div class="row"><small>◯ &nbsp;Registro D</small><small style="color:#9ff8eb">＋ &nbsp;Cruce seleccionado</small></div>
-   <div class="set"><label for="ri">Fila</label><input type="range" id="rs" min="0" max="999" aria-label="Fila seleccionada"><input type="number" id="ri" min="0" max="999"></div>
-   <div class="set"><label for="ci">Columna</label><input type="range" id="cs" min="0" max="999" aria-label="Columna seleccionada"><input type="number" id="ci" min="0" max="999"></div>
-   <div class="pos"><small>Centro de V4 · coordenadas del GDS</small><output id="coord"></output></div>
+   <div class="row"><h2>Chip location</h2><span class="badge">1000 × 1000</span></div>
+   <div class="map"><img src="data:image/png;base64,@OVERVIEW@" alt="GDS overview with the CMOS core on the left and the grid on the right"><canvas id="die" aria-label="Select a point inside the grid rectangle"></canvas></div>
+   <div class="row"><small>◯ &nbsp;Register D</small><small style="color:#9ff8eb">＋ &nbsp;Selected crossing</small></div>
+   <div class="set"><label for="ri">Row</label><input type="range" id="rs" min="0" max="999" aria-label="Selected row"><input type="number" id="ri" min="0" max="999"></div>
+   <div class="set"><label for="ci">Column</label><input type="range" id="cs" min="0" max="999" aria-label="Selected column"><input type="number" id="ci" min="0" max="999"></div>
+   <div class="pos"><small>V4 center · GDS coordinates</small><output id="coord"></output></div>
   </div>
   <div class="panel">
-   <div class="row"><h2>Recorrido al CMOS</h2><span class="badge" id="bank"></span></div>
+   <div class="row"><h2>Path to CMOS</h2><span class="badge" id="bank"></span></div>
    <dl>
     <dt>Variable</dt><dd id="variable"></dd>
-    <dt>Puerta A · X</dt><dd id="gate"></dd>
-    <dt>Salida Y · interfaz M3</dt><dd id="terminal"></dd>
-    <dt>Trayecto a D</dt><dd id="path"></dd>
-    <dt>Registro</dt><dd id="ff"></dd>
-    <dt>Pin D · X, Y (µm)</dt><dd id="capture"></dd>
+    <dt>Gate A · X</dt><dd id="gate"></dd>
+    <dt>Output Y · M3 interface</dt><dd id="terminal"></dd>
+    <dt>Path to D</dt><dd id="path"></dd>
+    <dt>Register</dt><dd id="ff"></dd>
+    <dt>D pin · X, Y (µm)</dt><dd id="capture"></dd>
    </dl>
   </div>
  </aside>
 </main>
-<details><summary>Procedencia, escalas y alcance de la inspección</summary>
-<p>El recorte se obtiene de las cajas de M4 (50/0) y M5 (67/0) y de la ocupación de V4 (66/0) leídas en el GDSII. Se comprobó la recuperación de las 1.002.000 cajas en nanómetros. El visor recorta los extremos fuera de la ventana. La vista 3D usa las alturas del archivo D25 de IHP. No hay exageración vertical.</p>
-<p>El contorno turquesa indica dónde elegir un cruce. El punto blanco en el CMOS localiza el pin D real de la fila. El recorrido procede de la extracción de conectividad, almacenada en <code>reports/taps.csv</code>. Las columnas y filas comparten una red conductora. Elegir una columna cambia la inspección visual y conserva el receptor de esa fila.</p>
-<p>La vista general oculta detalles por resolución. Los colores distinguen capas físicas. Para inspeccionar otras formas o el conjunto de la alimentación, abre el GDSII u OASIS en KLayout con <code>config/omega.lyp</code>.</p>
-<p>SHA-256 del GDSII<br><code id="fullsha"></code></p><p>SHA-256 de las cajas ordenadas<br><code id="boxsha"></code></p></details>
-<footer><span>1.000.000 de uniones V4 &nbsp;·&nbsp; 1.000 receptores &nbsp;·&nbsp; 21 bancos</span><strong>Diseño experimental · Sin mediciones en silicio</strong></footer>
+<details><summary>Sources, scales and scope of inspection</summary>
+<p>This view uses the M4 (50/0) and M5 (67/0) rectangles and V4 (66/0) occupancy read from the GDSII. The generator checked all 1,002,000 reconstructed rectangles in nanometers. The viewer clips features at the window edges. The 3D view uses IHP D25 heights at true vertical scale.</p>
+<p>Select a crossing inside the turquoise outline. The white circle in the CMOS core marks the actual register D pin for the selected row. The paths come from the connectivity extraction in <code>reports/taps.csv</code>. All rows and columns share one conductor. Changing columns moves the view while keeping the same row receiver.</p>
+<p>The overview has limited resolution. Colors distinguish physical layers. To inspect other shapes or the full power distribution network, open the GDSII or OASIS file in KLayout with <code>config/omega.lyp</code>.</p>
+<p>GDSII SHA-256<br><code id="fullsha"></code></p><p>Sorted rectangle SHA-256<br><code id="boxsha"></code></p></details>
+<footer><span>1,000,000 V4 joints &nbsp;·&nbsp; 1,000 receivers &nbsp;·&nbsp; 21 banks</span><strong>Experimental design · No silicon measurements</strong></footer>
 <script>
 "use strict";
 const DATA=/*OMEGA_DATA*/null;
 const el=id=>document.getElementById(id),clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
 const X=DATA.cols.map(b=>(b[0]+b[2])/2),Y=DATA.rows.map(b=>(b[1]+b[3])/2);
 const occupied=atob(DATA.cuts), present=(r,c)=>{let i=r*X.length+c;return occupied.charCodeAt(i>>3)&1<<(i&7)};
-const um=x=>(x/1000).toFixed(3).replace('.',','), put=(n,v)=>el(n).textContent=v;
+const um=x=>(x/1000).toFixed(3), put=(n,v)=>el(n).textContent=v;
 let row=475,col=500,theta=.62,tilt=.62,three=true,scheduled=false,projection=null;
 const tones={50:['#18d8c2','#12867d','#0f6968','#062d32'],66:['#ff669c','#d23b78','#9b305d','#511c3d'],67:['#ffc061','#cb8730','#a06522','#603f24']};
 function screen(c){
@@ -104,9 +104,9 @@ function refresh(){
  const d=DATA.receivers[row];
  for(let id of ['rs','ri'])el(id).value=row;
  for(let id of ['cs','ci'])el(id).value=col;
- put('coord',um(X[col])+' µm  ×  '+um(Y[row])+' µm');put('bank','Banco '+d.bank);
+ put('coord',um(X[col])+' µm  ×  '+um(Y[row])+' µm');put('bank','Bank '+d.bank);
  put('variable','x['+row+']');put('gate',um(d.gate1_x_nm)+' µm');
- put('terminal','Y = '+um(d.interface_y_nm)+' µm');put('path',d.buffers?'1 búfer':'Directo');
+ put('terminal','Y = '+um(d.interface_y_nm)+' µm');put('path',d.buffers?'1 buffer':'Direct');
  put('ff',d.ff);put('capture',um(d.D_x_nm)+' · '+um(d.D_y_nm));
  drawMap(d);
  const cv=el('scene'), [g,w,h]=screen(cv);
@@ -151,20 +151,20 @@ function refresh(){
   g.beginPath();g.arc(...p,Math.max(6,scale*161),0,2*Math.PI);
   g.strokeStyle='#031123';g.lineWidth=4.5;g.stroke();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
  }else{
-  g.textAlign='center';g.fillStyle='#bacce5';g.font='14px system-ui';g.fillText('Activa una capa para verla.',w/2,h/2)
+  g.textAlign='center';g.fillStyle='#bacce5';g.font='14px system-ui';g.fillText('Select a layer to display it.',w/2,h/2)
  }
  if(!three){
   const unit=nx>25?2000:nx>6?1000:500;
   g.beginPath();g.moveTo(21,h-21);g.lineTo(21+scale*unit,h-21);g.strokeStyle='#d5e1f0';g.lineWidth=2;g.stroke();
   g.textAlign='left';g.font='12px system-ui';g.fillStyle='#c6d5eb';g.fillText(unit>=1000?unit/1000+' µm':'500 nm',31+scale*unit,h-17);
  }
- put('window',nx+' × '+ny+' cruces');put('amount',bins[66].length+' vías en la ventana');
+ put('window',nx+' × '+ny+' crossings');put('amount',bins[66].length+' vias in view');
 }
 function view(threeD){
  three=threeD;
  el('volume').setAttribute('aria-pressed',String(three));el('plane').setAttribute('aria-pressed',String(!three));
  el('scene').classList.toggle('drag',three);
- put('tips',three?'Arrastra para girar. Usa las flechas para mover el círculo de selección. Oculta M5 para ver las vías.':'Pulsa sobre un cruce para seleccionarlo. Usa las flechas para moverte y la rueda para acercar la vista.');
+ put('tips',three?'Drag to rotate. Use the arrow keys to move the selection. Hide M5 to reveal the vias.':'Select a crossing by clicking it. Use the arrow keys to move and the wheel to zoom.');
  schedule();
 }
 el('plane').onclick=()=>view(false);el('volume').onclick=()=>view(true);

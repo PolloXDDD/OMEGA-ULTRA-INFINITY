@@ -39,7 +39,7 @@ def line(f,x,y,w,color='#304563',h=.0015):
     f.add_artist(Rectangle((x,y),w,h,transform=f.transFigure,facecolor=color,edgecolor='none'))
 def layout():
     f=plt.figure(figsize=(14,13.4),facecolor=navy)
-    title(f,'OMEGA ULTRA INFINITY     /     IHP SG13G2     /     130 nm','El chip y sus conexiones','GDSII  ·  Tiny Tapeout 8 × 4')
+    title(f,'OMEGA ULTRA INFINITY     /     IHP SG13G2     /     130 nm','Physical layout and connections','GDSII  ·  Tiny Tapeout 8 × 4')
     ax=f.add_axes([.046,.449,.908,.399])
     w,h=np.array(g['bbox_nm'][1])*.001
     ax.imshow(rgb('macro'),extent=(0,w,0,h),interpolation='hanning',origin='upper')
@@ -48,38 +48,38 @@ def layout():
     ax.add_patch(Rectangle((cx-.16,cy-.15),g['row_span_nm']/1000,g['column_span_nm']/1000,
                          ec=aqua,lw=1.7,fc='none'))
     ax.add_patch(Rectangle((1080,41.58),23.52,631.26,ec='white',lw=.8,ls='--',fc='none'))
-    text(f,.046,.865,'01   Núcleo digital y líneas de alimentación',12,'white','bold')
-    text(f,.645,.865,'02   Malla pasiva',12,aqua,'bold')
-    text(f,.954,.865,'1.000 × 1.000',12,gold,'bold',align='right')
+    text(f,.046,.865,'01   Digital core and power rails',12,'white','bold')
+    text(f,.645,.865,'02   Passive grid',12,aqua,'bold')
+    text(f,.954,.865,'1,000 × 1,000',12,gold,'bold',align='right')
     # Scale relative to the measured die extent and the effective axes width.
     f.canvas.draw()
     box=ax.get_position()
     line(f,box.x0,.426,box.width*200/w,'white',.003)
     text(f,box.x0+box.width*200/w+.011,.427,'200 µm',10)
-    text(f,.26,.427,'Línea discontinua     1.000 receptores CMOS',10,soft)
-    text(f,.954,.427,'Malla     599,72 × 629,67 µm',10,soft,align='right')
+    text(f,.26,.427,'Dashed outline     1,000 CMOS receivers',10,soft)
+    text(f,.954,.427,'Grid     599.72 × 629.67 µm',10,soft,align='right')
     line(f,.046,.397,.908)
-    text(f,.046,.365,'03   Planta de 80 cruces',13,'white','bold')
-    text(f,.508,.365,'04   El mismo recorte en 3D',13,'white','bold')
-    text(f,.046,.335,'Ventana de 6,00 × 5,04 µm',10,soft)
-    text(f,.508,.335,'Alturas de proceso D25, sin exageración vertical',10,soft)
+    text(f,.046,.365,'03   Plan view of 80 crossings',13,'white','bold')
+    text(f,.508,.365,'04   The same region in 3D',13,'white','bold')
+    text(f,.046,.335,'6.00 × 5.04 µm window',10,soft)
+    text(f,.508,.335,'D25 process heights at true vertical scale',10,soft)
     a=f.add_axes([.046,.079,.397,.229])
     a.imshow(rgb('crossings'),interpolation='hanning');a.axis('off')
     b=f.add_axes([.476,.051,.484,.287])
     b.imshow(rgb('crop3d'),interpolation='hanning');b.axis('off')
     line(f,.046,.063,.908)
-    for x,label,color in [(.046,'M4  ·  filas',aqua),(.243,'V4  ·  uniones',pink),(.46,'M5  ·  columnas',gold),(.728,'TM1  ·  alimentación',violet)]:
+    for x,label,color in [(.046,'M4  ·  rows',aqua),(.243,'V4  ·  joints',pink),(.46,'M5  ·  columns',gold),(.728,'TM1  ·  power rails',violet)]:
         line(f,x,.0295,.022,color,.009);text(f,x+.031,.034,label,11,'#eef5fe','bold')
-    save(f,'plano')
+    save(f,'layout')
 def interface():
     f=plt.figure(figsize=(14,12.5),facecolor=navy)
-    title(f,'OMEGA ULTRA INFINITY     /     INTERFAZ ANALÓGICA','Excitación y lectura','Geometría del GDSII en planta')
-    for name,y,caption,note in [('excitation',.49,'01   Inyección en 16 columnas','Un único excitador interno alimenta el bus M4. Las vías V4 distribuyen la señal a las columnas M5.'),
-                                ('receivers',.065,'02   Extremo de las filas','Las 18 filas visibles llegan a tres hileras de seis puertas NAND. Sus salidas vuelven al núcleo por M3.')]:
+    title(f,'OMEGA ULTRA INFINITY     /     ANALOG INTERFACE','Drive and readout','GDSII geometry in plan view')
+    for name,y,caption,note in [('excitation',.49,'01   Injection into 16 columns','A single internal driver feeds the M4 bus. V4 contacts distribute the signal to the M5 columns.'),
+                                ('receivers',.065,'02   Row terminations','The 18 visible rows reach three groups of six NAND gates. Their outputs return to the core on M3.')]:
         record=next(v for v in r['images'] if Path(v['file']).stem==name)
         x1,y1,x2,y2=[a/1.e3 for a in record['window_nm']]
         text(f,.047,y+.36,caption,14,'white','bold')
-        text(f,.953,y+.36,(f'X  {x1:.2f}–{x2:.2f}   ·   Y  {y1:.2f}–{y2:.2f} µm').replace('.',','),10,soft,align='right')
+        text(f,.953,y+.36,(f'X  {x1:.2f}–{x2:.2f}   ·   Y  {y1:.2f}–{y2:.2f} µm'),10,soft,align='right')
         a=f.add_axes([.047,y+.04,.906,.294])
         a.imshow(rgb(name),extent=(x1,x2,y1,y2),interpolation='hanning')
         a.axis('off');f.canvas.draw();bb=a.get_position()
@@ -87,15 +87,15 @@ def interface():
         text(f,bb.x0+bb.width*5/(x2-x1)+.012,y+.025,'5 µm',10)
         text(f,.047,y-.009,note,11,soft)
     line(f,.047,.446,.906)
-    save(f,'interfaz')
+    save(f,'interface')
 def signals():
     f=plt.figure(figsize=(14,8.3),facecolor=paper)
-    text(f,.053,.949,'OMEGA ULTRA INFINITY     /     SIMULACIÓN ELÉCTRICA',10,teal,'bold')
-    text(f,.053,.882,'Respuesta al pulso interno',24,ink,'bold')
-    text(f,.948,.887,'PSP103   ·   carga de 150 fF por salida',11,gray,align='right')
+    text(f,.053,.949,'OMEGA ULTRA INFINITY     /     ELECTRICAL SIMULATION',10,teal,'bold')
+    text(f,.053,.882,'Response to the internal pulse',24,ink,'bold')
+    text(f,.948,.887,'PSP103   ·   150 fF load per output',11,gray,align='right')
     ax=f.add_axes([.086,.247,.414,.493]);bx=f.add_axes([.575,.247,.374,.493])
-    names={'min_open':('FF · abierto','#187cba'),'typ_open':('TT · abierto',teal),
-          'typ_lower':('TT · inferior','#6844a1'),'typ_both':('TT · doble','#bc7329'),'max_both':('SS · doble',coral)}
+    names={'min_open':('FF · open','#187cba'),'typ_open':('TT · open',teal),
+          'typ_lower':('TT · lower plane','#6844a1'),'typ_both':('TT · two planes','#bc7329'),'max_both':('SS · two planes',coral)}
     heavy=read(sim/'heavy.json')['cases']
     for entry in heavy:
         name=entry['name'];label,color=names[name];v=entry['VDD']
@@ -103,52 +103,52 @@ def signals():
         t=d[:,0]*1e9-20.25
         ax.plot(t,d[:,3]/v,lw=2.3,color=color,label=label)
         bx.plot(t,d[:,4]/v,lw=2.3,color=color)
-    for a,title,xm in [(ax,'Tensión en la malla',85),(bx,'Salida invertida del receptor',52)]:
+    for a,title,xm in [(ax,'Grid voltage',85),(bx,'Inverted receiver output',52)]:
         a.set_title(title,loc='left',pad=12,fontsize=14,color=ink)
         a.set_facecolor('white');a.tick_params(labelsize=10,length=0,pad=8)
         a.set_xlim(-2,xm);a.set_ylim(-.05,1.06);a.set_yticks([0,.25,.5,.75,1])
-        a.yaxis.set_major_formatter(FuncFormatter(lambda y,_:f'{round(100*y)} %'))
+        a.yaxis.set_major_formatter(FuncFormatter(lambda y,_:f'{round(100*y)}%'))
         a.grid(True,color='#dce4ee',linewidth=.7);a.axhline(.5,color=gray,lw=.9,ls='--')
-        a.set_xlabel('Tiempo desde el flanco al 50 % (ns)',fontsize=10,labelpad=9)
+        a.set_xlabel('Time from the 50% drive crossing (ns)',fontsize=10,labelpad=9)
         for side in a.spines.values():side.set_visible(False)
     f.legend(*ax.get_legend_handles_labels(),ncol=5,loc='center',bbox_to_anchor=(.518,.126),frameon=False,
            fontsize=11,columnspacing=2.2,handlelength=2.1,labelcolor=ink)
-    text(f,.055,.054,'Tensiones relativas a VDD. Los escenarios de apantallamiento representan tres entornos electrostáticos idealizados.',10,gray)
-    save(f,'respuesta')
+    text(f,.055,.054,'Voltages are relative to VDD. The shielding cases represent three idealized electrostatic environments.',10,gray)
+    save(f,'response')
 def loading():
     f=plt.figure(figsize=(14,7.6),facecolor=paper)
-    text(f,.05,.945,'OMEGA ULTRA INFINITY     /     CONECTIVIDAD Y MUESTREO',10,teal,'bold')
-    text(f,.05,.872,'De la fila al registro de captura',23,ink,'bold')
-    text(f,.946,.876,'1.000 filas   ·   21 bancos',11,gray,align='right')
+    text(f,.05,.945,'OMEGA ULTRA INFINITY     /     CONNECTIVITY AND SAMPLING',10,teal,'bold')
+    text(f,.05,.872,'From row to capture register',23,ink,'bold')
+    text(f,.946,.876,'1,000 rows   ·   21 banks',11,gray,align='right')
     a=f.add_axes([.082,.23,.465,.478]);b=f.add_axes([.635,.23,.315,.478])
     db=list(csv.DictReader((sim/'loads.csv').open()))
     taps=list(csv.DictReader((reports/'taps.csv').open()))
     x=np.arange(len(db));y=np.array([float(z['tt_total_fF']) for z in db])
     buf=np.array([int(k['buffers']) for k in taps])
     assert len(x)==1000 and sum(buf)==116
-    for count,color,label in [(0,blue,'Directa'),(1,teal,'Con un búfer')]:
+    for count,color,label in [(0,blue,'Direct'),(1,teal,'One buffer')]:
         a.scatter(x[buf==count],y[buf==count],s=8,c=color,alpha=.8,linewidths=0,label=label)
-    a.set_title('Carga estimada por salida · TT',loc='left',pad=14,color=ink,fontsize=14)
+    a.set_title('Estimated output load · TT',loc='left',pad=14,color=ink,fontsize=14)
     a.set_xlim(0,999);a.set_ylim(0,165);a.set_xticks([0,250,500,750,999])
-    a.set_xlabel('Índice de fila',labelpad=9);a.set_ylabel('Capacitancia (fF)',labelpad=9)
-    a.annotate('Fila 475',xy=(475,y[475]),xytext=(620,150),color=ink,fontsize=10,arrowprops={'arrowstyle':'->','color':gray})
+    a.set_xlabel('Row index',labelpad=9);a.set_ylabel('Capacitance (fF)',labelpad=9)
+    a.annotate('Row 475',xy=(475,y[475]),xytext=(620,150),color=ink,fontsize=10,arrowprops={'arrowstyle':'->','color':gray})
     a.legend(loc='upper left',fontsize=10,frameon=False,markerscale=2)
     q=read(sim/'paths.json')['experiments']
     for level,off,color in [(0,-.17,blue),(1,.17,teal)]:
         z=[d for d in q if d['pulse_level']==level]
         values=[s['D_enter_10pct_ns'] for s in z]
-        bars=b.barh(np.arange(4)+off,values,height=.29,color=color,label='Nivel '+str(level))
-        b.bar_label(bars,labels=[f'{v:.1f}'.replace('.',',') for v in values],fontsize=9,padding=4,color=ink)
+        bars=b.barh(np.arange(4)+off,values,height=.29,color=color,label='Level '+str(level))
+        b.bar_label(bars,labels=[f'{v:.1f}' for v in values],fontsize=9,padding=4,color=ink)
     b.set_yticks(np.arange(4),['475 · TT','534 · FF','475 · SS','326 · SS']);b.invert_yaxis()
-    b.set_xlim(0,49);b.set_title('Llegada a D · ocho ensayos',loc='left',pad=14,color=ink,fontsize=14)
-    b.set_xlabel('Entrada en la banda del 10 % (ns)',labelpad=9)
+    b.set_xlim(0,49);b.set_title('Arrival at D · eight tests',loc='left',pad=14,color=ink,fontsize=14)
+    b.set_xlabel('Time to enter the 10% band (ns)',labelpad=9)
     b.legend(loc='upper right',ncol=1,frameon=False,fontsize=10)
     for ax in (a,b):
         ax.tick_params(labelsize=10,length=0,pad=7);ax.set_axisbelow(True)
         ax.grid(True,axis='y' if ax==a else 'x',color='#dce4ee',lw=.7)
         for side in ax.spines.values():side.set_visible(False)
-    text(f,.05,.069,'Las cargas combinan SPEF, la extensión local y el primer pin. Los retardos proceden de simulaciones PSP de tres trayectos físicos.',10,gray)
-    save(f,'muestreo')
+    text(f,.05,.069,'Loads include the SPEF, local extension and first pin. Delays come from PSP simulations of three physical paths.',10,gray)
+    save(f,'sampling')
 if __name__=='__main__':
     layout();interface();signals();loading()
     print('Rendered four plates from',g['sha256'])

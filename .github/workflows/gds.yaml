@@ -2,23 +2,6 @@ name: gds
 
 on:
   push:
-    # Repackage only if an input, the mask checks or the GDS workflow changed.
-    paths:
-      - '.github/workflows/gds.yaml'
-      - 'gds/**'
-      - 'lef/**'
-      - 'src/project.v'
-      - 'info.yaml'
-      - 'docs/info.md'
-      - 'LICENSE'
-      - 'phys/masks.py'
-      - 'phys/compare.py'
-      - 'phys/metrology.py'
-      - 'phys/trace.py'
-      - 'reports/taps.csv'
-      - 'checkpoints/core.v.gz'
-      - 'checkpoints/route.def.gz'
-      - 'config/verification-requirements.txt'
   workflow_dispatch:
 
 jobs:
@@ -72,7 +55,8 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: omega-submission-masks
-          path: build/submission/*.json
+          path: build/submission/
+          if-no-files-found: error
 
   precheck:
     needs: gds
@@ -84,12 +68,48 @@ jobs:
           tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
 
   viewer:
-    # Pages is optional. The GLB, OASIS and PNG files remain available in Git.
-    if: vars.TT_DEPLOY_PAGES == 'true'
     needs: gds
     runs-on: ubuntu-26.04
     permissions:
-      pages: write      # to deploy to Pages
-      id-token: write   # to verify the deployment originates from an appropriate source
+      contents: read
+      pages: write
+      id-token: write
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ttihp27a
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: tt_submission
+          path: build/viewer-input
+      - uses: actions/download-artifact@v8
+        with:
+          name: gds_render
+          path: build/offline
+      - name: Match the offline viewer to the actual submitted streams
+        shell: bash
+        run: |
+          set -euo pipefail
+          top="$(yq '.project.top_module' info.yaml)"
+          src=build/viewer-input/tt_submission
+          cmp "gds/$top.gds" "$src/$top.gds"
+          test -s build/offline/gds_render.png
+          test "$(jq -r .PDK "$src/pdk.json")" = ihp-sg13g2
+          test "$(jq -r .commit "$src/commit_id.json")" = "$GITHUB_SHA"
+          echo "$(jq -r .input_sha256 reports/viewer.json)  $src/$top.gds" | sha256sum -c -
+          echo "$(jq -r '.inputs[1].sha256' reports/actions/tt_masks.json)  $src/$top.oas" | sha256sum -c -
+          echo "$(jq -r .sha256 reports/viewer.json)  figures/omega.html" | sha256sum -c -
+          echo "$(jq -r .tap_map_sha256 reports/viewer.json)  reports/taps.csv" | sha256sum -c -
+          cp "$src/$top.gds" "$src/$top.oas" "$src/commit_id.json" build/offline/
+          cp figures/omega.html build/offline/index.html
+          cp figures/*.glb config/omega.lyp config/omega.lyd25 reports/taps.csv build/offline/
+          (cd build/offline && sha256sum *.gds *.oas *.glb *.lyp *.lyd25 *.json *.html *.png *.csv >SHA256SUMS)
+          echo 'Download omega-offline-viewer, extract it and open index.html locally to inspect the grid and its register destinations. The bundle also includes the Tiny Tapeout render and the submitted GDSII and OASIS.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-offline-viewer
+          path: build/offline/
+          if-no-files-found: error
+      - name: Deploy the upstream Tiny Tapeout viewer when GitHub Pages is enabled
+        if: vars.TT_DEPLOY_PAGES == 'true'
+        uses: TinyTapeout/tt-gds-action/viewer@ttihp27a

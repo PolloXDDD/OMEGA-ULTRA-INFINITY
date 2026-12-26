@@ -8,7 +8,7 @@ OMEGA ULTRA INFINITY is an experimental 130 nm IHP SG13G2 macro built with the T
 
 [Download GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Offline 2D and 3D viewer](figures/omega.html) · [Full grid model](figures/grid_1000x1000.glb)
 
-![Full macro and an enlarged view of the Metal4, Via4 and Metal5 intersections](figures/plano.png)
+![Full macro and an enlarged view of the Metal4, Via4 and Metal5 intersections](figures/layout.png)
 
 ## What is in the layout
 
@@ -33,7 +33,7 @@ The [capacity test](reports/logic/bounds.json) verified a 2,000-bit witness acro
 
 The million intersections form **one electrical network**. The modeled rows settled to the same bit at each drive level. These measurements provide no evidence of independent random bits or a speedup for Circuit-SAT. Some receiver transitions exceeded the digital library limit even when the register captured the expected bit.
 
-![IHP PSP103 simulations of grid voltage and receiver response](figures/respuesta.png)
+![IHP PSP103 simulations of grid voltage and receiver response](figures/response.png)
 
 ## Verification and submission status
 
@@ -49,7 +49,7 @@ The million intersections form **one electrical network**. The modeled rows sett
 
 **Before fabrication**, confirm the shuttle, available area and final fill procedure with Tiny Tapeout. Repeat density, DRC, LVS and mixed-signal timing checks in the integrated chip. No wafer has been fabricated or measured. A successful workflow does not reserve space or submit an order.
 
-[Architecture and KLayout inspection](docs/ARQUITECTURA.md) · [Digital protocol](docs/PROTOCOLO.md) · [Validation and limitations](docs/VALIDACION.md) · [Build instructions](docs/REPRODUCIR.md) · [Tiny Tapeout submission portal](https://app.tinytapeout.com/)
+[Architecture and KLayout inspection](docs/ARCHITECTURE.md) · [Digital protocol](docs/PROTOCOL.md) · [Validation and limitations](docs/VALIDATION.md) · [Build instructions](docs/REPRODUCE.md) · [Tiny Tapeout submission portal](https://app.tinytapeout.com/)
 
 ## Quick checks
 
