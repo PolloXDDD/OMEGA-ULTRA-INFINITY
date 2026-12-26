@@ -4,9 +4,9 @@
 
 OMEGA ULTRA INFINITY is an experimental 130 nm IHP SG13G2 macro built with the Tiny Tapeout analog template. It combines a driven passive metal grid with a digital Circuit-SAT processor. All external user signals are digital.
 
-[Read the project documentation](docs/info.md) · [Design report](output/pdf/OMEGA_ULTRA_INFINITY.pdf) · [Verification results](reports/validation.json) · [File checksums](SHA256SUMS)
+[Project guide](docs/info.md) · [Tiny Tapeout datasheet](output/pdf/TT_datasheet.pdf) · [Design report](output/pdf/OMEGA_ULTRA_INFINITY.pdf) · [Verification results](reports/validation.json) · [File checksums](SHA256SUMS)
 
-[Download GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Offline 2D and 3D viewer](figures/omega.html) · [Full grid model](figures/grid_1000x1000.glb)
+[Tiny Tapeout submission ZIP](reports/actions/delivery/tt_submission.zip) · [GDSII](gds/tt_um_polloxddd_omega.gds) · [OASIS](oasis/tt_um_polloxddd_omega.oas) · [RTL](rtl/omega_core.v) · [Offline 2D and 3D viewer](figures/omega.html) · [Full grid model](figures/grid_1000x1000.glb)
 
 ![Full macro and an enlarged view of the Metal4, Via4 and Metal5 intersections](figures/layout.png)
 
@@ -46,6 +46,8 @@ The million intersections form **one electrical network**. The modeled rows sett
 | Connectivity | [Strict LVS](reports/physical/lvs.log) matched the schematic. The [extracted circuit](reports/logic/lvs_results.json) exercised all 21 banks. |
 | Independent runs | The [seven IHP artifacts](reports/actions/ihp/index.json) include the compressed OASIS LVS and the separate fill study. |
 | Density | The pre-fill macro has [nine global density violations](reports/physical/density_status.log). The [separate fill study](study/README.md) has zero density markers. Its nine added layer pairs are [excluded from individual TT submissions](reports/fill/layer_policy.json). |
+
+The [archived package](reports/actions/delivery/tt_submission.zip), [datasheet](output/pdf/TT_datasheet.pdf) and [synthesis results](reports/actions/delivery/omega-sg13g2-synthesis.zip) come from [revision b9ec028](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/commit/b9ec028d6c725d4b51d8a89623a55eaa2995db90). The [artifact index](reports/actions/delivery/index.json) records the GitHub run IDs and SHA-256 digests. Run `make verify` to compare the archived files with this checkout. For any new submission, use the successful `gds` run for the exact commit selected in Tiny Tapeout.
 
 **Before fabrication**, confirm the shuttle, available area and final fill procedure with Tiny Tapeout. Repeat density, DRC, LVS and mixed-signal timing checks in the integrated chip. No wafer has been fabricated or measured. A successful workflow does not reserve space or submit an order.
 

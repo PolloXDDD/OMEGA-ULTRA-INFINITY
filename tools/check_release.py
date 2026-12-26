@@ -323,6 +323,8 @@ def main():
     data['acquisition']=sweep_record()
     from ihp_evidence import verify
     data['ihp']=verify()
+    from delivery import verify as verify_delivery
+    data['delivery']=verify_delivery()
     if opt.record:
         DEST.write_text(json.dumps(data, indent=2)+'\n')
     else:

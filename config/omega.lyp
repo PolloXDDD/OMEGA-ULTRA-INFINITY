@@ -27,7 +27,7 @@
     <visible>true</visible>
     <transparent>true</transparent>
     <width>1</width>
-    <name>Metal5 / columnas</name>
+    <name>Metal5 / columns</name>
     <source>67/0@1</source>
   </properties>
   <properties>
@@ -37,7 +37,7 @@
     <visible>true</visible>
     <transparent>false</transparent>
     <width>1</width>
-    <name>Via4 / uniones</name>
+    <name>Via4 / joints</name>
     <source>66/0@1</source>
   </properties>
   <properties>
@@ -47,7 +47,7 @@
     <visible>true</visible>
     <transparent>false</transparent>
     <width>1</width>
-    <name>Metal4 / filas</name>
+    <name>Metal4 / rows</name>
     <source>50/0@1</source>
   </properties>
   <properties>

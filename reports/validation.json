@@ -307,5 +307,25 @@
         "latchup_checks": 5
       }
     }
+  },
+  "delivery": {
+    "commit": "b9ec028d6c725d4b51d8a89623a55eaa2995db90",
+    "submission_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330121",
+    "submission_sha256": "0157ee9f763f858060526cbc1b05510e43a8d668f0efbc5407c750ae82c551ff",
+    "layout_sha256": {
+      "gds": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+      "oas": "690dcf7cd9fb157734d61100d6d8896ebed06d33688d466d4ae50cbc7daac9f8"
+    },
+    "matched_guides": [
+      "docs/ARCHITECTURE.md",
+      "docs/PROTOCOL.md",
+      "docs/REPRODUCE.md",
+      "docs/VALIDATION.md",
+      "docs/info.md"
+    ],
+    "datasheet_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330132",
+    "processor_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330167",
+    "matching_gate_netlist": "bb43a382d0302c97f758570160a76b7e533f587b02c4c7030b05c994e3cba2e5",
+    "matching_digital_reports": 9
   }
 }

@@ -1,0 +1,32 @@
+{
+  "submission": {
+    "id": 17882512974,
+    "name": "tt_submission",
+    "workflow": "gds.yaml",
+    "run_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330121",
+    "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330121/artifacts/17882512974",
+    "commit": "b9ec028d6c725d4b51d8a89623a55eaa2995db90",
+    "size_in_bytes": 3944268,
+    "digest": "sha256:0157ee9f763f858060526cbc1b05510e43a8d668f0efbc5407c750ae82c551ff"
+  },
+  "processor": {
+    "id": 17882583619,
+    "name": "omega-sg13g2-synthesis",
+    "workflow": "processor.yaml",
+    "run_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330167",
+    "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330167/artifacts/17882583619",
+    "commit": "b9ec028d6c725d4b51d8a89623a55eaa2995db90",
+    "size_in_bytes": 733482,
+    "digest": "sha256:2237219ef1acf2bc8e6b5b42dcbc415f91752a812081ff229f115d89ae3a5349"
+  },
+  "datasheet": {
+    "id": 17882706159,
+    "name": "PDF",
+    "workflow": "docs.yaml",
+    "run_url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330132",
+    "url": "https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/51873330132/artifacts/17882706159",
+    "commit": "b9ec028d6c725d4b51d8a89623a55eaa2995db90",
+    "size_in_bytes": 36222,
+    "digest": "sha256:a38df71b70cad7ac074922a1bb56d6fcc8b246ae97c1eb8dae30544b66fc77ed"
+  }
+}

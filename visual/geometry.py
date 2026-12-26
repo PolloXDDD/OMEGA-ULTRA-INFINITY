@@ -19,7 +19,7 @@ def profiles():
     colors={}
     for mask,(name,color) in reversed(METALS.items()):
         item=ET.SubElement(layer_props,'properties')
-        label={50:'Metal4 / filas',67:'Metal5 / columnas',66:'Via4 / uniones',126:'TopMetal1 / PDN'}.get(mask,name)
+        label={50:'Metal4 / rows',67:'Metal5 / columns',66:'Via4 / joints',126:'TopMetal1 / PDN'}.get(mask,name)
         fields={'frame-color':color,'fill-color':color,'dither-pattern':'I5' if mask==67 else 'I0',
             'visible':'true','transparent':'true' if mask==67 else 'false','width':'1','name':label,
             'source':f'{mask}/0@1'}
