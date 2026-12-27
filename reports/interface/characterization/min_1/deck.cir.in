@@ -1,0 +1,40 @@
+* OMEGA ff 1.32 V -40 C. Custom extracted CMOS.
+.temp -40
+.lib @PDK_ELECTRICAL@/libs.tech/ngspice/models/cornerMOSlv.lib mos_ff
+.subckt rx1 Y A B VDD VSS
+XMPB det B VDD VDD sg13_lv_pmos w=1120n l=130n ng=1 ad=0.2128p as=0.3808p pd=1.5u ps=2.92u m=1
+XMPA det A VDD VDD sg13_lv_pmos w=1120n l=250n ng=1 ad=0.2128p as=0.3808p pd=1.5u ps=2.92u m=1
+XMNB foot B VSS VSS sg13_lv_nmos w=740n l=130n ng=1 ad=0.1406p as=0.2516p pd=1.12u ps=2.16u m=1
+XMNA det A foot VSS sg13_lv_nmos w=740n l=250n ng=1 ad=0.2516p as=0.1406p pd=2.16u ps=1.12u m=1
+XMNG gain det VSS VSS sg13_lv_nmos w=640n l=210n ng=1 ad=0.2176p as=0.1437p pd=1.96u ps=1.34u m=1
+XMPG gain det VDD VDD sg13_lv_pmos w=1000n l=210n ng=1 ad=0.34p as=0.3186p pd=2.68u ps=1.72u m=1
+XMNY Y gain VSS VSS sg13_lv_nmos w=720n l=320n ng=2 ad=0.2121p as=0.1908p pd=2.08u ps=2.14u m=1
+XMPY Y gain VDD VDD sg13_lv_pmos w=2240n l=320n ng=2 ad=0.5314p as=0.9464p pd=3.22u ps=5.05u m=1
+Cdet det VSS 1f
+Cgain gain VSS 1f
+.ends
+.subckt OMEGA_TX X A VDD VSS
+XMNA pre A VSS VSS sg13_lv_nmos w=2220n l=130n ng=3 ad=0.5365p as=0.4218p pd=4.41u ps=3.36u m=1
+XMPA pre A VDD VDD sg13_lv_pmos w=3360n l=130n ng=3 ad=0.8064p as=0.6384p pd=5.92u ps=4.5u m=1
+XMNX X pre VSS VSS sg13_lv_nmos w=5920n l=230n ng=8 ad=1.2358p as=1.1248p pd=10u ps=8.96u m=1
+XMPX X pre VDD VDD sg13_lv_pmos w=8960n l=230n ng=8 ad=1.876p as=1.7024p pd=13.43u ps=12u m=1
+Cpre pre VSS 5f
+.ends
+.options method=gear maxord=2 reltol=0.0005 abstol=1p vntol=1u chgtol=1f itl4=100
+Vdd vdd 0 1.32
+Vedge mesh 0 pulse(0 1.32 10n 1n 1n 40n 202n)
+Xrx wire mesh vdd vdd 0 rx1
+Vsense wire out 0
+Cl out 0 280f
+.tran 0.02n 102n 0 0.05n
+.control
+pre_osdi @OSDI_DIR@/psp103.osdi
+pre_osdi @OSDI_DIR@/psp103_nqs.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=12
+run
+wrdata edge.dat v(mesh) v(xrx.det) v(xrx.gain) v(out) i(Vsense) i(Vdd)
+quit
+.endc
+.end

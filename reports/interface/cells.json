@@ -1,0 +1,218 @@
+{
+  "OMEGA_RX": [
+    {
+      "name": "MPB",
+      "terminals_DGSB": [
+        "det",
+        "B",
+        "VDD",
+        "VDD"
+      ],
+      "device": "sg13_lv_pmos",
+      "w_nm": 1120,
+      "l_nm": 130,
+      "ng": 1,
+      "ad": "0.2128p",
+      "as": "0.3808p",
+      "pd": "1.5u",
+      "ps": "2.92u"
+    },
+    {
+      "name": "MPA",
+      "terminals_DGSB": [
+        "det",
+        "A",
+        "VDD",
+        "VDD"
+      ],
+      "device": "sg13_lv_pmos",
+      "w_nm": 1120,
+      "l_nm": 250,
+      "ng": 1,
+      "ad": "0.2128p",
+      "as": "0.3808p",
+      "pd": "1.5u",
+      "ps": "2.92u"
+    },
+    {
+      "name": "MNB",
+      "terminals_DGSB": [
+        "foot",
+        "B",
+        "VSS",
+        "VSS"
+      ],
+      "device": "sg13_lv_nmos",
+      "w_nm": 740,
+      "l_nm": 130,
+      "ng": 1,
+      "ad": "0.1406p",
+      "as": "0.2516p",
+      "pd": "1.12u",
+      "ps": "2.16u"
+    },
+    {
+      "name": "MNA",
+      "terminals_DGSB": [
+        "det",
+        "A",
+        "foot",
+        "VSS"
+      ],
+      "device": "sg13_lv_nmos",
+      "w_nm": 740,
+      "l_nm": 250,
+      "ng": 1,
+      "ad": "0.2516p",
+      "as": "0.1406p",
+      "pd": "2.16u",
+      "ps": "1.12u"
+    },
+    {
+      "name": "MNG",
+      "terminals_DGSB": [
+        "gain",
+        "det",
+        "VSS",
+        "VSS"
+      ],
+      "device": "sg13_lv_nmos",
+      "w_nm": 640,
+      "l_nm": 210,
+      "ng": 1,
+      "ad": "0.2176p",
+      "as": "0.1437p",
+      "pd": "1.96u",
+      "ps": "1.34u"
+    },
+    {
+      "name": "MPG",
+      "terminals_DGSB": [
+        "gain",
+        "det",
+        "VDD",
+        "VDD"
+      ],
+      "device": "sg13_lv_pmos",
+      "w_nm": 1000,
+      "l_nm": 210,
+      "ng": 1,
+      "ad": "0.34p",
+      "as": "0.3186p",
+      "pd": "2.68u",
+      "ps": "1.72u"
+    },
+    {
+      "name": "MNY",
+      "terminals_DGSB": [
+        "Y",
+        "gain",
+        "VSS",
+        "VSS"
+      ],
+      "device": "sg13_lv_nmos",
+      "w_nm": 720,
+      "l_nm": 320,
+      "ng": 2,
+      "ad": "0.2121p",
+      "as": "0.1908p",
+      "pd": "2.08u",
+      "ps": "2.14u"
+    },
+    {
+      "name": "MPY",
+      "terminals_DGSB": [
+        "Y",
+        "gain",
+        "VDD",
+        "VDD"
+      ],
+      "device": "sg13_lv_pmos",
+      "w_nm": 2240,
+      "l_nm": 320,
+      "ng": 2,
+      "ad": "0.5314p",
+      "as": "0.9464p",
+      "pd": "3.22u",
+      "ps": "5.05u"
+    }
+  ],
+  "OMEGA_TX": [
+    {
+      "name": "MNA",
+      "terminals_DGSB": [
+        "pre",
+        "A",
+        "VSS",
+        "VSS"
+      ],
+      "device": "sg13_lv_nmos",
+      "w_nm": 2220,
+      "l_nm": 130,
+      "ng": 3,
+      "ad": "0.5365p",
+      "as": "0.4218p",
+      "pd": "4.41u",
+      "ps": "3.36u"
+    },
+    {
+      "name": "MPA",
+      "terminals_DGSB": [
+        "pre",
+        "A",
+        "VDD",
+        "VDD"
+      ],
+      "device": "sg13_lv_pmos",
+      "w_nm": 3360,
+      "l_nm": 130,
+      "ng": 3,
+      "ad": "0.8064p",
+      "as": "0.6384p",
+      "pd": "5.92u",
+      "ps": "4.5u"
+    },
+    {
+      "name": "MNX",
+      "terminals_DGSB": [
+        "X",
+        "pre",
+        "VSS",
+        "VSS"
+      ],
+      "device": "sg13_lv_nmos",
+      "w_nm": 5920,
+      "l_nm": 230,
+      "ng": 8,
+      "ad": "1.2358p",
+      "as": "1.1248p",
+      "pd": "10u",
+      "ps": "8.96u"
+    },
+    {
+      "name": "MPX",
+      "terminals_DGSB": [
+        "X",
+        "pre",
+        "VDD",
+        "VDD"
+      ],
+      "device": "sg13_lv_pmos",
+      "w_nm": 8960,
+      "l_nm": 230,
+      "ng": 8,
+      "ad": "1.876p",
+      "as": "1.7024p",
+      "pd": "13.43u",
+      "ps": "12u"
+    }
+  ],
+  "extracted_sha256": "7f2d31be2bf2106be5ad48e1fcede9439c06202e9c3907d6aa58bdb471a66e20",
+  "schematic_sha256": "d4294e28d2feae123681ad01c9497ccbd5b027b19c84efcbc4976d38be615bd0",
+  "local_wire_fF": {
+    "pre": 5.0,
+    "det": 1.0,
+    "gain": 1.0
+  },
+  "method": "Geometry and junctions from KLayout LVS. Internal metal capacitances are estimates. PSP uses total W and explicit ng per device."
+}

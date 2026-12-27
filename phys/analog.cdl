@@ -1,0 +1,19 @@
+* OMEGA gated receiver and charge driver. Dimensions in SI units.
+.SUBCKT OMEGA_RX Y A B VDD VSS
+*.PININFO A:I B:I Y:O VDD:B VSS:B
+MPB det B VDD VDD sg13_lv_pmos m=1 w=1.12u l=130n ng=1
+MPA det A VDD VDD sg13_lv_pmos m=1 w=1.12u l=250n ng=1
+MNB foot B VSS VSS sg13_lv_nmos m=1 w=740n l=130n ng=1
+MNA det A foot VSS sg13_lv_nmos m=1 w=740n l=250n ng=1
+MNG gain det VSS VSS sg13_lv_nmos m=1 w=640n l=210n ng=1
+MPG gain det VDD VDD sg13_lv_pmos m=1 w=1u l=210n ng=1
+MNY Y gain VSS VSS sg13_lv_nmos m=1 w=720n l=320n ng=2
+MPY Y gain VDD VDD sg13_lv_pmos m=1 w=2.24u l=320n ng=2
+.ENDS
+.SUBCKT OMEGA_TX X A VDD VSS
+*.PININFO A:I X:O VDD:B VSS:B
+MNA pre A VSS VSS sg13_lv_nmos m=1 w=2.22u l=130n ng=3
+MPA pre A VDD VDD sg13_lv_pmos m=1 w=3.36u l=130n ng=3
+MNX X pre VSS VSS sg13_lv_nmos m=1 w=5.92u l=230n ng=8
+MPX X pre VDD VDD sg13_lv_pmos m=1 w=8.96u l=230n ng=8
+.ENDS
