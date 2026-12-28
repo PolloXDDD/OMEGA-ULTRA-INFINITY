@@ -5,10 +5,13 @@ GDS := gds/$(TOP).gds
 OAS := oasis/$(TOP).oas
 CDL := netlist/$(TOP).cdl
 .DEFAULT_GOAL := help
+.PHONY: stage6x4
+stage6x4:
+	python3 tools/release6x4.py stage
 .PHONY: help test bounds tables study-pair replay-ihp interruptions sweep restore synth pnr assemble physical rebuild audit cones sta frontend drc density antenna maximal lvs precheck electrical host plots geometry study extracted replay verify viewer report antenna-source sequence coupled review-sequence
 help:
 	@echo "make verify | test | bounds | tables | sweep | rebuild | audit | restore | cones | electrical | replay | extracted | precheck"
-	@echo "Fresh physical build: make physical. Separate checks: drc maximal antenna lvs density study"
+	@echo "Active: make stage6x4 verify audit. Official route workflow rebuilds the 6x4 signal route; use documented power ECO. Other legacy targets are for the frozen prior revision."
 test:
 	bash sim/run.sh rtl
 bounds:
@@ -46,7 +49,7 @@ physical:
 rebuild:
 	bash phys/rebuild.sh
 audit:
-	bash phys/audit.sh
+	bash tools/audit_release6x4.sh
 cones:
 	bash phys/cones.sh
 sta:
@@ -137,7 +140,7 @@ sweep: extracted
 	cmp build/extracted/acquisition.json reports/logic/acquisition.json
 
 verify:
-	python3 tools/check_release.py
+	python3 tools/release6x4.py verify
 	sha256sum --quiet -c SHA256SUMS
 
 report:

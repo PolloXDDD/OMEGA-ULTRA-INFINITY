@@ -1,0 +1,106 @@
+name: Promote reinforced 6x4 engineering release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/release6x4.py
+      - .github/workflows/promote-6x4.yaml
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: promote-6x4-main
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Retrieve the exact archived signal route
+        uses: actions/download-artifact@v8
+        with:
+          name: omega-route-checkpoint
+          repository: PolloXDDD/OMEGA-ULTRA-INFINITY
+          run-id: 52351407802
+          github-token: ${{ github.token }}
+          path: build/release_inputs
+      - name: Retrieve the exact raw 21-bank waveforms
+        uses: actions/download-artifact@v8
+        with:
+          pattern: omega-banks-*
+          merge-multiple: true
+          repository: PolloXDDD/OMEGA-ULTRA-INFINITY
+          run-id: 52361523708
+          github-token: ${{ github.token }}
+          path: build/bank_archive
+      - name: Materialize the active macro and qualify its exact evidence
+        run: |
+          set -euo pipefail
+          python -m pip install -r config/verification-requirements.txt Pillow==13.0.0
+          python tools/release6x4.py stage
+          (cd build/release_inputs && sha256sum -c route.outputs)
+          python tools/release6x4.py preserve-route --directory build/release_inputs
+          python tools/release6x4.py record
+          bash tools/audit_release6x4.sh
+          python electrical/banks.py --out build/bank_archive/results --summary
+          cmp reports/power/bank-results.json build/bank_archive/results.json
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
+          files=sorted(Path("build/bank_archive/results").glob("bank*"))
+          assert len(files)==63, len(files)
+          with ZipFile("reports/power/bank-waveforms.zip","w",ZIP_DEFLATED) as z:
+              for file in files:
+                  zi=ZipInfo(file.name, date_time=(1980,1,1,0,0,0))
+                  z.writestr(zi,file.read_bytes(),compress_type=ZIP_DEFLATED)
+          PY
+          python visual/geometry.py gds/tt_um_polloxddd_omega.gds
+          python visual/glb.py gds/tt_um_polloxddd_omega.gds
+          python visual/viewer.py
+      - name: Archive verified active candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: omega-6x4-release
+          path: |
+            gds/
+            oasis/
+            lef/
+            netlist/
+            info.yaml
+            reports/power/
+            reports/taps.csv
+            reports/geometry.json
+            reports/streams.json
+            reports/connectivity.json
+            reports/oasis/
+            figures/omega.html
+            figures/grid_1000x1000.glb
+            figures/crossings.glb
+            figures/macro.png
+            config/omega.lyp
+            config/omega.lyd25
+          if-no-files-found: error
+      - name: Commit only the verified materialized release to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          # Stage only data from the exact source archives, reference route,
+          # rechecked waveform archive and views generated from the active GDS.
+          git add gds oasis lef netlist checkpoints/route.spef.gz checkpoints/release6x4 phys/analog.cdl reports/geometry.json reports/streams.json reports/raw_gds.json reports/connectivity.json reports/oasis reports/taps.csv reports/timing reports/power reports/fill reports/electrical study/omega_fill_study.oas study/omega_power_test.oas figures/crop.json figures/crossings.png figures/receivers.png figures/excitation.png figures/macro.png figures/crossings.glb figures/grid_1000x1000.glb figures/omega.html config/omega.lyp reports/glb.json reports/renders.json reports/viewer.json
+          python tools/manifest.py
+          git add SHA256SUMS
+          sha256sum --quiet -c SHA256SUMS
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Materialize verified SG13G2 6x4 engineering candidate"
+            git push origin HEAD:main
+          fi

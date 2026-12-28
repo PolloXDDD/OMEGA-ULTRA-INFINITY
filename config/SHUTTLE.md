@@ -27,3 +27,7 @@ cmp reports/placement.json build/placement.json
 ```
 
 The source checkouts are sparse and pinned to the revisions listed in [integration.env](../config/integration.env). They are stored under `build/shuttle-sources` by default.
+
+## Current availability (December 28, 2026)
+
+The [official shuttle calendar](https://www.tinytapeout.com/chips/) lists TTIHP27a open until March 8, 2027; it uses SG13CMOS5L, not SG13G2. No next compatible TT SG13G2 shuttle is announced. Direct [IHP Open-Silicon MPW registration](https://dk.ihp-microelectronics.com/OpenSourceRequest.php) is a separate possible route (registration March 29, tape-in April 18, 2027), requiring a complete standalone chip including IO/ESD and foundry review. It is not a direct Tiny Tapeout macro submission.

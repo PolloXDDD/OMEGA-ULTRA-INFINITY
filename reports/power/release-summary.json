@@ -1,0 +1,20 @@
+{
+  "status": "engineered_candidate_only",
+  "gds_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
+  "oasis_sha256": "04f1750c6c8e3e515227323418cd8464ddec041732f64c87e1560d71b183cf79",
+  "tiles": "6x4",
+  "analog_pins": 0,
+  "intersections": 1000000,
+  "receivers": 1000,
+  "bank_captures": 2000,
+  "max_D_slew_ns": 1.5403213737968144,
+  "limit_ns": 2.5074,
+  "upper_fixture_density_markers": 0,
+  "translated_strip_minimum_M2_pct": 29.428931667229538,
+  "remaining": [
+    "compatible SG13G2 shuttle allocation",
+    "actual die fill/DRC/LVS",
+    "full reliability/EM and package qualification",
+    "silicon validation"
+  ]
+}

@@ -112,7 +112,7 @@ def main(path):
         g=Model(full,h); boxes={}
         if full:
             for m in [50,66,67]:
-                r=rectangles(top,m,1103.8,41.5)
+                r=rectangles(top,m,(info['first_center_nm'][0]-200)/1000,41.5)
                 z,t=map(float,re.search(r'z\('+METALS[m][0]+r',.*?zstart: ([0-9.]+),\s+height: ([0-9.]+)',D25.read_text()).groups())
                 z1,z2=round(z*1000),round((z+t)*1000)
                 assert len(r)==(1000000 if m==66 else 1000)

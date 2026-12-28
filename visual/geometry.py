@@ -13,7 +13,8 @@ METALS={1:('Activ','#39734a'),5:('GatPoly','#af5284'),6:('Cont','#e3e4e9'),
  29:('Via2','#b8c4ff'),30:('Metal3','#6c9fed'),49:('Via3','#bbddff'),
  50:('Metal4','#16d8c3'),66:('Via4','#ff598d'),67:('Metal5','#ffb445'),
  125:('TopVia1','#dfdaff'),126:('TopMetal1','#af96ff')}
-D25=Path(os.environ['PDK_ROOT'])/'ihp-sg13g2/libs.tech/klayout/tech/d25/sg13g2_beol.lyd25'
+D25=(Path(os.environ['PDK_ROOT'])/'ihp-sg13g2/libs.tech/klayout/tech/d25/sg13g2_beol.lyd25'
+     if 'PDK_ROOT' in os.environ else Path('config/omega.lyd25'))
 def profiles():
     layer_props=ET.Element('layer-properties')
     colors={}
@@ -31,7 +32,8 @@ def profiles():
     original=D25.read_text()
     for layer,color in colors.items():
         original=re.sub(r'(z\('+layer+r',.*color: )0x[0-9a-f]+',r'\g<1>'+color,original)
-    Path('config/omega.lyd25').write_text(original.replace('BEOL 2.5D Viewer','OMEGA - BEOL SG13G2'))
+    if D25 != Path('config/omega.lyd25'):
+        Path('config/omega.lyd25').write_text(original.replace('BEOL 2.5D Viewer','OMEGA - BEOL SG13G2'))
     return {name:(float(z),float(thick)) for name,z,thick in
             re.findall(r'z\((\w+),[^\n]+zstart: ([0-9.]+),\s+height: ([0-9.]+)',original)}
 
@@ -66,9 +68,8 @@ def raster(l,window,res,layers,out):
     Image.fromarray(np.rint(img[::-1]).astype(np.uint8)).save(out)
     return {'file':str(out),'window_nm':window,'nm_per_pixel':res,'size':[width,height],'drawn_um2':areas}
 
-def mesh_crop(l,d25,out):
+def mesh_crop(l,d25,out,window):
     # An interior 6.00 um by 5.04 um volume. The cut has no decorative geometry.
-    window=[1104300,42210,1110300,47250]
     records=[]
     for m in (50,66,67):
         r=regions(l,m,window)
@@ -88,14 +89,19 @@ def main(gds):
     l.read(str(gds))
     assert l.dbu==.001 and len(l.top_cells())==1
     d25=profiles()
+    meta=json.loads(Path('reports/geometry.json').read_text())['streams'][0]
+    x,y=meta['first_center_nm']; dx,dy=meta['pitch_x_nm'],meta['pitch_y_nm']
+    crop=[x+dx//2,y+dy//2,x+dx//2+10*dx,y+dy//2+8*dy]
+    width,height=meta['bbox_nm'][1]
+    assert meta['sha256']==hashlib.sha256(gds.read_bytes()).hexdigest()
     info=dict(input=str(gds),sha256=hashlib.sha256(gds.read_bytes()).hexdigest(),top=l.top_cell().name,
               stack='SG13G2 sg13g2_beol.lyd25',colors=METALS,
-              crop=mesh_crop(l,d25,Path('figures/crop.json')),images=[])
+              crop=mesh_crop(l,d25,Path('figures/crop.json'),crop),images=[])
     views=[
-      ('crossings',[1104300,42210,1110300,47250],3,[50,67,66]),
-      ('receivers',[1077900,41580,1109700,52920],10,[1,5,6,8,10,19,30,29,50,49,67,66]),
-      ('excitation',[1077900,32200,1116400,45150],10,[1,5,6,8,10,19,30,29,50,49,67,66]),
-      ('macro',[0,0,1724160,710640],360,[8,10,30,50,67,66,126])]
+      ('crossings',crop,3,[50,67,66]),
+      ('receivers',[x-26100,41580,x+5700,52920],10,[1,5,6,8,10,19,30,29,50,49,67,66]),
+      ('excitation',[x-45000,32200,x+12400,45150],10,[1,5,6,8,10,19,30,29,50,49,67,66]),
+      ('macro',[0,0,width,height],360,[8,10,30,50,67,66,126])]
     for name,box,res,layers in views:
         info['images'].append(raster(l,box,res,layers,Path('figures')/(name+'.png')))
     Path('reports/renders.json').write_text(json.dumps(info,indent=2)+'\n')

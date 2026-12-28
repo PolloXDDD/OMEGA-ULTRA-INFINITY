@@ -1,0 +1,204 @@
+{
+  "layout_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
+  "spef_sha256": "1335994d45eaa2ba3257dea0bd2828a360fb50119b18078d0145baea8a5f588e",
+  "method": "21 independent slow-corner PSP runs at 1.08 V, 125 C, 1 MHz. High and low test pulses. All selected receivers and FFs explicit. Common grid. Between selected routes use mutual SPEF capacitances. Outside the bank double coupling to ground. Disabled RX outputs grouped at 40 fF. Ideal rails and common clock. No process variation or package model.",
+  "archive": "One row per signal in the float32 values matrix. Time vector in seconds, float64. See wrdata in each deck for the exact signal order.",
+  "banks": 21,
+  "channels": 1000,
+  "captures": 2000,
+  "max_transition_ns": 2.5074,
+  "max_slew_ns": 1.5403213737968144,
+  "min_settled_before_clock_ns": 954.223301191345,
+  "max_all_opposing_fF": 240.87840491999998,
+  "per_bank": [
+    {
+      "bank": 0,
+      "captures": 96,
+      "driver_pairs": 67,
+      "max_slew_ns": 1.0466190108893443,
+      "min_settled_before_clock_ns": 955.0411813412557,
+      "deck_sha256": "9e1d1adb5b4129bcc443c0a945aad19e2cd3bc63860e26494af1a8998d2d1408",
+      "trace_sha256": "9851278417e940ef8a9bd7545b6282d2021e83564f5df63853c6393a5a98056c"
+    },
+    {
+      "bank": 1,
+      "captures": 96,
+      "driver_pairs": 90,
+      "max_slew_ns": 0.6553138350921017,
+      "min_settled_before_clock_ns": 955.7032323748372,
+      "deck_sha256": "641bc2710c294834214c4b9608181efcf6ae7d7242d9696cc7d49d56bc497011",
+      "trace_sha256": "f8d7e9e0b6f511b6159b90e5c94562d6bb6da444b599283d31031e321cbf1490"
+    },
+    {
+      "bank": 2,
+      "captures": 96,
+      "driver_pairs": 74,
+      "max_slew_ns": 0.69735903552737,
+      "min_settled_before_clock_ns": 955.6985472457345,
+      "deck_sha256": "0486df86e37bdac9bba607f2aac3edff84ba9c718a42419367c9ee1f2faa9b09",
+      "trace_sha256": "a8d8cba3f891eef968b3f8e2efa93e65fa42a60381d468be3f4435117242840b"
+    },
+    {
+      "bank": 3,
+      "captures": 96,
+      "driver_pairs": 66,
+      "max_slew_ns": 0.8285211909530972,
+      "min_settled_before_clock_ns": 955.3939857032174,
+      "deck_sha256": "1183ee9d220271f0e6aa68702b5414114fc06da7072ff651aa8fa3cae9a6ead8",
+      "trace_sha256": "2f64e3382fa59559ffc45b37daec8af7e915870f2e48adf185ca4f30140c6abc"
+    },
+    {
+      "bank": 4,
+      "captures": 96,
+      "driver_pairs": 76,
+      "max_slew_ns": 1.2064228602641833,
+      "min_settled_before_clock_ns": 954.8196393732442,
+      "deck_sha256": "b9b203abeaffc529e82ba73cca53c45e730e4391679b59b96980d585572080a7",
+      "trace_sha256": "7c35e2b2c0489f136f3d9800fb5c1b7193711f5fa2f1cdc11807d17218d9f75e"
+    },
+    {
+      "bank": 5,
+      "captures": 96,
+      "driver_pairs": 61,
+      "max_slew_ns": 1.3696322874836824,
+      "min_settled_before_clock_ns": 954.6505862091708,
+      "deck_sha256": "21500361901986d2be1551a8eb076b92ccae792fbeccc19b61d6504424a07392",
+      "trace_sha256": "5f15e9800f1aba0ed4c328eb3d8f1474bac67ad70d3c0ac7e632281d2dd7cd21"
+    },
+    {
+      "bank": 6,
+      "captures": 96,
+      "driver_pairs": 74,
+      "max_slew_ns": 1.0935724535345344,
+      "min_settled_before_clock_ns": 955.0130821332896,
+      "deck_sha256": "6c88c23d868f99a267abf8cfbac4fcb742d37ee4fc19474fa470c2999b28c3f4",
+      "trace_sha256": "835d23a7564597cfaeac6b2798f9f6356782ca88f308d4534a91cd05bd4b0882"
+    },
+    {
+      "bank": 7,
+      "captures": 96,
+      "driver_pairs": 53,
+      "max_slew_ns": 1.4576778676250797,
+      "min_settled_before_clock_ns": 954.2993240686483,
+      "deck_sha256": "894c86467142ea70dd550ba0ad38d18e1115b8d6313416c1926b0da4bc6d59d2",
+      "trace_sha256": "6ececd02665065d91ba11d9a00506067cb06f33bb7237cdfc029def63277c84c"
+    },
+    {
+      "bank": 8,
+      "captures": 96,
+      "driver_pairs": 63,
+      "max_slew_ns": 0.47014510067151605,
+      "min_settled_before_clock_ns": 956.0882802853112,
+      "deck_sha256": "a4cada8dd598b2a2577c05b994abaa183f2ba4c500dba7549e530bf06c74576a",
+      "trace_sha256": "49414680c6ab1c5d93d6f83e5776a316665aac6ba786abd5d2bd038f80239461"
+    },
+    {
+      "bank": 9,
+      "captures": 96,
+      "driver_pairs": 57,
+      "max_slew_ns": 1.5403213737968144,
+      "min_settled_before_clock_ns": 954.223301191345,
+      "deck_sha256": "5ebf7d0cb582084e4ee578a1428b46805c55df3f4d7bc53a388845392b277375",
+      "trace_sha256": "7adc0d85471cb56ca874de6ce8442d5fe76505bf3f7dadde3ea6d83449d2c15e"
+    },
+    {
+      "bank": 10,
+      "captures": 96,
+      "driver_pairs": 59,
+      "max_slew_ns": 0.8490991297508117,
+      "min_settled_before_clock_ns": 955.2996072609594,
+      "deck_sha256": "97af20123858045b0665b05afe77f5753890834550b37a99746cca0d4bab7e5c",
+      "trace_sha256": "daf1b80b0f4fab012593b8641109be0a026f07570bb1c80e0aaddb502b01dfb7"
+    },
+    {
+      "bank": 11,
+      "captures": 96,
+      "driver_pairs": 54,
+      "max_slew_ns": 0.6614078063507804,
+      "min_settled_before_clock_ns": 955.736589367506,
+      "deck_sha256": "d65414306d2f25123c1350eb37b37eb61b2b296f6d35d71a32823836424cdf9e",
+      "trace_sha256": "c53d49293167baf8e4f9f425bfeedc21f0a22c457b65df0b06c6fbc862d80979"
+    },
+    {
+      "bank": 12,
+      "captures": 96,
+      "driver_pairs": 62,
+      "max_slew_ns": 1.0181856326091747,
+      "min_settled_before_clock_ns": 955.1005689567819,
+      "deck_sha256": "1b05d75b7d5c9fcd80ea2cd82aeca2ba7635dbda56692aed812533ba737d7c85",
+      "trace_sha256": "d1ebe33308fd8c10e043464e7caeb9d0d055ee90fbc6990efd0b1da62fe3429d"
+    },
+    {
+      "bank": 13,
+      "captures": 96,
+      "driver_pairs": 62,
+      "max_slew_ns": 1.2358529811099288,
+      "min_settled_before_clock_ns": 954.850566707004,
+      "deck_sha256": "e9e4a9e2ad8074ec22cee855d79345c32c3833e8ba4ff45f92c41f95860285b2",
+      "trace_sha256": "092ed4f1ca75e683019d44245daeacd532e6e00a29565342b908ada4c7592d05"
+    },
+    {
+      "bank": 14,
+      "captures": 96,
+      "driver_pairs": 48,
+      "max_slew_ns": 0.40634965481604013,
+      "min_settled_before_clock_ns": 956.1362206677804,
+      "deck_sha256": "be2dec45b67f6c5712fa67db0e0fb62e7fb2f3d43249d90f4ccb105bda1af6d1",
+      "trace_sha256": "2f748921b94ebf471636132e51da705f952a83852bbab71f9552ae6af2349545"
+    },
+    {
+      "bank": 15,
+      "captures": 96,
+      "driver_pairs": 45,
+      "max_slew_ns": 1.351290080727722,
+      "min_settled_before_clock_ns": 954.4819029001274,
+      "deck_sha256": "548021e05b4961d46cd6bb93b345dcbf0729d4beaeb87b1c33b3132676254ae7",
+      "trace_sha256": "b3fd69eb4325bfa381e32def2120a3fb8a188679305d6cd90c75734d8dedf5ec"
+    },
+    {
+      "bank": 16,
+      "captures": 96,
+      "driver_pairs": 57,
+      "max_slew_ns": 1.483840826510459,
+      "min_settled_before_clock_ns": 954.3260527185375,
+      "deck_sha256": "711ca8e1e5277113be884ea4ad8846e4f6fc00138fd634188caf01df6aebeb65",
+      "trace_sha256": "22ed3daac294e76c779b1054270038cd6a3e2f5a1c14bb01663a326326260c44"
+    },
+    {
+      "bank": 17,
+      "captures": 96,
+      "driver_pairs": 62,
+      "max_slew_ns": 1.001381048441317,
+      "min_settled_before_clock_ns": 955.1174850931193,
+      "deck_sha256": "38fa296acad6b9613a659eb0a137d3e9c4eec7d0b6cb80bb31cc897b4e4cce43",
+      "trace_sha256": "7757d0cc7118d7c414a16ab180afc4bd08e8d3385bb45afc1c3df87b0a1c5219"
+    },
+    {
+      "bank": 18,
+      "captures": 96,
+      "driver_pairs": 61,
+      "max_slew_ns": 0.620224590805492,
+      "min_settled_before_clock_ns": 955.8535179784567,
+      "deck_sha256": "febcd06f0c458d0fcd194ee765063846bc72fd71fde3fbbfb31401dc2742c44c",
+      "trace_sha256": "9f9254c8a07e83c47c65f15cee9480da7b8ec76b350e74f7689e80345bd59896"
+    },
+    {
+      "bank": 19,
+      "captures": 96,
+      "driver_pairs": 60,
+      "max_slew_ns": 0.4199563072613728,
+      "min_settled_before_clock_ns": 956.1543822830963,
+      "deck_sha256": "761d67091b04681fdfe5a6092a74cc4aec866c8e3e64f9319c9584ffe1671b04",
+      "trace_sha256": "b8e29cbf79a8cfb6107e77a55d080fc25b9782debf28165aeb7957381fd2a57b"
+    },
+    {
+      "bank": 20,
+      "captures": 80,
+      "driver_pairs": 60,
+      "max_slew_ns": 1.0196879626219015,
+      "min_settled_before_clock_ns": 955.0690234171516,
+      "deck_sha256": "65c676c8a24ff0fd28771499f3709b80ee6cc0184d4eed936fb10a024ec2ea8c",
+      "trace_sha256": "96f79b493258d72361153a57e35736e0c2e333364d1652141fa04adc1c65ac9a"
+    }
+  ]
+}

@@ -19,11 +19,12 @@ def main():
     assert digest(p)==meta['sha256']==renders['sha256']==edges['sha256']
     assert edges['verified_distinct_sampling_flops']==len(taps)==1000
     top,=gdstk.read_gds(p).top_level()
-    rows=rectangles(top,50,1103.8,41.5)
+    xmin=(meta['first_center_nm'][0]-200)/1000
+    rows=rectangles(top,50,xmin,41.5)
     rows=rows[rows[:,1].argsort()]
-    cols=rectangles(top,67,1103.8,41.5)
+    cols=rectangles(top,67,xmin,41.5)
     cols=cols[cols[:,0].argsort()]
-    cuts=rectangles(top,66,1103.8,41.5)
+    cuts=rectangles(top,66,xmin,41.5)
     n=meta['via_width_nm']
     assert len(cuts)==1000000 and np.all(cuts[:,2:]-cuts[:,:2]==n)
     cx=(cols[:,0]+cols[:,2])//2

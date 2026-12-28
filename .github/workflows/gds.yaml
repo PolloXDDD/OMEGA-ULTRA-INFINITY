@@ -6,12 +6,30 @@ on:
 
 jobs:
   gds:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Stage the exact 6x4 reinforced masks
+        run: python3 tools/release6x4.py stage
+      - name: Retrieve the preserved reference route during migration
+        if: hashFiles('checkpoints/release6x4/pre-eco-route.def.gz') == ''
+        uses: actions/download-artifact@v8
+        with:
+          name: omega-route-checkpoint
+          repository: PolloXDDD/OMEGA-ULTRA-INFINITY
+          run-id: 52351407802
+          github-token: ${{ github.token }}
+          path: build/release_inputs
+      - name: Preserve the verified signal reference
+        if: hashFiles('checkpoints/release6x4/pre-eco-route.def.gz') == ''
+        run: python3 tools/release6x4.py preserve-route --directory build/release_inputs
 
       - name: Read top module name
         id: top_module
@@ -43,19 +61,29 @@ jobs:
           cmp "gds/$top.gds" "tt_submission/$top.gds"
           cmp "lef/$top.lef" "tt_submission/$top.lef"
           cmp src/project.v "tt_submission/$top.v"
-          python phys/metrology.py "tt_submission/$top.gds" "tt_submission/$top.oas" --output build/submission/geometry.json
+          python experiments/interface/metrology.py "tt_submission/$top.gds" "tt_submission/$top.oas" --output build/submission/geometry.json
           python phys/masks.py "gds/$top.gds" "tt_submission/$top.oas" build/submission/masks.json
-          gzip -dc checkpoints/core.v.gz > build/core.v
-          gzip -dc checkpoints/route.def.gz > build/route.def
+          python tools/release6x4.py restore-route --directory build/submission/reference
           for ext in gds oas; do
-            python phys/trace.py "tt_submission/$top.$ext" "build/submission/$ext"
+            python experiments/drive/physical/trace.py "tt_submission/$top.$ext" "build/submission/$ext" --net-dir build/submission/reference
             cmp reports/taps.csv "build/submission/$ext/taps.csv"
           done
+          python tools/release6x4.py verify
+          python -m pip install Pillow==13.0.0
+          python visual/geometry.py "gds/$top.gds"
+          python visual/glb.py "gds/$top.gds"
+          python visual/viewer.py
+          mkdir -p build/submission/active-view
+          cp figures/omega.html figures/*.glb figures/macro.png config/omega.lyp config/omega.lyd25 reports/taps.csv reports/viewer.json reports/glb.json build/submission/active-view/
           echo 'Checked 1,000,000 unique physical V4 joints in each submitted stream, the masks at 0 nm tolerance, rail isolation and all 1,000 routes to the intended sampling registers.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-submission-masks
-          path: build/submission/
+          path: |
+            build/submission/*.json
+            build/submission/gds/
+            build/submission/oas/
+            build/submission/active-view/
           if-no-files-found: error
 
   precheck:
@@ -86,25 +114,31 @@ jobs:
         with:
           name: gds_render
           path: build/offline
+      - uses: actions/download-artifact@v8
+        with:
+          name: omega-submission-masks
+          path: build/verified-view
       - name: Match the offline viewer to the actual submitted streams
         shell: bash
         run: |
           set -euo pipefail
+          python3 tools/release6x4.py stage
           top="$(yq '.project.top_module' info.yaml)"
           src=build/viewer-input/tt_submission
           cmp "gds/$top.gds" "$src/$top.gds"
           test -s build/offline/gds_render.png
           test "$(jq -r .PDK "$src/pdk.json")" = ihp-sg13g2
           test "$(jq -r .commit "$src/commit_id.json")" = "$GITHUB_SHA"
-          echo "$(jq -r .input_sha256 reports/viewer.json)  $src/$top.gds" | sha256sum -c -
-          echo "$(jq -r '.inputs[1].sha256' reports/actions/tt_masks.json)  $src/$top.oas" | sha256sum -c -
-          echo "$(jq -r .sha256 reports/viewer.json)  figures/omega.html" | sha256sum -c -
-          echo "$(jq -r .tap_map_sha256 reports/viewer.json)  reports/taps.csv" | sha256sum -c -
+          view=$(find build/verified-view -type f -name viewer.json -printf '%h\n' | head -1)
+          test -n "$view"
+          echo "$(jq -r .input_sha256 "$view/viewer.json")  $src/$top.gds" | sha256sum -c -
+          echo "$(jq -r .sha256 "$view/viewer.json")  $view/omega.html" | sha256sum -c -
+          echo "$(jq -r .tap_map_sha256 "$view/viewer.json")  $view/taps.csv" | sha256sum -c -
           cp "$src/$top.gds" "$src/$top.oas" "$src/commit_id.json" build/offline/
-          cp figures/omega.html build/offline/index.html
-          cp figures/*.glb config/omega.lyp config/omega.lyd25 reports/taps.csv build/offline/
+          cp "$view/omega.html" build/offline/index.html
+          cp "$view"/*.glb "$view"/*.lyp "$view"/*.lyd25 "$view/taps.csv" build/offline/
           (cd build/offline && sha256sum *.gds *.oas *.glb *.lyp *.lyd25 *.json *.html *.png *.csv >SHA256SUMS)
-          echo 'Download omega-offline-viewer, extract it and open index.html locally to inspect the grid and its register destinations. The bundle also includes the Tiny Tapeout render and the submitted GDSII and OASIS.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The viewer and physical files identify the actual reinforced SG13G2 submission.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-offline-viewer

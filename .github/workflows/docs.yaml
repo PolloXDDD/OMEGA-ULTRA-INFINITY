@@ -13,6 +13,8 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Stage the exact 6x4 candidate
+        run: python3 tools/release6x4.py stage
       - name: Build docs
         uses: TinyTapeout/tt-gds-action/docs@ttihp27a
         with:

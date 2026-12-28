@@ -5,6 +5,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path('figures/omega.html').resolve()
 records=list(csv.DictReader(open('reports/taps.csv')))
+geometry=json.loads(Path('reports/geometry.json').read_text())['streams'][0]
+first_x=geometry['first_center_nm'][0]/1000
+pitch_x=geometry['pitch_x_nm']/1000
 sha=hashlib.sha256(next(Path('gds').glob('*.gds')).read_bytes()).hexdigest()
 work=Path('build/screens')
 work.mkdir(parents=True,exist_ok=True)
@@ -33,7 +36,7 @@ with sync_playwright() as api:
             assert page.locator('#ff').inner_text()==records[r]['ff']
             assert page.locator('#bank').inner_text()=='Bank '+records[r]['bank']
             y=float(records[r]['M4_y_nm'])/1000
-            expect=f'{1104+.6*c:.3f} µm  ×  {y:.3f} µm'
+            expect=f'{first_x+pitch_x*c:.3f} µm  ×  {y:.3f} µm'
             assert page.locator('#coord').text_content()==expect
         page.locator('#scene').press('ArrowUp')
         page.wait_for_function('document.querySelector("#variable").textContent==="x[501]"')

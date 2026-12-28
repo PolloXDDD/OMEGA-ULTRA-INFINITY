@@ -6,7 +6,7 @@ project:
   description: "SG13G2 passive 1000 x 1000 metal grid, sampled CMOS front end and bounded Circuit-SAT experiment"
   language: "Analog"
   clock_hz: 1000000
-  tiles: "8x4"
+  tiles: "6x4"
   analog_pins: 0
   top_module: "tt_um_polloxddd_omega"
   source_files:
