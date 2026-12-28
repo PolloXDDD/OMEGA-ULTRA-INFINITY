@@ -25,3 +25,14 @@ export OMEGA_MODELS=build/interface/cells.json
 python3 electrical/frontend.py build/interface/lvs.extracted.cir
 python3 electrical/characterize.py
 ```
+## Receiver distribution experiment
+
+A second [test layout](../../reports/interface/power/powered.gds) connects two TopMetal1 supply straps to the same receiver array. The [connectivity audit](../../reports/interface/power/connectivity.json) probes 511 complete stacks of Via1 through Via4 and 298 TopVia1 contacts. All 1,000 receiver paths retain their original mapping. The upper conductors are private power distribution and remain isolated from the grid.
+
+The added two-cut landing rectangles measure 750 × 200 nm on Metal2, Metal3 and Metal4. Their 0.150 µm² area exceeds the 0.144 µm² minimum. Both [DRC](../../reports/interface/power/drc.lyrdb) and [extended DRC](../../reports/interface/power/maximal.lyrdb) report zero markers. The [LVS comparison](../../reports/interface/power/lvs.log) uses the same standalone schematic. Repeat the checks after the review script regenerates the layout.
+
+```bash
+for kind in drc maximal lvs; do
+    bash phys/check.sh "$kind" build/pg/powered.gds "build/interface/power/$kind" build/frontend.cdl
+done
+```

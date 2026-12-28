@@ -18,3 +18,22 @@ export OMEGA_MODELS="$temp/cells.json"
 python3 electrical/frontend.py "$out/lvs.extracted.cir"
 cmp "$temp/cells.json" "$out/cells.json"
 OMEGA_MODELS="$out/cells.json" python3 electrical/characterize.py --review
+python3 experiments/interface/power_fixture.py
+cmp build/pg/powered.gds "$out/power/powered.gds"
+python3 "$src/trace.py" build/pg/powered.gds "$temp/power" --standalone
+cmp "$temp/power/taps.csv" "$out/taps.csv"
+cmp "$temp/power/connectivity.json" "$out/power/connectivity.json"
+for deck in drc maximal; do python3 phys/markers.py "$out/power/$deck.lyrdb"; done
+grep -F 'Netlists match.' "$out/power/lvs.log"
+sha256sum --quiet -c "$out/power/inputs.sha256"
+
+OMEGA_MODELS="$temp/power/cells.json" python3 electrical/frontend.py "$out/power/lvs.extracted.cir"
+python3 - "$temp/cells.json" "$temp/power/cells.json" <<'PY'
+import json,sys
+from pathlib import Path
+original,reinforced=[json.loads(Path(f).read_text()) for f in sys.argv[1:]]
+for dataset in (original,reinforced):
+    dataset.pop('extracted_sha256')
+assert original==reinforced
+print('Matched all merged MOS devices and junctions with and without the two additional supply straps.')
+PY

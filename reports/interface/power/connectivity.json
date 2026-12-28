@@ -1,0 +1,35 @@
+{
+  "input": "build/pg/powered.gds",
+  "sha256": "bd12e4f7106002b828b31ae20b4a57425db13447815a4b52c3fcec839d70d3cc",
+  "extractor": "KLayout 0.30.14 LayoutToNetlist, polygons only",
+  "probes": 18103,
+  "root": "OMEGA_FRONTEND",
+  "front_end_only": true,
+  "distinct_PD_and_grid": true,
+  "external_pin_count": 0,
+  "straps": 0,
+  "mesh_on_external_pin": null,
+  "grounded_M2_fingers": 196,
+  "components_local_ids": {
+    "mesh": "OMEGA_FRONTEND:$I1",
+    "VDPWR": "OMEGA_FRONTEND:$2",
+    "VGND": "OMEGA_FRONTEND:$1"
+  },
+  "exciter_count": 1,
+  "pickup_stacks": 16,
+  "connected_feed_vias": 16,
+  "unique_row_receiver_paths": 1000,
+  "distinct_Y": 1000,
+  "connected_gate_crossings": 2000,
+  "bank_nets": 21,
+  "local_select_buffers": 126,
+  "protected_taps": 1000,
+  "verified_distinct_sampling_flops": 0,
+  "paths_with_buffers": 0,
+  "max_buffers": 0,
+  "receiver_supply_stacks": {
+    "VDPWR": 256,
+    "VGND": 255
+  },
+  "receiver_top_vias": 298
+}
