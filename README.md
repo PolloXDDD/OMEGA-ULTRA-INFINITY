@@ -2,7 +2,7 @@
 
 # OMEGA ULTRA INFINITY
 
-> **6 × 4 development.** The [new physical front end](experiments/interface/README.md) passed standalone DRC and LVS with all 1,000,000 intersections present. Follow the [6 × 4 physical build](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/route.yaml) and [placement and density reference](experiments/assembly/README.md). The integrated layout and measurements below describe the previous revision.
+> **6 × 4 routing complete.** The [first complete 6 × 4 physical build](reports/routing/README.md) contains the full grid, routed core, transistor schematic and all 1,000 destinations. [OpenROAD and the independent assembly checks passed](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/52193307421). Electrical and density review continues. The submission files and results below still describe the previous revision.
 >
 > **Submission hold.** The [official SG13G2 reference placer](config/SHUTTLE.md) rejected the 8 × 4 layout below. The 6 × 4 outline passed the empty-site test. The 27a shuttle uses a different process.
 

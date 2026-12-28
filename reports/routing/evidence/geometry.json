@@ -1,0 +1,267 @@
+{
+  "reader": "gdstk 1.0.3",
+  "streams": [
+    {
+      "path": "gds/tt_um_polloxddd_omega.gds",
+      "sha256": "5073d4c7b6c617104a3ecdd95e0d52e9169ae45193b94edce25704caca657da6",
+      "root": "tt_um_polloxddd_omega",
+      "bbox_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          1289280,
+          710640
+        ]
+      ],
+      "cell_count": 76,
+      "rows_M4": 1000,
+      "columns_M5": 1000,
+      "joints_V4": 1000000,
+      "unique_pairs": 1000000,
+      "injection_V4": 16,
+      "exciter": {
+        "M4_bus_nm": [
+          764510,
+          34660,
+          811600,
+          37080
+        ],
+        "V1_V2_V3_centers_nm": [
+          [
+            764670,
+            34835
+          ],
+          [
+            764670,
+            36440
+          ],
+          [
+            764670,
+            36930
+          ],
+          [
+            765280,
+            35215
+          ],
+          [
+            765890,
+            34835
+          ],
+          [
+            765890,
+            36440
+          ],
+          [
+            765890,
+            36930
+          ],
+          [
+            766500,
+            35215
+          ],
+          [
+            767110,
+            34835
+          ],
+          [
+            767110,
+            36440
+          ],
+          [
+            767110,
+            36930
+          ],
+          [
+            767720,
+            35215
+          ],
+          [
+            768330,
+            34835
+          ],
+          [
+            768330,
+            35720
+          ],
+          [
+            768330,
+            36440
+          ],
+          [
+            768330,
+            36930
+          ]
+        ],
+        "M5_stub_width_nm": 240,
+        "feed_y_nm": 35870
+      },
+      "grid_hash_sorted_nm": "c7009a4a7dc0bad65fb8268126e7ec0843d6228a33ddb1c9c74b6ad496d1d70c",
+      "first_center_nm": [
+        804240,
+        41895
+      ],
+      "last_center_nm": [
+        1283760,
+        671265
+      ],
+      "layer": [
+        50,
+        66,
+        67
+      ],
+      "datatype": 0,
+      "pitch_x_nm": 480,
+      "pitch_y_nm": 630,
+      "row_width_nm": 260,
+      "column_width_nm": 240,
+      "row_span_nm": 479840,
+      "column_span_nm": 629670,
+      "spaces_nm": {
+        "M4": 370,
+        "M5": 240,
+        "V4x": 290,
+        "V4y": 440
+      },
+      "via_width_nm": 190,
+      "via_enclosure_nm": {
+        "M4": 35,
+        "M5": 25
+      },
+      "missing": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "oasis/tt_um_polloxddd_omega.oas",
+      "sha256": "f8209f81795741e14fbedcc33add621baf88de3807be2998c62492e6f02b07b1",
+      "root": "tt_um_polloxddd_omega",
+      "bbox_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          1289280,
+          710640
+        ]
+      ],
+      "cell_count": 76,
+      "rows_M4": 1000,
+      "columns_M5": 1000,
+      "joints_V4": 1000000,
+      "unique_pairs": 1000000,
+      "injection_V4": 16,
+      "exciter": {
+        "M4_bus_nm": [
+          764510,
+          34660,
+          811600,
+          37080
+        ],
+        "V1_V2_V3_centers_nm": [
+          [
+            764670,
+            34835
+          ],
+          [
+            764670,
+            36440
+          ],
+          [
+            764670,
+            36930
+          ],
+          [
+            765280,
+            35215
+          ],
+          [
+            765890,
+            34835
+          ],
+          [
+            765890,
+            36440
+          ],
+          [
+            765890,
+            36930
+          ],
+          [
+            766500,
+            35215
+          ],
+          [
+            767110,
+            34835
+          ],
+          [
+            767110,
+            36440
+          ],
+          [
+            767110,
+            36930
+          ],
+          [
+            767720,
+            35215
+          ],
+          [
+            768330,
+            34835
+          ],
+          [
+            768330,
+            35720
+          ],
+          [
+            768330,
+            36440
+          ],
+          [
+            768330,
+            36930
+          ]
+        ],
+        "M5_stub_width_nm": 240,
+        "feed_y_nm": 35870
+      },
+      "grid_hash_sorted_nm": "c7009a4a7dc0bad65fb8268126e7ec0843d6228a33ddb1c9c74b6ad496d1d70c",
+      "first_center_nm": [
+        804240,
+        41895
+      ],
+      "last_center_nm": [
+        1283760,
+        671265
+      ],
+      "layer": [
+        50,
+        66,
+        67
+      ],
+      "datatype": 0,
+      "pitch_x_nm": 480,
+      "pitch_y_nm": 630,
+      "row_width_nm": 260,
+      "column_width_nm": 240,
+      "row_span_nm": 479840,
+      "column_span_nm": 629670,
+      "spaces_nm": {
+        "M4": 370,
+        "M5": 240,
+        "V4x": 290,
+        "V4y": 440
+      },
+      "via_width_nm": 190,
+      "via_enclosure_nm": {
+        "M4": 35,
+        "M5": 25
+      },
+      "missing": 0,
+      "duplicate": 0
+    }
+  ]
+}
