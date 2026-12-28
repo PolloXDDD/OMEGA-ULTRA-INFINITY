@@ -1,0 +1,124 @@
+name: SG13G2 physical build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - checkpoints/cts.odb.gz
+      - .github/workflows/route.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    container: ubuntu:22.04
+    timeout-minutes: 300
+    steps:
+      - name: Install the pinned OpenROAD binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -q
+          apt-get install -y --no-install-recommends ca-certificates git curl gzip
+          curl -fsSL --retry 4 -o /tmp/openroad.deb https://github.com/Precision-Innovations/OpenROAD/releases/download/2024-12-14/openroad_2.0-17598-ga008522d8_amd64-ubuntu-22.04.deb
+          echo '40ed178396b0276a5d5dfbbe695c9de9aac9088157a6655be02b39a0cef07207  /tmp/openroad.deb' | sha256sum -c -
+          apt-get install -y --no-install-recommends /tmp/openroad.deb
+          LD_LIBRARY_PATH=/opt/or-tools/lib openroad -version
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+          path: pdk
+          sparse-checkout: |
+            ihp-sg13g2/libs.ref/sg13g2_stdcell
+            ihp-sg13g2/libs.tech/librelane/openrcx
+      - name: Global routing, detailed routing, filler cells and SPEF extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          export LD_LIBRARY_PATH=/opt/or-tools/lib
+          export PDK_ROOT="$PWD/pdk" THREADS=4
+          gzip -dc checkpoints/cts.odb.gz >build/cts.odb
+          cp experiments/interface/pnr.tcl phys/pnr.tcl
+          sha256sum build/cts.odb phys/pnr.tcl config/core.sdc >build/route.inputs
+          bash phys/run_pnr.sh route extract
+          grep 'Number of violations =' build/route.log | tail -1 | grep -F 'violations = 0.'
+          test ! -s build/drt.rpt
+          for file in route.def route.v route.odb route.spef core.guide antennas.rpt; do
+            test -s "build/$file"
+          done
+          (cd build && sha256sum route.def route.v route.odb route.spef core.guide antennas.rpt >route.outputs)
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: omega-route-checkpoint
+          compression-level: 6
+          path: |
+            build/route.*
+            build/core.guide
+            build/extract.log
+            build/antennas.rpt
+            build/drt.rpt
+
+  assemble:
+    needs: route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+          path: pdk
+          sparse-checkout: |
+            ihp-sg13g2/libs.ref/sg13g2_stdcell
+            ihp-sg13g2/libs.tech/klayout/tech
+      - uses: actions/checkout@v7
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
+          path: tt
+          sparse-checkout: tech/ihp-sg13g2/def
+      - uses: actions/download-artifact@v8
+        with:
+          name: omega-route-checkpoint
+          path: build
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Assemble the physical mesh and audit the routed endpoints
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r config/verification-requirements.txt
+          export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt" PYTHONPATH="$PWD/phys"
+          (cd build && sha256sum -c route.outputs)
+          gzip -dc checkpoints/core.v.gz >build/core.v
+          mkdir -p build/evidence
+          src=experiments/interface
+          top=tt_um_polloxddd_omega
+          python3 "$src/assemble.py"
+          python3 "$src/netlist.py" build/route.def "netlist/$top.cdl"
+          python3 phys/raw_gds.py "gds/$top.gds" >build/evidence/raw_gds.json
+          python3 "$src/metrology.py" "gds/$top.gds" "oasis/$top.oas" --output build/evidence/geometry.json
+          python3 phys/compare.py "gds/$top.gds" "oasis/$top.oas" build/evidence/streams.json
+          python3 "$src/trace.py" "gds/$top.gds" build/evidence/gds
+          python3 "$src/trace.py" "oasis/$top.oas" build/evidence/oas
+          cmp build/evidence/gds/taps.csv build/evidence/oas/taps.csv
+          sha256sum "gds/$top.gds" "oasis/$top.oas" "lef/$top.lef" "netlist/$top.cdl" >build/evidence/streams.sha256
+          cat build/evidence/streams.sha256 >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-physical-build
+          if-no-files-found: error
+          path: |
+            gds/*.gds
+            oasis/*.oas
+            lef/*.lef
+            netlist/*.cdl
+            build/evidence/

@@ -70,6 +70,27 @@ def extract(path,standalone,outdir,net_dir=Path('build')):
         x=812880+j*2400
         for y in [42120,44000,670680]:
             check(probe(10,x,y)==vss,'screen open or shorted')
+    # The two added post-assembly straps must contact only the intended
+    # supply. Probe every cut stack and every TopVia1 from the stream itself.
+    added={};tv_count=0
+    if not standalone or layout.cell('OMEGA_RECEIVER_POWER') is not None:
+        for name,rail,parity,locations,center in (
+                ('VDPWR',vdd,1,[762620,763030,764250,764660],763580),
+                ('VGND',vss,0,[766480,766890,767300],768740)):
+            count=0
+            for r in range(parity,170,2):
+                if r%8==5:continue
+                y=34020+3780*r
+                for x in locations:
+                    for mask in (8,19,10,29,30,49,50,66,67):
+                        check(probe(mask,x,y)==rail,'receiver power stack')
+                    count+=1
+                for x in (center-420,center+420):
+                    for mask in (67,125,126):
+                        check(probe(mask,x,y)==rail,'receiver top via')
+                    tv_count+=1
+            added[name]=count
+        check(added=={'VDPWR':256,'VGND':255} and tv_count==298,'receiver power taps')
     pickups=[]
     for mask in (19,29,49):
         centers=set()
@@ -137,7 +158,7 @@ def extract(path,standalone,outdir,net_dir=Path('build')):
             b=sh.bbox()
             check(get(126,b.center()) in (vss,vdd),'disconnected power strap')
             power_shapes+=1
-        check(power_shapes==30,'power straps')
+        check(power_shapes==32,'power straps')
         deftext=(net_dir/'route.def').read_text().split('END COMPONENTS')[0]
         ffmap={}
         for n,c,x,y,rot in re.findall(r'^\s*- (\S+) (sg13g2_dfrbpq_\d+) [^;]*?\+ (?:PLACED|FIXED) \( (\d+) (\d+) \) (\w+) ;',deftext,re.M):
@@ -197,6 +218,7 @@ def extract(path,standalone,outdir,net_dir=Path('build')):
         unique_row_receiver_paths=len(checked),distinct_Y=len(sense),connected_gate_crossings=2*len(checked),
         bank_nets=len(enables),local_select_buffers=len(selectors),protected_taps=len(clamps),verified_distinct_sampling_flops=len(outputs),
         paths_with_buffers=sum(a[8]>0 for a in checked),max_buffers=max(a[8] for a in checked))
+    if added:result.update(receiver_supply_stacks=added,receiver_top_vias=tv_count)
     (outdir/'connectivity.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)
 if __name__=='__main__':
