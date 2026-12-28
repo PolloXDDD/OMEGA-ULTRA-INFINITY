@@ -1,0 +1,94 @@
+{
+  "gds_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
+  "top": "tt_um_polloxddd_omega",
+  "cell_count": 76,
+  "dbu_nm": 1,
+  "hierarchy": [
+    "tt_um_polloxddd_omega",
+    "OMEGA_FRONTEND",
+    "OMEGA_GRID_1000X1000"
+  ],
+  "arrays": {
+    "OMEGA_M4_ROW": {
+      "record_offset": 1032680,
+      "mask": [
+        50,
+        0
+      ],
+      "columns": 1,
+      "rows": 1000,
+      "xy_nm": [
+        804240,
+        41895
+      ],
+      "pitch_nm": [
+        0,
+        630
+      ],
+      "leaf_nm": [
+        -160,
+        -130,
+        479680,
+        130
+      ]
+    },
+    "OMEGA_M5_COL": {
+      "record_offset": 1032740,
+      "mask": [
+        67,
+        0
+      ],
+      "columns": 1000,
+      "rows": 1,
+      "xy_nm": [
+        804240,
+        41895
+      ],
+      "pitch_nm": [
+        480,
+        0
+      ],
+      "leaf_nm": [
+        -120,
+        -150,
+        120,
+        629520
+      ]
+    },
+    "OMEGA_CROSS_V4": {
+      "record_offset": 1032800,
+      "mask": [
+        66,
+        0
+      ],
+      "columns": 1000,
+      "rows": 1000,
+      "xy_nm": [
+        804240,
+        41895
+      ],
+      "pitch_nm": [
+        480,
+        630
+      ],
+      "leaf_nm": [
+        -95,
+        -95,
+        95,
+        95
+      ]
+    }
+  },
+  "grid_hash_sorted_nm": "c7009a4a7dc0bad65fb8268126e7ec0843d6228a33ddb1c9c74b6ad496d1d70c",
+  "row_count": 1000,
+  "column_count": 1000,
+  "unique_contacts": 1000000,
+  "first_center_nm": [
+    804240,
+    41895
+  ],
+  "last_center_nm": [
+    1283760,
+    671265
+  ]
+}

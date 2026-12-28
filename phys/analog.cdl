@@ -14,6 +14,6 @@ MPY Y gain VDD VDD sg13_lv_pmos m=1 w=2.24u l=320n ng=2
 *.PININFO A:I X:O VDD:B VSS:B
 MNA pre A VSS VSS sg13_lv_nmos m=1 w=2.22u l=130n ng=3
 MPA pre A VDD VDD sg13_lv_pmos m=1 w=3.36u l=130n ng=3
-MNX X pre VSS VSS sg13_lv_nmos m=1 w=5.92u l=230n ng=8
+MNX X pre VSS VSS sg13_lv_nmos m=1 w=5.92u l=600n ng=8
 MPX X pre VDD VDD sg13_lv_pmos m=1 w=8.96u l=230n ng=8
 .ENDS

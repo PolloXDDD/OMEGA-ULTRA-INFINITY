@@ -1,0 +1,437 @@
+{
+  "layout_sha256": "91cef95816f8abd2006f8ecce9249f6f1ade3584714dc53ee093f0ce7bc6881e",
+  "area_nm2": 916213939200.0,
+  "strip_dimensions_nm": [
+    800000,
+    710640
+  ],
+  "method": "Independent integer polygon area. Six overlapping full-height strips are a sensitivity check.",
+  "rules_sha256": "07930b016cdffe14c2cb82b47fbec193643347607db6d44aa1abfdece056cd2f",
+  "layers": {
+    "Activ": {
+      "layer": 1,
+      "global_bounds_pct": [
+        35.0,
+        55.00000000000001
+      ],
+      "original": {
+        "area_nm2": 219583234700,
+        "density_pct": 23.9663713140766,
+        "within_limits": false
+      },
+      "added_nm2": 153748000000,
+      "combined": {
+        "area_nm2": 373331234700,
+        "density_pct": 40.74716818060827,
+        "within_limits": true
+      },
+      "strip_bounds_pct": [
+        25.0,
+        65.0
+      ],
+      "strips": [
+        {
+          "x_nm": 0,
+          "area_nm2": 218094127500,
+          "density_pct": 38.36227335570753,
+          "within_limits": true
+        },
+        {
+          "x_nm": 100000,
+          "area_nm2": 224081442700,
+          "density_pct": 39.41542882120343,
+          "within_limits": true
+        },
+        {
+          "x_nm": 200000,
+          "area_nm2": 229953933550,
+          "density_pct": 40.44838693818249,
+          "within_limits": true
+        },
+        {
+          "x_nm": 300000,
+          "area_nm2": 235267316025,
+          "density_pct": 41.382999131944445,
+          "within_limits": true
+        },
+        {
+          "x_nm": 400000,
+          "area_nm2": 239420247150,
+          "density_pct": 42.113490506796694,
+          "within_limits": true
+        },
+        {
+          "x_nm": 489280,
+          "area_nm2": 241624124175,
+          "density_pct": 42.501147587913714,
+          "within_limits": true
+        }
+      ]
+    },
+    "GatPoly": {
+      "layer": 5,
+      "global_bounds_pct": [
+        15.0,
+        100.0
+      ],
+      "original": {
+        "area_nm2": 107027988650,
+        "density_pct": 11.681549916545954,
+        "within_limits": false
+      },
+      "added_nm2": 93100000000,
+      "combined": {
+        "area_nm2": 200127988650,
+        "density_pct": 21.84293210216202,
+        "within_limits": true
+      }
+    },
+    "Metal1": {
+      "layer": 8,
+      "global_bounds_pct": [
+        35.0,
+        60.0
+      ],
+      "original": {
+        "area_nm2": 196303904225,
+        "density_pct": 21.425553118784073,
+        "within_limits": false
+      },
+      "added_nm2": 167886290000,
+      "combined": {
+        "area_nm2": 364190194225,
+        "density_pct": 39.74947101798033,
+        "within_limits": true
+      },
+      "strip_bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "strips": [
+        {
+          "x_nm": 0,
+          "area_nm2": 204380919825,
+          "density_pct": 35.95015053771952,
+          "within_limits": true
+        },
+        {
+          "x_nm": 100000,
+          "area_nm2": 213877657175,
+          "density_pct": 37.62060557648739,
+          "within_limits": true
+        },
+        {
+          "x_nm": 200000,
+          "area_nm2": 222889009300,
+          "density_pct": 39.20568243062591,
+          "within_limits": true
+        },
+        {
+          "x_nm": 300000,
+          "area_nm2": 231364211575,
+          "density_pct": 40.69645171517928,
+          "within_limits": true
+        },
+        {
+          "x_nm": 400000,
+          "area_nm2": 237880839975,
+          "density_pct": 41.842712198687096,
+          "within_limits": true
+        },
+        {
+          "x_nm": 489280,
+          "area_nm2": 242378658675,
+          "density_pct": 42.63386853311803,
+          "within_limits": true
+        }
+      ]
+    },
+    "Metal2": {
+      "layer": 10,
+      "global_bounds_pct": [
+        35.0,
+        60.0
+      ],
+      "original": {
+        "area_nm2": 342391826500,
+        "density_pct": 37.37029222661275,
+        "within_limits": true
+      },
+      "added_nm2": 27343072500,
+      "combined": {
+        "area_nm2": 369734899000,
+        "density_pct": 40.3546467894646,
+        "within_limits": true
+      },
+      "strip_bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "strips": [
+        {
+          "x_nm": 0,
+          "area_nm2": 167841121400,
+          "density_pct": 29.522881029775977,
+          "within_limits": true
+        },
+        {
+          "x_nm": 100000,
+          "area_nm2": 182573058225,
+          "density_pct": 32.11419604599375,
+          "within_limits": true
+        },
+        {
+          "x_nm": 200000,
+          "area_nm2": 200428249475,
+          "density_pct": 35.2548845890676,
+          "within_limits": true
+        },
+        {
+          "x_nm": 300000,
+          "area_nm2": 220224086800,
+          "density_pct": 38.73692847292581,
+          "within_limits": true
+        },
+        {
+          "x_nm": 400000,
+          "area_nm2": 242881313225,
+          "density_pct": 42.72228435371637,
+          "within_limits": true
+        },
+        {
+          "x_nm": 489280,
+          "area_nm2": 261443281325,
+          "density_pct": 45.9872933772726,
+          "within_limits": true
+        }
+      ]
+    },
+    "Metal3": {
+      "layer": 30,
+      "global_bounds_pct": [
+        35.0,
+        60.0
+      ],
+      "original": {
+        "area_nm2": 112494954325,
+        "density_pct": 12.278240868418344,
+        "within_limits": false
+      },
+      "added_nm2": 244542165000,
+      "combined": {
+        "area_nm2": 357037119325,
+        "density_pct": 38.968749988321505,
+        "within_limits": true
+      },
+      "strip_bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "strips": [
+        {
+          "x_nm": 0,
+          "area_nm2": 153992146325,
+          "density_pct": 27.086877027221938,
+          "within_limits": true
+        },
+        {
+          "x_nm": 100000,
+          "area_nm2": 172822053025,
+          "density_pct": 30.399015856305585,
+          "within_limits": true
+        },
+        {
+          "x_nm": 200000,
+          "area_nm2": 193908336675,
+          "density_pct": 34.10804638688366,
+          "within_limits": true
+        },
+        {
+          "x_nm": 300000,
+          "area_nm2": 217657642075,
+          "density_pct": 38.285496537452154,
+          "within_limits": true
+        },
+        {
+          "x_nm": 400000,
+          "area_nm2": 243788846450,
+          "density_pct": 42.88191743533998,
+          "within_limits": true
+        },
+        {
+          "x_nm": 489280,
+          "area_nm2": 263222506850,
+          "density_pct": 46.300255201297425,
+          "within_limits": true
+        }
+      ]
+    },
+    "Metal4": {
+      "layer": 50,
+      "global_bounds_pct": [
+        35.0,
+        60.0
+      ],
+      "original": {
+        "area_nm2": 154671058700,
+        "density_pct": 16.881543936676223,
+        "within_limits": false
+      },
+      "added_nm2": 195878795000,
+      "combined": {
+        "area_nm2": 350549853700,
+        "density_pct": 38.26069858815787,
+        "within_limits": true
+      },
+      "strip_bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "strips": [
+        {
+          "x_nm": 0,
+          "area_nm2": 204189596350,
+          "density_pct": 35.91649716276877,
+          "within_limits": true
+        },
+        {
+          "x_nm": 100000,
+          "area_nm2": 202141305100,
+          "density_pct": 35.55620727442869,
+          "within_limits": true
+        },
+        {
+          "x_nm": 200000,
+          "area_nm2": 205685166700,
+          "density_pct": 36.179564670578635,
+          "within_limits": true
+        },
+        {
+          "x_nm": 300000,
+          "area_nm2": 213232732000,
+          "density_pct": 37.50716466846786,
+          "within_limits": true
+        },
+        {
+          "x_nm": 400000,
+          "area_nm2": 217868314700,
+          "density_pct": 38.32255338497692,
+          "within_limits": true
+        },
+        {
+          "x_nm": 489280,
+          "area_nm2": 224121010200,
+          "density_pct": 39.422388656703816,
+          "within_limits": true
+        }
+      ]
+    },
+    "Metal5": {
+      "layer": 67,
+      "global_bounds_pct": [
+        35.0,
+        60.0
+      ],
+      "original": {
+        "area_nm2": 209990012500,
+        "density_pct": 22.91932086116858,
+        "within_limits": false
+      },
+      "added_nm2": 173637257500,
+      "combined": {
+        "area_nm2": 383627270000,
+        "density_pct": 41.87092703860928,
+        "within_limits": true
+      },
+      "strip_bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "strips": [
+        {
+          "x_nm": 0,
+          "area_nm2": 212012009000,
+          "density_pct": 37.29244219998874,
+          "within_limits": true
+        },
+        {
+          "x_nm": 100000,
+          "area_nm2": 211336119100,
+          "density_pct": 37.173554665512775,
+          "within_limits": true
+        },
+        {
+          "x_nm": 200000,
+          "area_nm2": 212644530900,
+          "density_pct": 37.40370139944276,
+          "within_limits": true
+        },
+        {
+          "x_nm": 300000,
+          "area_nm2": 217143203600,
+          "density_pct": 38.19500795057976,
+          "within_limits": true
+        },
+        {
+          "x_nm": 400000,
+          "area_nm2": 229286401400,
+          "density_pct": 40.330969513396376,
+          "within_limits": true
+        },
+        {
+          "x_nm": 489280,
+          "area_nm2": 240705605000,
+          "density_pct": 42.33958210204886,
+          "within_limits": true
+        }
+      ]
+    },
+    "TopMetal1": {
+      "layer": 126,
+      "global_bounds_pct": [
+        25.0,
+        70.0
+      ],
+      "original": {
+        "area_nm2": 49556672000,
+        "density_pct": 5.408853749078609,
+        "within_limits": false
+      },
+      "added_nm2": 270300000000,
+      "combined": {
+        "area_nm2": 319856672000,
+        "density_pct": 34.910696979712576,
+        "within_limits": true
+      }
+    },
+    "TopMetal2": {
+      "layer": 134,
+      "global_bounds_pct": [
+        25.0,
+        70.0
+      ],
+      "original": {
+        "area_nm2": 501041600000,
+        "density_pct": 54.68609225018872,
+        "within_limits": true
+      },
+      "added_nm2": 50300000000,
+      "combined": {
+        "area_nm2": 551341600000,
+        "density_pct": 60.17607639558602,
+        "within_limits": true
+      }
+    }
+  },
+  "outside_before": [
+    "Activ",
+    "GatPoly",
+    "Metal1",
+    "Metal3",
+    "Metal4",
+    "Metal5",
+    "TopMetal1"
+  ],
+  "outside_after": [],
+  "outside_strips": []
+}

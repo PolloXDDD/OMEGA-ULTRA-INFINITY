@@ -1,17 +1,18 @@
 {
   "input": "gds/tt_um_polloxddd_omega.gds",
-  "sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
   "extractor": "KLayout 0.30.14 LayoutToNetlist, polygons only",
-  "probes": 20365,
+  "probes": 26036,
   "root": "tt_um_polloxddd_omega",
   "front_end_only": false,
   "distinct_PD_and_grid": true,
   "external_pin_count": 45,
-  "straps": 44,
+  "straps": 32,
   "mesh_on_external_pin": false,
+  "grounded_M2_fingers": 196,
   "components_local_ids": {
     "mesh": "OMEGA_FRONTEND:$I1",
-    "VDPWR": "tt_um_polloxddd_omega:$23",
+    "VDPWR": "tt_um_polloxddd_omega:$18",
     "VGND": "tt_um_polloxddd_omega:$1"
   },
   "exciter_count": 1,
@@ -24,6 +25,11 @@
   "local_select_buffers": 126,
   "protected_taps": 1000,
   "verified_distinct_sampling_flops": 1000,
-  "paths_with_buffers": 116,
-  "max_buffers": 1
+  "paths_with_buffers": 0,
+  "max_buffers": 0,
+  "receiver_supply_stacks": {
+    "VDPWR": 256,
+    "VGND": 255
+  },
+  "receiver_top_vias": 298
 }

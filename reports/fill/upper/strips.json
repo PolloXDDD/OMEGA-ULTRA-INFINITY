@@ -1,0 +1,204 @@
+{
+  "layout_sha256": "91cef95816f8abd2006f8ecce9249f6f1ade3584714dc53ee093f0ce7bc6881e",
+  "method": "Signed edge integration of Manhattan polygon unions. Full-height diagnostic, shorter than a die-level 800 by 800 um window.",
+  "size_nm": [
+    800000,
+    710640
+  ],
+  "pitch_nm": 1,
+  "positions": 489281,
+  "layers": {
+    "Activ": {
+      "bounds_pct": [
+        25.0,
+        65.0
+      ],
+      "original": {
+        "minimum": {
+          "x_nm": 489280,
+          "area_nm2": 87876124175,
+          "density_pct": 15.457215357811268
+        },
+        "maximum": {
+          "x_nm": 4835,
+          "area_nm2": 219050240700,
+          "density_pct": 38.53045154719689
+        },
+        "within_limits": false
+      },
+      "combined": {
+        "minimum": {
+          "x_nm": 10800,
+          "area_nm2": 217836415250,
+          "density_pct": 38.31694234246594
+        },
+        "maximum": {
+          "x_nm": 484200,
+          "area_nm2": 243071308800,
+          "density_pct": 42.755704154002025
+        },
+        "within_limits": true
+      }
+    },
+    "Metal1": {
+      "bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "original": {
+        "minimum": {
+          "x_nm": 489280,
+          "area_nm2": 81892728675,
+          "density_pct": 14.404749358852584
+        },
+        "maximum": {
+          "x_nm": 4820,
+          "area_nm2": 195725247450,
+          "density_pct": 34.42763696280817
+        },
+        "within_limits": false
+      },
+      "combined": {
+        "minimum": {
+          "x_nm": 0,
+          "area_nm2": 204380919825,
+          "density_pct": 35.95015053771952
+        },
+        "maximum": {
+          "x_nm": 482200,
+          "area_nm2": 243741343025,
+          "density_pct": 42.87356168823173
+        },
+        "within_limits": true
+      }
+    },
+    "Metal2": {
+      "bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "original": {
+        "minimum": {
+          "x_nm": 12160,
+          "area_nm2": 161477718500,
+          "density_pct": 28.403572571907013
+        },
+        "maximum": {
+          "x_nm": 481600,
+          "area_nm2": 236834627150,
+          "density_pct": 41.65868568297591
+        },
+        "within_limits": true
+      },
+      "combined": {
+        "minimum": {
+          "x_nm": 6850,
+          "area_nm2": 167307008000,
+          "density_pct": 29.428931667229538
+        },
+        "maximum": {
+          "x_nm": 485050,
+          "area_nm2": 262308334400,
+          "density_pct": 46.13945429472025
+        },
+        "within_limits": true
+      }
+    },
+    "Metal3": {
+      "bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "original": {
+        "minimum": {
+          "x_nm": 489280,
+          "area_nm2": 55938776350,
+          "density_pct": 9.839506703464483
+        },
+        "maximum": {
+          "x_nm": 4630,
+          "area_nm2": 112493478325,
+          "density_pct": 19.787353358416357
+        },
+        "within_limits": false
+      },
+      "combined": {
+        "minimum": {
+          "x_nm": 0,
+          "area_nm2": 153992146325,
+          "density_pct": 27.08687702722194
+        },
+        "maximum": {
+          "x_nm": 481500,
+          "area_nm2": 264743435250,
+          "density_pct": 46.56778313386525
+        },
+        "within_limits": true
+      }
+    },
+    "Metal4": {
+      "bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "original": {
+        "minimum": {
+          "x_nm": 0,
+          "area_nm2": 28882596350,
+          "density_pct": 5.080384644475402
+        },
+        "maximum": {
+          "x_nm": 483920,
+          "area_nm2": 137355039450,
+          "density_pct": 24.160446824341438
+        },
+        "within_limits": false
+      },
+      "combined": {
+        "minimum": {
+          "x_nm": 57500,
+          "area_nm2": 201283057800,
+          "density_pct": 35.405243477710236
+        },
+        "maximum": {
+          "x_nm": 483260,
+          "area_nm2": 225074451750,
+          "density_pct": 39.59009691088315
+        },
+        "within_limits": true
+      }
+    },
+    "Metal5": {
+      "bounds_pct": [
+        25.0,
+        75.0
+      ],
+      "original": {
+        "minimum": {
+          "x_nm": 0,
+          "area_nm2": 58846076500,
+          "density_pct": 10.350894352274006
+        },
+        "maximum": {
+          "x_nm": 483880,
+          "area_nm2": 186677251300,
+          "density_pct": 32.83611450593831
+        },
+        "within_limits": false
+      },
+      "combined": {
+        "minimum": {
+          "x_nm": 57400,
+          "area_nm2": 210422612100,
+          "density_pct": 37.012870810114826
+        },
+        "maximum": {
+          "x_nm": 483880,
+          "area_nm2": 241845178800,
+          "density_pct": 42.54003060621412
+        },
+        "within_limits": true
+      }
+    }
+  }
+}

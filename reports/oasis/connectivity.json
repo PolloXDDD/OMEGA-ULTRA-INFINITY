@@ -1,17 +1,18 @@
 {
   "input": "oasis/tt_um_polloxddd_omega.oas",
-  "sha256": "cffe12bee0dda477db40773e46398ad079ef1235230920afb8bd2b302e7c9716",
+  "sha256": "04f1750c6c8e3e515227323418cd8464ddec041732f64c87e1560d71b183cf79",
   "extractor": "KLayout 0.30.14 LayoutToNetlist, polygons only",
-  "probes": 20365,
+  "probes": 26036,
   "root": "tt_um_polloxddd_omega",
   "front_end_only": false,
   "distinct_PD_and_grid": true,
   "external_pin_count": 45,
-  "straps": 44,
+  "straps": 32,
   "mesh_on_external_pin": false,
+  "grounded_M2_fingers": 196,
   "components_local_ids": {
     "mesh": "OMEGA_FRONTEND:$I1",
-    "VDPWR": "tt_um_polloxddd_omega:$23",
+    "VDPWR": "tt_um_polloxddd_omega:$18",
     "VGND": "tt_um_polloxddd_omega:$1"
   },
   "exciter_count": 1,
@@ -24,6 +25,11 @@
   "local_select_buffers": 126,
   "protected_taps": 1000,
   "verified_distinct_sampling_flops": 1000,
-  "paths_with_buffers": 116,
-  "max_buffers": 1
+  "paths_with_buffers": 0,
+  "max_buffers": 0,
+  "receiver_supply_stacks": {
+    "VDPWR": 256,
+    "VGND": 255
+  },
+  "receiver_top_vias": 298
 }

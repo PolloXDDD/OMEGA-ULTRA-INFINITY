@@ -3,18 +3,18 @@
   "capture_at_ns": 2020,
   "experiments": [
     {
-      "name": "typ_row475_level0",
+      "name": "typ_row794_level0",
       "process": "tt",
       "vdd_V": 1.2,
       "temp_C": 25,
-      "selected_physical_row": 475,
+      "selected_physical_row": 794,
       "devices": [
         {
-          "instance": "_29370_",
+          "instance": "_29689_",
           "model": "sg13g2_dfrbpq_1",
           "port": "D",
-          "extracted_resistors": 4,
-          "effective_wire_fF": 147.77047299999998
+          "extracted_resistors": 6,
+          "effective_wire_fF": 131.7362383
         }
       ],
       "screen": "open",
@@ -22,26 +22,26 @@
       "disarm_skew_ns": 0.45,
       "expected_raw_Q": 1,
       "pulse_level": 0,
-      "D_before_clock_V": 1.200001383035,
+      "D_before_clock_V": 1.200001428276,
       "Q_after_clock_V": 1.199999955013,
-      "D_enter_10pct_ns": 5.08333861199992,
+      "D_enter_10pct_ns": 7.755357479999816,
       "D_first_exit_after_clock_ns": null,
-      "rows": 1724,
+      "rows": 1745,
       "passed": true
     },
     {
-      "name": "typ_row475_level1",
+      "name": "typ_row794_level1",
       "process": "tt",
       "vdd_V": 1.2,
       "temp_C": 25,
-      "selected_physical_row": 475,
+      "selected_physical_row": 794,
       "devices": [
         {
-          "instance": "_29370_",
+          "instance": "_29689_",
           "model": "sg13g2_dfrbpq_1",
           "port": "D",
-          "extracted_resistors": 4,
-          "effective_wire_fF": 147.77047299999998
+          "extracted_resistors": 6,
+          "effective_wire_fF": 131.7362383
         }
       ],
       "screen": "open",
@@ -49,175 +49,161 @@
       "disarm_skew_ns": 0.45,
       "expected_raw_Q": 0,
       "pulse_level": 1,
-      "D_before_clock_V": 1.100395006759e-06,
-      "Q_after_clock_V": 5.546389852296442e-08,
-      "D_enter_10pct_ns": 6.7279698779999535,
-      "D_first_exit_after_clock_ns": 0.7278656110001975,
+      "D_before_clock_V": 1.093624224516e-06,
+      "Q_after_clock_V": 5.5463898686733226e-08,
+      "D_enter_10pct_ns": 8.196289799999818,
+      "D_first_exit_after_clock_ns": 0.8552321789998132,
+      "rows": 1737,
+      "passed": true
+    },
+    {
+      "name": "early_row156_level0",
+      "process": "ff",
+      "vdd_V": 1.32,
+      "temp_C": -40,
+      "selected_physical_row": 156,
+      "devices": [
+        {
+          "instance": "_29051_",
+          "model": "sg13g2_dfrbpq_1",
+          "port": "D",
+          "extracted_resistors": 1,
+          "effective_wire_fF": 3.098811
+        }
+      ],
+      "screen": "open",
+      "coupling_factor": 1,
+      "disarm_skew_ns": 0,
+      "expected_raw_Q": 1,
+      "pulse_level": 0,
+      "D_before_clock_V": 1.319992840669,
+      "Q_after_clock_V": 1.319999962458,
+      "D_enter_10pct_ns": 4.207247518000145,
+      "D_first_exit_after_clock_ns": null,
+      "rows": 1736,
+      "passed": true
+    },
+    {
+      "name": "early_row156_level1",
+      "process": "ff",
+      "vdd_V": 1.32,
+      "temp_C": -40,
+      "selected_physical_row": 156,
+      "devices": [
+        {
+          "instance": "_29051_",
+          "model": "sg13g2_dfrbpq_1",
+          "port": "D",
+          "extracted_resistors": 1,
+          "effective_wire_fF": 3.098811
+        }
+      ],
+      "screen": "open",
+      "coupling_factor": 1,
+      "disarm_skew_ns": 0,
+      "expected_raw_Q": 0,
+      "pulse_level": 1,
+      "D_before_clock_V": -5.7710101661377395e-06,
+      "Q_after_clock_V": 5.4434631834532775e-08,
+      "D_enter_10pct_ns": 4.777676800999984,
+      "D_first_exit_after_clock_ns": 0.2074701900000946,
+      "rows": 1722,
+      "passed": true
+    },
+    {
+      "name": "slow_row794_level0",
+      "process": "ss",
+      "vdd_V": 1.08,
+      "temp_C": 125,
+      "selected_physical_row": 794,
+      "devices": [
+        {
+          "instance": "_29689_",
+          "model": "sg13g2_dfrbpq_1",
+          "port": "D",
+          "extracted_resistors": 6,
+          "effective_wire_fF": 235.7202966
+        }
+      ],
+      "screen": "both",
+      "coupling_factor": 2,
+      "disarm_skew_ns": 0.15,
+      "expected_raw_Q": 1,
+      "pulse_level": 0,
+      "D_before_clock_V": 1.0799985077174998,
+      "Q_after_clock_V": 1.079999696415,
+      "D_enter_10pct_ns": 46.00470271400002,
+      "D_first_exit_after_clock_ns": null,
+      "rows": 1711,
+      "passed": true
+    },
+    {
+      "name": "slow_row794_level1",
+      "process": "ss",
+      "vdd_V": 1.08,
+      "temp_C": 125,
+      "selected_physical_row": 794,
+      "devices": [
+        {
+          "instance": "_29689_",
+          "model": "sg13g2_dfrbpq_1",
+          "port": "D",
+          "extracted_resistors": 6,
+          "effective_wire_fF": 235.7202966
+        }
+      ],
+      "screen": "both",
+      "coupling_factor": 2,
+      "disarm_skew_ns": 0.15,
+      "expected_raw_Q": 0,
+      "pulse_level": 1,
+      "D_before_clock_V": 2.6156946433315e-06,
+      "Q_after_clock_V": 6.563599619082949e-07,
+      "D_enter_10pct_ns": 40.367796055999975,
+      "D_first_exit_after_clock_ns": 0.9103892509999696,
+      "rows": 1697,
+      "passed": true
+    },
+    {
+      "name": "partial_row994_level0",
+      "process": "ss",
+      "vdd_V": 1.08,
+      "temp_C": 125,
+      "selected_physical_row": 994,
+      "devices": [
+        {
+          "instance": "_29889_",
+          "model": "sg13g2_dfrbpq_1",
+          "port": "D",
+          "extracted_resistors": 4,
+          "effective_wire_fF": 125.492117
+        }
+      ],
+      "screen": "both",
+      "coupling_factor": 1,
+      "disarm_skew_ns": 0.15,
+      "expected_raw_Q": 1,
+      "pulse_level": 0,
+      "D_before_clock_V": 1.0800001716629999,
+      "Q_after_clock_V": 1.079999696415,
+      "D_enter_10pct_ns": 44.301270705999855,
+      "D_first_exit_after_clock_ns": null,
       "rows": 1710,
       "passed": true
     },
     {
-      "name": "early_row534_level0",
-      "process": "ff",
-      "vdd_V": 1.32,
-      "temp_C": -40,
-      "selected_physical_row": 534,
-      "devices": [
-        {
-          "instance": "_29429_",
-          "model": "sg13g2_dfrbpq_1",
-          "port": "D",
-          "extracted_resistors": 1,
-          "effective_wire_fF": 2.655895
-        }
-      ],
-      "screen": "open",
-      "coupling_factor": 1,
-      "disarm_skew_ns": 0,
-      "expected_raw_Q": 1,
-      "pulse_level": 0,
-      "D_before_clock_V": 1.31999453095,
-      "Q_after_clock_V": 1.319999962458,
-      "D_enter_10pct_ns": 1.9395016799999212,
-      "D_first_exit_after_clock_ns": null,
-      "rows": 1718,
-      "passed": true
-    },
-    {
-      "name": "early_row534_level1",
-      "process": "ff",
-      "vdd_V": 1.32,
-      "temp_C": -40,
-      "selected_physical_row": 534,
-      "devices": [
-        {
-          "instance": "_29429_",
-          "model": "sg13g2_dfrbpq_1",
-          "port": "D",
-          "extracted_resistors": 1,
-          "effective_wire_fF": 2.655895
-        }
-      ],
-      "screen": "open",
-      "coupling_factor": 1,
-      "disarm_skew_ns": 0,
-      "expected_raw_Q": 0,
-      "pulse_level": 1,
-      "D_before_clock_V": 1.2070118011563519e-06,
-      "Q_after_clock_V": 5.44346318947141e-08,
-      "D_enter_10pct_ns": 2.4927130779999516,
-      "D_first_exit_after_clock_ns": 0.12394099999983155,
-      "rows": 1698,
-      "passed": true
-    },
-    {
-      "name": "slow_row475_level0",
+      "name": "partial_row994_level1",
       "process": "ss",
       "vdd_V": 1.08,
       "temp_C": 125,
-      "selected_physical_row": 475,
+      "selected_physical_row": 994,
       "devices": [
         {
-          "instance": "_29370_",
+          "instance": "_29889_",
           "model": "sg13g2_dfrbpq_1",
           "port": "D",
           "extracted_resistors": 4,
-          "effective_wire_fF": 270.79088599999994
-        }
-      ],
-      "screen": "both",
-      "coupling_factor": 2,
-      "disarm_skew_ns": 0.15,
-      "expected_raw_Q": 1,
-      "pulse_level": 0,
-      "D_before_clock_V": 1.080001060366,
-      "Q_after_clock_V": 1.079999696415,
-      "D_enter_10pct_ns": 34.954011080999976,
-      "D_first_exit_after_clock_ns": null,
-      "rows": 1671,
-      "passed": true
-    },
-    {
-      "name": "slow_row475_level1",
-      "process": "ss",
-      "vdd_V": 1.08,
-      "temp_C": 125,
-      "selected_physical_row": 475,
-      "devices": [
-        {
-          "instance": "_29370_",
-          "model": "sg13g2_dfrbpq_1",
-          "port": "D",
-          "extracted_resistors": 4,
-          "effective_wire_fF": 270.79088599999994
-        }
-      ],
-      "screen": "both",
-      "coupling_factor": 2,
-      "disarm_skew_ns": 0.15,
-      "expected_raw_Q": 0,
-      "pulse_level": 1,
-      "D_before_clock_V": 3.317026489509e-06,
-      "Q_after_clock_V": 6.563599619567798e-07,
-      "D_enter_10pct_ns": 40.63171213299995,
-      "D_first_exit_after_clock_ns": 0.6433266519998142,
-      "rows": 1661,
-      "passed": true
-    },
-    {
-      "name": "repeater_row326_level0",
-      "process": "ss",
-      "vdd_V": 1.08,
-      "temp_C": 125,
-      "selected_physical_row": 326,
-      "devices": [
-        {
-          "instance": "wire2891",
-          "model": "sg13g2_buf_2",
-          "port": "A",
-          "extracted_resistors": 4,
-          "effective_wire_fF": 106.20660829999998
-        },
-        {
-          "instance": "_29221_",
-          "model": "sg13g2_dfrbpq_1",
-          "port": "D",
-          "extracted_resistors": 6,
-          "effective_wire_fF": 37.660762299999995
-        }
-      ],
-      "screen": "both",
-      "coupling_factor": 1,
-      "disarm_skew_ns": 0.15,
-      "expected_raw_Q": 1,
-      "pulse_level": 0,
-      "D_before_clock_V": 1.080004343632,
-      "Q_after_clock_V": 1.079999696415,
-      "D_enter_10pct_ns": 26.814847846999896,
-      "D_first_exit_after_clock_ns": null,
-      "rows": 1672,
-      "passed": true
-    },
-    {
-      "name": "repeater_row326_level1",
-      "process": "ss",
-      "vdd_V": 1.08,
-      "temp_C": 125,
-      "selected_physical_row": 326,
-      "devices": [
-        {
-          "instance": "wire2891",
-          "model": "sg13g2_buf_2",
-          "port": "A",
-          "extracted_resistors": 4,
-          "effective_wire_fF": 106.20660829999998
-        },
-        {
-          "instance": "_29221_",
-          "model": "sg13g2_dfrbpq_1",
-          "port": "D",
-          "extracted_resistors": 6,
-          "effective_wire_fF": 37.660762299999995
+          "effective_wire_fF": 125.492117
         }
       ],
       "screen": "both",
@@ -225,12 +211,14 @@
       "disarm_skew_ns": 0.15,
       "expected_raw_Q": 0,
       "pulse_level": 1,
-      "D_before_clock_V": 1.7827407417167502e-06,
-      "Q_after_clock_V": 6.563599619274095e-07,
-      "D_enter_10pct_ns": 32.22860034299981,
-      "D_first_exit_after_clock_ns": 1.2126579890002631,
-      "rows": 1662,
+      "D_before_clock_V": 3.4986984393199997e-06,
+      "Q_after_clock_V": 6.563599619889887e-07,
+      "D_enter_10pct_ns": 39.10169063000001,
+      "D_first_exit_after_clock_ns": 0.7154429109998546,
+      "rows": 1690,
       "passed": true
     }
-  ]
+  ],
+  "layout_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
+  "spef_sha256": "1335994d45eaa2ba3257dea0bd2828a360fb50119b18078d0145baea8a5f588e"
 }

@@ -1,0 +1,41 @@
+{
+  "input": "study/omega_power_test.oas",
+  "sha256": "91cef95816f8abd2006f8ecce9249f6f1ade3584714dc53ee093f0ce7bc6881e",
+  "extractor": "KLayout 0.30.14 LayoutToNetlist, polygons only",
+  "probes": 32893,
+  "root": "tt_um_polloxddd_omega",
+  "front_end_only": false,
+  "distinct_PD_and_grid": true,
+  "external_pin_count": 45,
+  "straps": 32,
+  "mesh_on_external_pin": false,
+  "grounded_M2_fingers": 196,
+  "components_local_ids": {
+    "mesh": "OMEGA_FRONTEND:$I1",
+    "VDPWR": "tt_um_polloxddd_omega:$18",
+    "VGND": "tt_um_polloxddd_omega:$1"
+  },
+  "exciter_count": 1,
+  "pickup_stacks": 16,
+  "connected_feed_vias": 16,
+  "unique_row_receiver_paths": 1000,
+  "distinct_Y": 1000,
+  "connected_gate_crossings": 2000,
+  "bank_nets": 21,
+  "local_select_buffers": 126,
+  "protected_taps": 1000,
+  "verified_distinct_sampling_flops": 1000,
+  "paths_with_buffers": 0,
+  "max_buffers": 0,
+  "wrapper_top_vias": 2256,
+  "wrapper_rails": {
+    "VDPWR": 8,
+    "VGND": 9
+  },
+  "isolated_through_tracks": 18,
+  "receiver_supply_stacks": {
+    "VDPWR": 256,
+    "VGND": 255
+  },
+  "receiver_top_vias": 298
+}

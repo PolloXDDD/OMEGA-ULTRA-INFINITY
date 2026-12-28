@@ -1,9 +1,9 @@
 {
-  "input_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "input_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
   "models": [
     {
       "file": "figures/crossings.glb",
-      "sha256": "e79caf053e387848f4a7119cdf58ff7a58b5b98906b9c4f5168e6e3da578dfb8",
+      "sha256": "e3cecc31c4054855b12ccfd1c2520adf391cd186a126c8aff14b932f80085be6",
       "counts": {
         "50": 8,
         "66": 80,
@@ -14,7 +14,7 @@
     },
     {
       "file": "figures/grid_1000x1000.glb",
-      "sha256": "57a9077fbfa67eb683c7f65a3922f3044fb3c6f48fde6c28213676bc59edf639",
+      "sha256": "189c1215277a669fed0da17b051d2865f82f687469c4205c71bc0cbeabf22584",
       "counts": {
         "50": 1000,
         "66": 1000000,

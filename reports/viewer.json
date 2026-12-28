@@ -1,10 +1,10 @@
 {
   "file": "figures/omega.html",
-  "sha256": "1b6d8edb29289f9fddeb0aae8a301d89a09b047d39256b3587e5d28863a91e28",
-  "input_sha256": "d7e0525840e81d50bef9664d7e833033c134282dfc144671c794f549f57e95e3",
+  "sha256": "fdbb7e12465ad74b8b9842c41d782dcb72a4294e4df78f6b2125b98cd6dc3f96",
+  "input_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
   "hierarchy": "tt_um_polloxddd_omega",
   "verified_rectangles": 1002000,
   "storage": "Exact row and column boxes, occupied crosspoints in row-major little-endian bitset and measured via size. Via coordinates recovered and compared one by one in nm.",
-  "tap_map_sha256": "f3f5e5f82ab9f47a0899825d0eeabe7e8628e34fcda90e198f1776e8515d2ca5",
+  "tap_map_sha256": "3082a27754bdf607b33f3240f040c13dad53a420a36ab8f58b0957e28ab2bfcd",
   "offline": true
 }
