@@ -1,0 +1,2347 @@
+* Extracted by KLayout with SG13G2 LVS runset on : 27/12/2026 18:35
+
+.SUBCKT OMEGA_FRONTEND VDPWR VGND bank_en[0] bank_en[10] bank_en[11]
++ bank_en[12] bank_en[13] bank_en[14] bank_en[15] bank_en[16] bank_en[17]
++ bank_en[18] bank_en[19] bank_en[1] bank_en[20] bank_en[2] bank_en[3]
++ bank_en[4] bank_en[5] bank_en[6] bank_en[7] bank_en[8] bank_en[9] excite
++ sense_n[0] sense_n[100] sense_n[101] sense_n[102] sense_n[103] sense_n[104]
++ sense_n[105] sense_n[106] sense_n[107] sense_n[108] sense_n[109] sense_n[10]
++ sense_n[110] sense_n[111] sense_n[112] sense_n[113] sense_n[114] sense_n[115]
++ sense_n[116] sense_n[117] sense_n[118] sense_n[119] sense_n[11] sense_n[120]
++ sense_n[121] sense_n[122] sense_n[123] sense_n[124] sense_n[125] sense_n[126]
++ sense_n[127] sense_n[128] sense_n[129] sense_n[12] sense_n[130] sense_n[131]
++ sense_n[132] sense_n[133] sense_n[134] sense_n[135] sense_n[136] sense_n[137]
++ sense_n[138] sense_n[139] sense_n[13] sense_n[140] sense_n[141] sense_n[142]
++ sense_n[143] sense_n[144] sense_n[145] sense_n[146] sense_n[147] sense_n[148]
++ sense_n[149] sense_n[14] sense_n[150] sense_n[151] sense_n[152] sense_n[153]
++ sense_n[154] sense_n[155] sense_n[156] sense_n[157] sense_n[158] sense_n[159]
++ sense_n[15] sense_n[160] sense_n[161] sense_n[162] sense_n[163] sense_n[164]
++ sense_n[165] sense_n[166] sense_n[167] sense_n[168] sense_n[169] sense_n[16]
++ sense_n[170] sense_n[171] sense_n[172] sense_n[173] sense_n[174] sense_n[175]
++ sense_n[176] sense_n[177] sense_n[178] sense_n[179] sense_n[17] sense_n[180]
++ sense_n[181] sense_n[182] sense_n[183] sense_n[184] sense_n[185] sense_n[186]
++ sense_n[187] sense_n[188] sense_n[189] sense_n[18] sense_n[190] sense_n[191]
++ sense_n[192] sense_n[193] sense_n[194] sense_n[195] sense_n[196] sense_n[197]
++ sense_n[198] sense_n[199] sense_n[19] sense_n[1] sense_n[200] sense_n[201]
++ sense_n[202] sense_n[203] sense_n[204] sense_n[205] sense_n[206] sense_n[207]
++ sense_n[208] sense_n[209] sense_n[20] sense_n[210] sense_n[211] sense_n[212]
++ sense_n[213] sense_n[214] sense_n[215] sense_n[216] sense_n[217] sense_n[218]
++ sense_n[219] sense_n[21] sense_n[220] sense_n[221] sense_n[222] sense_n[223]
++ sense_n[224] sense_n[225] sense_n[226] sense_n[227] sense_n[228] sense_n[229]
++ sense_n[22] sense_n[230] sense_n[231] sense_n[232] sense_n[233] sense_n[234]
++ sense_n[235] sense_n[236] sense_n[237] sense_n[238] sense_n[239] sense_n[23]
++ sense_n[240] sense_n[241] sense_n[242] sense_n[243] sense_n[244] sense_n[245]
++ sense_n[246] sense_n[247] sense_n[248] sense_n[249] sense_n[24] sense_n[250]
++ sense_n[251] sense_n[252] sense_n[253] sense_n[254] sense_n[255] sense_n[256]
++ sense_n[257] sense_n[258] sense_n[259] sense_n[25] sense_n[260] sense_n[261]
++ sense_n[262] sense_n[263] sense_n[264] sense_n[265] sense_n[266] sense_n[267]
++ sense_n[268] sense_n[269] sense_n[26] sense_n[270] sense_n[271] sense_n[272]
++ sense_n[273] sense_n[274] sense_n[275] sense_n[276] sense_n[277] sense_n[278]
++ sense_n[279] sense_n[27] sense_n[280] sense_n[281] sense_n[282] sense_n[283]
++ sense_n[284] sense_n[285] sense_n[286] sense_n[287] sense_n[288] sense_n[289]
++ sense_n[28] sense_n[290] sense_n[291] sense_n[292] sense_n[293] sense_n[294]
++ sense_n[295] sense_n[296] sense_n[297] sense_n[298] sense_n[299] sense_n[29]
++ sense_n[2] sense_n[300] sense_n[301] sense_n[302] sense_n[303] sense_n[304]
++ sense_n[305] sense_n[306] sense_n[307] sense_n[308] sense_n[309] sense_n[30]
++ sense_n[310] sense_n[311] sense_n[312] sense_n[313] sense_n[314] sense_n[315]
++ sense_n[316] sense_n[317] sense_n[318] sense_n[319] sense_n[31] sense_n[320]
++ sense_n[321] sense_n[322] sense_n[323] sense_n[324] sense_n[325] sense_n[326]
++ sense_n[327] sense_n[328] sense_n[329] sense_n[32] sense_n[330] sense_n[331]
++ sense_n[332] sense_n[333] sense_n[334] sense_n[335] sense_n[336] sense_n[337]
++ sense_n[338] sense_n[339] sense_n[33] sense_n[340] sense_n[341] sense_n[342]
++ sense_n[343] sense_n[344] sense_n[345] sense_n[346] sense_n[347] sense_n[348]
++ sense_n[349] sense_n[34] sense_n[350] sense_n[351] sense_n[352] sense_n[353]
++ sense_n[354] sense_n[355] sense_n[356] sense_n[357] sense_n[358] sense_n[359]
++ sense_n[35] sense_n[360] sense_n[361] sense_n[362] sense_n[363] sense_n[364]
++ sense_n[365] sense_n[366] sense_n[367] sense_n[368] sense_n[369] sense_n[36]
++ sense_n[370] sense_n[371] sense_n[372] sense_n[373] sense_n[374] sense_n[375]
++ sense_n[376] sense_n[377] sense_n[378] sense_n[379] sense_n[37] sense_n[380]
++ sense_n[381] sense_n[382] sense_n[383] sense_n[384] sense_n[385] sense_n[386]
++ sense_n[387] sense_n[388] sense_n[389] sense_n[38] sense_n[390] sense_n[391]
++ sense_n[392] sense_n[393] sense_n[394] sense_n[395] sense_n[396] sense_n[397]
++ sense_n[398] sense_n[399] sense_n[39] sense_n[3] sense_n[400] sense_n[401]
++ sense_n[402] sense_n[403] sense_n[404] sense_n[405] sense_n[406] sense_n[407]
++ sense_n[408] sense_n[409] sense_n[40] sense_n[410] sense_n[411] sense_n[412]
++ sense_n[413] sense_n[414] sense_n[415] sense_n[416] sense_n[417] sense_n[418]
++ sense_n[419] sense_n[41] sense_n[420] sense_n[421] sense_n[422] sense_n[423]
++ sense_n[424] sense_n[425] sense_n[426] sense_n[427] sense_n[428] sense_n[429]
++ sense_n[42] sense_n[430] sense_n[431] sense_n[432] sense_n[433] sense_n[434]
++ sense_n[435] sense_n[436] sense_n[437] sense_n[438] sense_n[439] sense_n[43]
++ sense_n[440] sense_n[441] sense_n[442] sense_n[443] sense_n[444] sense_n[445]
++ sense_n[446] sense_n[447] sense_n[448] sense_n[449] sense_n[44] sense_n[450]
++ sense_n[451] sense_n[452] sense_n[453] sense_n[454] sense_n[455] sense_n[456]
++ sense_n[457] sense_n[458] sense_n[459] sense_n[45] sense_n[460] sense_n[461]
++ sense_n[462] sense_n[463] sense_n[464] sense_n[465] sense_n[466] sense_n[467]
++ sense_n[468] sense_n[469] sense_n[46] sense_n[470] sense_n[471] sense_n[472]
++ sense_n[473] sense_n[474] sense_n[475] sense_n[476] sense_n[477] sense_n[478]
++ sense_n[479] sense_n[47] sense_n[480] sense_n[481] sense_n[482] sense_n[483]
++ sense_n[484] sense_n[485] sense_n[486] sense_n[487] sense_n[488] sense_n[489]
++ sense_n[48] sense_n[490] sense_n[491] sense_n[492] sense_n[493] sense_n[494]
++ sense_n[495] sense_n[496] sense_n[497] sense_n[498] sense_n[499] sense_n[49]
++ sense_n[4] sense_n[500] sense_n[501] sense_n[502] sense_n[503] sense_n[504]
++ sense_n[505] sense_n[506] sense_n[507] sense_n[508] sense_n[509] sense_n[50]
++ sense_n[510] sense_n[511] sense_n[512] sense_n[513] sense_n[514] sense_n[515]
++ sense_n[516] sense_n[517] sense_n[518] sense_n[519] sense_n[51] sense_n[520]
++ sense_n[521] sense_n[522] sense_n[523] sense_n[524] sense_n[525] sense_n[526]
++ sense_n[527] sense_n[528] sense_n[529] sense_n[52] sense_n[530] sense_n[531]
++ sense_n[532] sense_n[533] sense_n[534] sense_n[535] sense_n[536] sense_n[537]
++ sense_n[538] sense_n[539] sense_n[53] sense_n[540] sense_n[541] sense_n[542]
++ sense_n[543] sense_n[544] sense_n[545] sense_n[546] sense_n[547] sense_n[548]
++ sense_n[549] sense_n[54] sense_n[550] sense_n[551] sense_n[552] sense_n[553]
++ sense_n[554] sense_n[555] sense_n[556] sense_n[557] sense_n[558] sense_n[559]
++ sense_n[55] sense_n[560] sense_n[561] sense_n[562] sense_n[563] sense_n[564]
++ sense_n[565] sense_n[566] sense_n[567] sense_n[568] sense_n[569] sense_n[56]
++ sense_n[570] sense_n[571] sense_n[572] sense_n[573] sense_n[574] sense_n[575]
++ sense_n[576] sense_n[577] sense_n[578] sense_n[579] sense_n[57] sense_n[580]
++ sense_n[581] sense_n[582] sense_n[583] sense_n[584] sense_n[585] sense_n[586]
++ sense_n[587] sense_n[588] sense_n[589] sense_n[58] sense_n[590] sense_n[591]
++ sense_n[592] sense_n[593] sense_n[594] sense_n[595] sense_n[596] sense_n[597]
++ sense_n[598] sense_n[599] sense_n[59] sense_n[5] sense_n[600] sense_n[601]
++ sense_n[602] sense_n[603] sense_n[604] sense_n[605] sense_n[606] sense_n[607]
++ sense_n[608] sense_n[609] sense_n[60] sense_n[610] sense_n[611] sense_n[612]
++ sense_n[613] sense_n[614] sense_n[615] sense_n[616] sense_n[617] sense_n[618]
++ sense_n[619] sense_n[61] sense_n[620] sense_n[621] sense_n[622] sense_n[623]
++ sense_n[624] sense_n[625] sense_n[626] sense_n[627] sense_n[628] sense_n[629]
++ sense_n[62] sense_n[630] sense_n[631] sense_n[632] sense_n[633] sense_n[634]
++ sense_n[635] sense_n[636] sense_n[637] sense_n[638] sense_n[639] sense_n[63]
++ sense_n[640] sense_n[641] sense_n[642] sense_n[643] sense_n[644] sense_n[645]
++ sense_n[646] sense_n[647] sense_n[648] sense_n[649] sense_n[64] sense_n[650]
++ sense_n[651] sense_n[652] sense_n[653] sense_n[654] sense_n[655] sense_n[656]
++ sense_n[657] sense_n[658] sense_n[659] sense_n[65] sense_n[660] sense_n[661]
++ sense_n[662] sense_n[663] sense_n[664] sense_n[665] sense_n[666] sense_n[667]
++ sense_n[668] sense_n[669] sense_n[66] sense_n[670] sense_n[671] sense_n[672]
++ sense_n[673] sense_n[674] sense_n[675] sense_n[676] sense_n[677] sense_n[678]
++ sense_n[679] sense_n[67] sense_n[680] sense_n[681] sense_n[682] sense_n[683]
++ sense_n[684] sense_n[685] sense_n[686] sense_n[687] sense_n[688] sense_n[689]
++ sense_n[68] sense_n[690] sense_n[691] sense_n[692] sense_n[693] sense_n[694]
++ sense_n[695] sense_n[696] sense_n[697] sense_n[698] sense_n[699] sense_n[69]
++ sense_n[6] sense_n[700] sense_n[701] sense_n[702] sense_n[703] sense_n[704]
++ sense_n[705] sense_n[706] sense_n[707] sense_n[708] sense_n[709] sense_n[70]
++ sense_n[710] sense_n[711] sense_n[712] sense_n[713] sense_n[714] sense_n[715]
++ sense_n[716] sense_n[717] sense_n[718] sense_n[719] sense_n[71] sense_n[720]
++ sense_n[721] sense_n[722] sense_n[723] sense_n[724] sense_n[725] sense_n[726]
++ sense_n[727] sense_n[728] sense_n[729] sense_n[72] sense_n[730] sense_n[731]
++ sense_n[732] sense_n[733] sense_n[734] sense_n[735] sense_n[736] sense_n[737]
++ sense_n[738] sense_n[739] sense_n[73] sense_n[740] sense_n[741] sense_n[742]
++ sense_n[743] sense_n[744] sense_n[745] sense_n[746] sense_n[747] sense_n[748]
++ sense_n[749] sense_n[74] sense_n[750] sense_n[751] sense_n[752] sense_n[753]
++ sense_n[754] sense_n[755] sense_n[756] sense_n[757] sense_n[758] sense_n[759]
++ sense_n[75] sense_n[760] sense_n[761] sense_n[762] sense_n[763] sense_n[764]
++ sense_n[765] sense_n[766] sense_n[767] sense_n[768] sense_n[769] sense_n[76]
++ sense_n[770] sense_n[771] sense_n[772] sense_n[773] sense_n[774] sense_n[775]
++ sense_n[776] sense_n[777] sense_n[778] sense_n[779] sense_n[77] sense_n[780]
++ sense_n[781] sense_n[782] sense_n[783] sense_n[784] sense_n[785] sense_n[786]
++ sense_n[787] sense_n[788] sense_n[789] sense_n[78] sense_n[790] sense_n[791]
++ sense_n[792] sense_n[793] sense_n[794] sense_n[795] sense_n[796] sense_n[797]
++ sense_n[798] sense_n[799] sense_n[79] sense_n[7] sense_n[800] sense_n[801]
++ sense_n[802] sense_n[803] sense_n[804] sense_n[805] sense_n[806] sense_n[807]
++ sense_n[808] sense_n[809] sense_n[80] sense_n[810] sense_n[811] sense_n[812]
++ sense_n[813] sense_n[814] sense_n[815] sense_n[816] sense_n[817] sense_n[818]
++ sense_n[819] sense_n[81] sense_n[820] sense_n[821] sense_n[822] sense_n[823]
++ sense_n[824] sense_n[825] sense_n[826] sense_n[827] sense_n[828] sense_n[829]
++ sense_n[82] sense_n[830] sense_n[831] sense_n[832] sense_n[833] sense_n[834]
++ sense_n[835] sense_n[836] sense_n[837] sense_n[838] sense_n[839] sense_n[83]
++ sense_n[840] sense_n[841] sense_n[842] sense_n[843] sense_n[844] sense_n[845]
++ sense_n[846] sense_n[847] sense_n[848] sense_n[849] sense_n[84] sense_n[850]
++ sense_n[851] sense_n[852] sense_n[853] sense_n[854] sense_n[855] sense_n[856]
++ sense_n[857] sense_n[858] sense_n[859] sense_n[85] sense_n[860] sense_n[861]
++ sense_n[862] sense_n[863] sense_n[864] sense_n[865] sense_n[866] sense_n[867]
++ sense_n[868] sense_n[869] sense_n[86] sense_n[870] sense_n[871] sense_n[872]
++ sense_n[873] sense_n[874] sense_n[875] sense_n[876] sense_n[877] sense_n[878]
++ sense_n[879] sense_n[87] sense_n[880] sense_n[881] sense_n[882] sense_n[883]
++ sense_n[884] sense_n[885] sense_n[886] sense_n[887] sense_n[888] sense_n[889]
++ sense_n[88] sense_n[890] sense_n[891] sense_n[892] sense_n[893] sense_n[894]
++ sense_n[895] sense_n[896] sense_n[897] sense_n[898] sense_n[899] sense_n[89]
++ sense_n[8] sense_n[900] sense_n[901] sense_n[902] sense_n[903] sense_n[904]
++ sense_n[905] sense_n[906] sense_n[907] sense_n[908] sense_n[909] sense_n[90]
++ sense_n[910] sense_n[911] sense_n[912] sense_n[913] sense_n[914] sense_n[915]
++ sense_n[916] sense_n[917] sense_n[918] sense_n[919] sense_n[91] sense_n[920]
++ sense_n[921] sense_n[922] sense_n[923] sense_n[924] sense_n[925] sense_n[926]
++ sense_n[927] sense_n[928] sense_n[929] sense_n[92] sense_n[930] sense_n[931]
++ sense_n[932] sense_n[933] sense_n[934] sense_n[935] sense_n[936] sense_n[937]
++ sense_n[938] sense_n[939] sense_n[93] sense_n[940] sense_n[941] sense_n[942]
++ sense_n[943] sense_n[944] sense_n[945] sense_n[946] sense_n[947] sense_n[948]
++ sense_n[949] sense_n[94] sense_n[950] sense_n[951] sense_n[952] sense_n[953]
++ sense_n[954] sense_n[955] sense_n[956] sense_n[957] sense_n[958] sense_n[959]
++ sense_n[95] sense_n[960] sense_n[961] sense_n[962] sense_n[963] sense_n[964]
++ sense_n[965] sense_n[966] sense_n[967] sense_n[968] sense_n[969] sense_n[96]
++ sense_n[970] sense_n[971] sense_n[972] sense_n[973] sense_n[974] sense_n[975]
++ sense_n[976] sense_n[977] sense_n[978] sense_n[979] sense_n[97] sense_n[980]
++ sense_n[981] sense_n[982] sense_n[983] sense_n[984] sense_n[985] sense_n[986]
++ sense_n[987] sense_n[988] sense_n[989] sense_n[98] sense_n[990] sense_n[991]
++ sense_n[992] sense_n[993] sense_n[994] sense_n[995] sense_n[996] sense_n[997]
++ sense_n[998] sense_n[999] sense_n[99] sense_n[9]
+X$5 VGND excite \$I2 VDPWR OMEGA_TX
+X$255 VDPWR VGND bank_en[15] \$I96 sg13g2_buf_2
+X$256 VDPWR VGND bank_en[20] \$I128 sg13g2_buf_2
+X$257 VDPWR VGND bank_en[15] \$I94 sg13g2_buf_2
+X$258 VDPWR VGND bank_en[14] \$I90 sg13g2_buf_2
+X$259 VDPWR VGND bank_en[7] \$I46 sg13g2_buf_2
+X$260 VDPWR VGND bank_en[20] \$I126 sg13g2_buf_2
+X$261 VDPWR VGND bank_en[1] \$I14 sg13g2_buf_2
+X$262 VDPWR VGND bank_en[7] \$I48 sg13g2_buf_2
+X$263 VDPWR VGND bank_en[1] \$I12 sg13g2_buf_2
+X$264 VDPWR VGND bank_en[20] \$I124 sg13g2_buf_2
+X$265 VDPWR VGND bank_en[14] \$I92 sg13g2_buf_2
+X$266 VDPWR VGND bank_en[11] \$I72 sg13g2_buf_2
+X$267 VDPWR VGND bank_en[10] \$I67 sg13g2_buf_2
+X$268 VDPWR VGND bank_en[0] \$I4 sg13g2_buf_2
+X$269 VDPWR VGND bank_en[0] \$I8 sg13g2_buf_2
+X$271 VDPWR VGND bank_en[11] \$I70 sg13g2_buf_2
+X$272 VDPWR VGND bank_en[5] \$I34 sg13g2_buf_2
+X$273 VDPWR VGND bank_en[12] \$I80 sg13g2_buf_2
+X$274 VDPWR VGND bank_en[10] \$I65 sg13g2_buf_2
+X$275 VDPWR VGND bank_en[3] \$I26 sg13g2_buf_2
+X$276 VDPWR VGND bank_en[3] \$I24 sg13g2_buf_2
+X$277 VDPWR VGND bank_en[15] \$I98 sg13g2_buf_2
+X$278 VDPWR VGND bank_en[1] \$I10 sg13g2_buf_2
+X$279 VDPWR VGND bank_en[10] \$I68 sg13g2_buf_2
+X$280 VDPWR VGND bank_en[0] \$I6 sg13g2_buf_2
+X$281 VDPWR VGND bank_en[3] \$I22 sg13g2_buf_2
+X$282 VDPWR VGND bank_en[12] \$I78 sg13g2_buf_2
+X$283 VDPWR VGND bank_en[13] \$I86 sg13g2_buf_2
+X$284 VDPWR VGND bank_en[4] \$I32 sg13g2_buf_2
+X$285 VDPWR VGND bank_en[13] \$I84 sg13g2_buf_2
+X$286 VDPWR VGND bank_en[13] \$I82 sg13g2_buf_2
+X$287 VDPWR VGND bank_en[12] \$I76 sg13g2_buf_2
+X$288 VDPWR VGND bank_en[9] \$I59 sg13g2_buf_2
+X$289 VDPWR VGND bank_en[14] \$I88 sg13g2_buf_2
+X$290 VDPWR VGND bank_en[4] \$I29 sg13g2_buf_2
+X$291 VDPWR VGND bank_en[19] \$I122 sg13g2_buf_2
+X$292 VDPWR VGND bank_en[9] \$I61 sg13g2_buf_2
+X$293 VDPWR VGND bank_en[9] \$I62 sg13g2_buf_2
+X$294 VDPWR VGND bank_en[2] \$I20 sg13g2_buf_2
+X$295 VDPWR VGND bank_en[18] \$I112 sg13g2_buf_2
+X$296 VDPWR VGND bank_en[16] \$I100 sg13g2_buf_2
+X$297 VDPWR VGND bank_en[18] \$I114 sg13g2_buf_2
+X$298 VDPWR VGND bank_en[7] \$I50 sg13g2_buf_2
+X$299 VDPWR VGND bank_en[16] \$I102 sg13g2_buf_2
+X$300 VDPWR VGND bank_en[18] \$I116 sg13g2_buf_2
+X$301 VDPWR VGND bank_en[19] \$I120 sg13g2_buf_2
+X$302 VDPWR VGND bank_en[16] \$I104 sg13g2_buf_2
+X$303 VDPWR VGND bank_en[19] \$I118 sg13g2_buf_2
+X$304 VDPWR VGND bank_en[8] \$I52 sg13g2_buf_2
+X$305 VDPWR VGND bank_en[17] \$I110 sg13g2_buf_2
+X$306 VDPWR VGND bank_en[17] \$I106 sg13g2_buf_2
+X$307 VDPWR VGND bank_en[6] \$I42 sg13g2_buf_2
+X$308 VDPWR VGND bank_en[5] \$I36 sg13g2_buf_2
+X$309 VDPWR VGND bank_en[2] \$I18 sg13g2_buf_2
+X$310 VDPWR VGND bank_en[8] \$I54 sg13g2_buf_2
+X$311 VDPWR VGND bank_en[8] \$I56 sg13g2_buf_2
+X$312 VDPWR VGND bank_en[11] \$I74 sg13g2_buf_2
+X$313 VDPWR VGND bank_en[2] \$I16 sg13g2_buf_2
+X$314 VDPWR VGND bank_en[4] \$I31 sg13g2_buf_2
+X$315 VDPWR VGND bank_en[6] \$I44 sg13g2_buf_2
+X$316 VDPWR VGND bank_en[17] \$I108 sg13g2_buf_2
+X$317 VDPWR VGND bank_en[5] \$I38 sg13g2_buf_2
+X$318 VDPWR VGND bank_en[6] \$I40 sg13g2_buf_2
+X$319 VDPWR VGND bank_en[4] \$I30 sg13g2_buf_2
+X$320 VDPWR VGND bank_en[0] \$I5 sg13g2_buf_2
+X$321 VDPWR VGND bank_en[17] \$I105 sg13g2_buf_2
+X$322 VDPWR VGND bank_en[1] \$I9 sg13g2_buf_2
+X$323 VDPWR VGND bank_en[5] \$I33 sg13g2_buf_2
+X$324 VDPWR VGND bank_en[3] \$I23 sg13g2_buf_2
+X$325 VDPWR VGND bank_en[9] \$I57 sg13g2_buf_2
+X$326 VDPWR VGND bank_en[18] \$I113 sg13g2_buf_2
+X$327 VDPWR VGND bank_en[13] \$I85 sg13g2_buf_2
+X$328 VDPWR VGND bank_en[8] \$I55 sg13g2_buf_2
+X$329 VDPWR VGND bank_en[10] \$I66 sg13g2_buf_2
+X$330 VDPWR VGND bank_en[8] \$I53 sg13g2_buf_2
+X$331 VDPWR VGND bank_en[17] \$I107 sg13g2_buf_2
+X$332 VDPWR VGND bank_en[6] \$I41 sg13g2_buf_2
+X$333 VDPWR VGND bank_en[0] \$I7 sg13g2_buf_2
+X$334 VDPWR VGND bank_en[17] \$I109 sg13g2_buf_2
+X$335 VDPWR VGND bank_en[5] \$I35 sg13g2_buf_2
+X$336 VDPWR VGND bank_en[4] \$I27 sg13g2_buf_2
+X$337 VDPWR VGND bank_en[11] \$I69 sg13g2_buf_2
+X$338 VDPWR VGND bank_en[12] \$I79 sg13g2_buf_2
+X$339 VDPWR VGND bank_en[3] \$I25 sg13g2_buf_2
+X$340 VDPWR VGND bank_en[6] \$I43 sg13g2_buf_2
+X$341 VDPWR VGND bank_en[18] \$I111 sg13g2_buf_2
+X$342 VDPWR VGND bank_en[11] \$I73 sg13g2_buf_2
+X$343 VDPWR VGND bank_en[2] \$I19 sg13g2_buf_2
+X$344 VDPWR VGND bank_en[8] \$I51 sg13g2_buf_2
+X$345 VDPWR VGND bank_en[15] \$I97 sg13g2_buf_2
+X$346 VDPWR VGND bank_en[11] \$I71 sg13g2_buf_2
+X$347 VDPWR VGND bank_en[15] \$I95 sg13g2_buf_2
+X$348 VDPWR VGND bank_en[19] \$I119 sg13g2_buf_2
+X$349 VDPWR VGND bank_en[13] \$I81 sg13g2_buf_2
+X$350 VDPWR VGND bank_en[15] \$I93 sg13g2_buf_2
+X$351 VDPWR VGND bank_en[1] \$I13 sg13g2_buf_2
+X$352 VDPWR VGND bank_en[1] \$I11 sg13g2_buf_2
+X$353 VDPWR VGND bank_en[3] \$I21 sg13g2_buf_2
+X$354 VDPWR VGND bank_en[20] \$I127 sg13g2_buf_2
+X$355 VDPWR VGND bank_en[19] \$I117 sg13g2_buf_2
+X$356 VDPWR VGND bank_en[2] \$I15 sg13g2_buf_2
+X$357 VDPWR VGND bank_en[7] \$I47 sg13g2_buf_2
+X$358 VDPWR VGND bank_en[2] \$I17 sg13g2_buf_2
+X$359 VDPWR VGND bank_en[14] \$I91 sg13g2_buf_2
+X$360 VDPWR VGND bank_en[10] \$I64 sg13g2_buf_2
+X$361 VDPWR VGND bank_en[14] \$I89 sg13g2_buf_2
+X$362 VDPWR VGND bank_en[10] \$I63 sg13g2_buf_2
+X$363 VDPWR VGND bank_en[7] \$I49 sg13g2_buf_2
+X$364 VDPWR VGND bank_en[6] \$I39 sg13g2_buf_2
+X$365 VDPWR VGND bank_en[7] \$I45 sg13g2_buf_2
+X$366 VDPWR VGND bank_en[12] \$I77 sg13g2_buf_2
+X$367 VDPWR VGND bank_en[4] \$I28 sg13g2_buf_2
+X$368 VDPWR VGND bank_en[13] \$I83 sg13g2_buf_2
+X$369 VDPWR VGND bank_en[9] \$I58 sg13g2_buf_2
+X$370 VDPWR VGND bank_en[5] \$I37 sg13g2_buf_2
+X$371 VDPWR VGND bank_en[19] \$I121 sg13g2_buf_2
+X$372 VDPWR VGND bank_en[14] \$I87 sg13g2_buf_2
+X$373 VDPWR VGND bank_en[16] \$I103 sg13g2_buf_2
+X$374 VDPWR VGND bank_en[9] \$I60 sg13g2_buf_2
+X$375 VDPWR VGND bank_en[16] \$I99 sg13g2_buf_2
+X$376 VDPWR VGND bank_en[12] \$I75 sg13g2_buf_2
+X$377 VDPWR VGND bank_en[20] \$I123 sg13g2_buf_2
+X$378 VDPWR VGND bank_en[16] \$I101 sg13g2_buf_2
+X$379 VDPWR VGND bank_en[20] \$I125 sg13g2_buf_2
+X$380 VDPWR VGND bank_en[18] \$I115 sg13g2_buf_2
+X$381 \$I2 VDPWR VGND sg13g2_antennanp
+X$382 VGND sense_n[0] VDPWR \$I3 \$I2 OMEGA_RX
+X$383 VGND sense_n[115] VDPWR \$I16 \$I2 OMEGA_RX
+X$384 VGND sense_n[103] VDPWR \$I16 \$I2 OMEGA_RX
+X$385 VGND sense_n[19] VDPWR \$I4 \$I2 OMEGA_RX
+X$386 VGND sense_n[140] VDPWR \$I17 \$I2 OMEGA_RX
+X$387 VGND sense_n[682] VDPWR \$I91 \$I2 OMEGA_RX
+X$388 VGND sense_n[152] VDPWR \$I23 \$I2 OMEGA_RX
+X$389 VGND sense_n[670] VDPWR \$I85 \$I2 OMEGA_RX
+X$390 VGND sense_n[176] VDPWR \$I23 \$I2 OMEGA_RX
+X$391 VGND sense_n[164] VDPWR \$I23 \$I2 OMEGA_RX
+X$392 VGND sense_n[7] VDPWR \$I4 \$I2 OMEGA_RX
+X$393 VGND sense_n[695] VDPWR \$I92 \$I2 OMEGA_RX
+X$394 VGND sense_n[717] VDPWR \$I90 \$I2 OMEGA_RX
+X$395 VGND sense_n[743] VDPWR \$I98 \$I2 OMEGA_RX
+X$396 VGND sense_n[742] VDPWR \$I97 \$I2 OMEGA_RX
+X$397 VGND sense_n[694] VDPWR \$I91 \$I2 OMEGA_RX
+X$398 VGND sense_n[719] VDPWR \$I92 \$I2 OMEGA_RX
+X$399 VGND sense_n[705] VDPWR \$I90 \$I2 OMEGA_RX
+X$400 VGND sense_n[234] VDPWR \$I27 \$I2 OMEGA_RX
+X$401 VGND sense_n[693] VDPWR \$I90 \$I2 OMEGA_RX
+X$402 VGND sense_n[513] VDPWR \$I65 \$I2 OMEGA_RX
+X$403 VGND sense_n[174] VDPWR \$I21 \$I2 OMEGA_RX
+X$404 VGND sense_n[669] VDPWR \$I84 \$I2 OMEGA_RX
+X$405 VGND sense_n[126] VDPWR \$I15 \$I2 OMEGA_RX
+X$406 VGND sense_n[138] VDPWR \$I15 \$I2 OMEGA_RX
+X$407 VGND sense_n[657] VDPWR \$I84 \$I2 OMEGA_RX
+X$408 VGND sense_n[645] VDPWR \$I84 \$I2 OMEGA_RX
+X$409 VGND sense_n[162] VDPWR \$I21 \$I2 OMEGA_RX
+X$410 VGND sense_n[633] VDPWR \$I84 \$I2 OMEGA_RX
+X$411 VGND sense_n[150] VDPWR \$I21 \$I2 OMEGA_RX
+X$412 VGND sense_n[681] VDPWR \$I90 \$I2 OMEGA_RX
+X$413 VGND sense_n[128] VDPWR \$I17 \$I2 OMEGA_RX
+X$414 VGND sense_n[707] VDPWR \$I92 \$I2 OMEGA_RX
+X$415 VGND sense_n[634] VDPWR \$I85 \$I2 OMEGA_RX
+X$416 VGND sense_n[561] VDPWR \$I72 \$I2 OMEGA_RX
+X$417 VGND sense_n[573] VDPWR \$I72 \$I2 OMEGA_RX
+X$418 VGND sense_n[646] VDPWR \$I85 \$I2 OMEGA_RX
+X$419 VGND sense_n[585] VDPWR \$I78 \$I2 OMEGA_RX
+X$420 VGND sense_n[597] VDPWR \$I78 \$I2 OMEGA_RX
+X$421 VGND sense_n[718] VDPWR \$I91 \$I2 OMEGA_RX
+X$422 VGND sense_n[729] VDPWR \$I96 \$I2 OMEGA_RX
+X$423 VGND sense_n[621] VDPWR \$I78 \$I2 OMEGA_RX
+X$424 VGND sense_n[731] VDPWR \$I98 \$I2 OMEGA_RX
+X$425 VGND sense_n[549] VDPWR \$I72 \$I2 OMEGA_RX
+X$426 VGND sense_n[537] VDPWR \$I72 \$I2 OMEGA_RX
+X$427 VGND sense_n[525] VDPWR \$I65 \$I2 OMEGA_RX
+X$428 VGND sense_n[706] VDPWR \$I91 \$I2 OMEGA_RX
+X$429 VGND sense_n[730] VDPWR \$I97 \$I2 OMEGA_RX
+X$430 VGND sense_n[741] VDPWR \$I96 \$I2 OMEGA_RX
+X$431 VGND sense_n[210] VDPWR \$I27 \$I2 OMEGA_RX
+X$432 VGND sense_n[609] VDPWR \$I78 \$I2 OMEGA_RX
+X$433 VGND sense_n[107] VDPWR \$I20 \$I2 OMEGA_RX
+X$434 VGND sense_n[71] VDPWR \$I14 \$I2 OMEGA_RX
+X$435 VGND sense_n[922] VDPWR \$I121 \$I2 OMEGA_RX
+X$436 VGND sense_n[886] VDPWR \$I115 \$I2 OMEGA_RX
+X$437 VGND sense_n[910] VDPWR \$I115 \$I2 OMEGA_RX
+X$438 VGND sense_n[898] VDPWR \$I115 \$I2 OMEGA_RX
+X$439 VGND sense_n[934] VDPWR \$I121 \$I2 OMEGA_RX
+X$440 VGND sense_n[83] VDPWR \$I14 \$I2 OMEGA_RX
+X$441 VGND sense_n[970] VDPWR \$I127 \$I2 OMEGA_RX
+X$442 VGND sense_n[958] VDPWR \$I121 \$I2 OMEGA_RX
+X$443 VGND sense_n[658] VDPWR \$I85 \$I2 OMEGA_RX
+X$444 VGND sense_n[119] VDPWR \$I20 \$I2 OMEGA_RX
+X$445 VGND sense_n[994] VDPWR \$I127 \$I2 OMEGA_RX
+X$446 VGND sense_n[946] VDPWR \$I121 \$I2 OMEGA_RX
+X$447 VGND sense_n[95] VDPWR \$I14 \$I2 OMEGA_RX
+X$448 VGND sense_n[118] VDPWR \$I19 \$I2 OMEGA_RX
+X$449 VGND sense_n[94] VDPWR \$I13 \$I2 OMEGA_RX
+X$450 VGND sense_n[82] VDPWR \$I13 \$I2 OMEGA_RX
+X$451 VGND sense_n[70] VDPWR \$I13 \$I2 OMEGA_RX
+X$452 VGND sense_n[106] VDPWR \$I19 \$I2 OMEGA_RX
+X$453 VGND sense_n[22] VDPWR \$I7 \$I2 OMEGA_RX
+X$454 VGND sense_n[982] VDPWR \$I127 \$I2 OMEGA_RX
+X$455 VGND sense_n[978] VDPWR \$I123 \$I2 OMEGA_RX
+X$456 VGND sense_n[44] VDPWR \$I5 \$I2 OMEGA_RX
+X$457 VGND sense_n[992] VDPWR \$I125 \$I2 OMEGA_RX
+X$458 VGND sense_n[956] VDPWR \$I119 \$I2 OMEGA_RX
+X$459 VGND sense_n[944] VDPWR \$I119 \$I2 OMEGA_RX
+X$460 VGND sense_n[968] VDPWR \$I125 \$I2 OMEGA_RX
+X$461 VGND sense_n[980] VDPWR \$I125 \$I2 OMEGA_RX
+X$462 VGND sense_n[919] VDPWR \$I118 \$I2 OMEGA_RX
+X$463 VGND sense_n[955] VDPWR \$I118 \$I2 OMEGA_RX
+X$464 VGND sense_n[943] VDPWR \$I118 \$I2 OMEGA_RX
+X$465 VGND sense_n[923] VDPWR \$I122 \$I2 OMEGA_RX
+X$466 VGND sense_n[991] VDPWR \$I124 \$I2 OMEGA_RX
+X$467 VGND sense_n[907] VDPWR \$I112 \$I2 OMEGA_RX
+X$468 VGND sense_n[931] VDPWR \$I118 \$I2 OMEGA_RX
+X$469 VGND sense_n[979] VDPWR \$I124 \$I2 OMEGA_RX
+X$470 VGND sense_n[883] VDPWR \$I112 \$I2 OMEGA_RX
+X$471 VGND sense_n[967] VDPWR \$I124 \$I2 OMEGA_RX
+X$472 VGND sense_n[935] VDPWR \$I122 \$I2 OMEGA_RX
+X$473 VGND sense_n[899] VDPWR \$I116 \$I2 OMEGA_RX
+X$474 VGND sense_n[911] VDPWR \$I116 \$I2 OMEGA_RX
+X$475 VGND sense_n[887] VDPWR \$I116 \$I2 OMEGA_RX
+X$476 VGND sense_n[895] VDPWR \$I112 \$I2 OMEGA_RX
+X$477 VGND sense_n[813] VDPWR \$I102 \$I2 OMEGA_RX
+X$478 VGND sense_n[801] VDPWR \$I102 \$I2 OMEGA_RX
+X$479 VGND sense_n[789] VDPWR \$I102 \$I2 OMEGA_RX
+X$480 VGND sense_n[777] VDPWR \$I102 \$I2 OMEGA_RX
+X$481 VGND sense_n[765] VDPWR \$I96 \$I2 OMEGA_RX
+X$482 VGND sense_n[47] VDPWR \$I8 \$I2 OMEGA_RX
+X$483 VGND sense_n[755] VDPWR \$I98 \$I2 OMEGA_RX
+X$484 VGND sense_n[754] VDPWR \$I97 \$I2 OMEGA_RX
+X$485 VGND sense_n[753] VDPWR \$I96 \$I2 OMEGA_RX
+X$486 VGND sense_n[59] VDPWR \$I14 \$I2 OMEGA_RX
+X$487 VGND sense_n[971] VDPWR \$I128 \$I2 OMEGA_RX
+X$488 VGND sense_n[751] VDPWR \$I94 \$I2 OMEGA_RX
+X$489 VGND sense_n[750] VDPWR \$I93 \$I2 OMEGA_RX
+X$490 VGND sense_n[23] VDPWR \$I8 \$I2 OMEGA_RX
+X$491 VGND sense_n[503] VDPWR \$I67 \$I2 OMEGA_RX
+X$492 VGND sense_n[11] VDPWR \$I8 \$I2 OMEGA_RX
+X$493 VGND sense_n[502] VDPWR \$I66 \$I2 OMEGA_RX
+X$494 VGND sense_n[501] VDPWR \$I65 \$I2 OMEGA_RX
+X$495 VGND sense_n[35] VDPWR \$I8 \$I2 OMEGA_RX
+X$496 VGND sense_n[500] VDPWR \$I64 \$I2 OMEGA_RX
+X$497 VGND sense_n[499] VDPWR \$I68 \$I2 OMEGA_RX
+X$498 VGND sense_n[752] VDPWR \$I95 \$I2 OMEGA_RX
+X$499 VGND sense_n[995] VDPWR \$I128 \$I2 OMEGA_RX
+X$500 VGND sense_n[947] VDPWR \$I122 \$I2 OMEGA_RX
+X$501 VGND sense_n[983] VDPWR \$I128 \$I2 OMEGA_RX
+X$502 VGND sense_n[959] VDPWR \$I122 \$I2 OMEGA_RX
+X$503 VGND sense_n[10] VDPWR \$I7 \$I2 OMEGA_RX
+X$504 VGND sense_n[46] VDPWR \$I7 \$I2 OMEGA_RX
+X$505 VGND sense_n[58] VDPWR \$I13 \$I2 OMEGA_RX
+X$506 VGND sense_n[34] VDPWR \$I7 \$I2 OMEGA_RX
+X$507 VGND sense_n[993] VDPWR \$I126 \$I2 OMEGA_RX
+X$508 VGND sense_n[981] VDPWR \$I126 \$I2 OMEGA_RX
+X$509 VGND sense_n[825] VDPWR \$I108 \$I2 OMEGA_RX
+X$510 VGND sense_n[957] VDPWR \$I120 \$I2 OMEGA_RX
+X$511 VGND sense_n[945] VDPWR \$I120 \$I2 OMEGA_RX
+X$512 VGND sense_n[933] VDPWR \$I120 \$I2 OMEGA_RX
+X$513 VGND sense_n[921] VDPWR \$I120 \$I2 OMEGA_RX
+X$514 VGND sense_n[909] VDPWR \$I114 \$I2 OMEGA_RX
+X$515 VGND sense_n[897] VDPWR \$I114 \$I2 OMEGA_RX
+X$516 VGND sense_n[885] VDPWR \$I114 \$I2 OMEGA_RX
+X$517 VGND sense_n[873] VDPWR \$I114 \$I2 OMEGA_RX
+X$518 VGND sense_n[861] VDPWR \$I108 \$I2 OMEGA_RX
+X$519 VGND sense_n[849] VDPWR \$I108 \$I2 OMEGA_RX
+X$520 VGND sense_n[837] VDPWR \$I108 \$I2 OMEGA_RX
+X$521 VGND sense_n[969] VDPWR \$I126 \$I2 OMEGA_RX
+X$522 VGND sense_n[863] VDPWR \$I110 \$I2 OMEGA_RX
+X$523 VGND sense_n[68] VDPWR \$I11 \$I2 OMEGA_RX
+X$524 VGND sense_n[851] VDPWR \$I110 \$I2 OMEGA_RX
+X$525 VGND sense_n[839] VDPWR \$I110 \$I2 OMEGA_RX
+X$526 VGND sense_n[104] VDPWR \$I17 \$I2 OMEGA_RX
+X$527 VGND sense_n[80] VDPWR \$I11 \$I2 OMEGA_RX
+X$528 VGND sense_n[92] VDPWR \$I11 \$I2 OMEGA_RX
+X$529 VGND sense_n[815] VDPWR \$I104 \$I2 OMEGA_RX
+X$530 VGND sense_n[78] VDPWR \$I9 \$I2 OMEGA_RX
+X$531 VGND sense_n[814] VDPWR \$I103 \$I2 OMEGA_RX
+X$532 VGND sense_n[954] VDPWR \$I117 \$I2 OMEGA_RX
+X$533 VGND sense_n[114] VDPWR \$I15 \$I2 OMEGA_RX
+X$534 VGND sense_n[102] VDPWR \$I15 \$I2 OMEGA_RX
+X$535 VGND sense_n[800] VDPWR \$I101 \$I2 OMEGA_RX
+X$536 VGND sense_n[776] VDPWR \$I101 \$I2 OMEGA_RX
+X$537 VGND sense_n[66] VDPWR \$I9 \$I2 OMEGA_RX
+X$538 VGND sense_n[764] VDPWR \$I95 \$I2 OMEGA_RX
+X$539 VGND sense_n[788] VDPWR \$I101 \$I2 OMEGA_RX
+X$540 VGND sense_n[18] VDPWR \$I3 \$I2 OMEGA_RX
+X$541 VGND sense_n[42] VDPWR \$I3 \$I2 OMEGA_RX
+X$542 VGND sense_n[774] VDPWR \$I99 \$I2 OMEGA_RX
+X$543 VGND sense_n[90] VDPWR \$I9 \$I2 OMEGA_RX
+X$544 VGND sense_n[31] VDPWR \$I4 \$I2 OMEGA_RX
+X$545 VGND sense_n[43] VDPWR \$I4 \$I2 OMEGA_RX
+X$546 VGND sense_n[779] VDPWR \$I104 \$I2 OMEGA_RX
+X$547 VGND sense_n[767] VDPWR \$I98 \$I2 OMEGA_RX
+X$548 VGND sense_n[803] VDPWR \$I104 \$I2 OMEGA_RX
+X$549 VGND sense_n[55] VDPWR \$I10 \$I2 OMEGA_RX
+X$550 VGND sense_n[791] VDPWR \$I104 \$I2 OMEGA_RX
+X$551 VGND sense_n[766] VDPWR \$I97 \$I2 OMEGA_RX
+X$552 VGND sense_n[802] VDPWR \$I103 \$I2 OMEGA_RX
+X$553 VGND sense_n[778] VDPWR \$I103 \$I2 OMEGA_RX
+X$554 VGND sense_n[827] VDPWR \$I110 \$I2 OMEGA_RX
+X$555 VGND sense_n[826] VDPWR \$I109 \$I2 OMEGA_RX
+X$556 VGND sense_n[862] VDPWR \$I109 \$I2 OMEGA_RX
+X$557 VGND sense_n[874] VDPWR \$I115 \$I2 OMEGA_RX
+X$558 VGND sense_n[67] VDPWR \$I10 \$I2 OMEGA_RX
+X$559 VGND sense_n[838] VDPWR \$I109 \$I2 OMEGA_RX
+X$560 VGND sense_n[79] VDPWR \$I10 \$I2 OMEGA_RX
+X$561 VGND sense_n[850] VDPWR \$I109 \$I2 OMEGA_RX
+X$562 VGND sense_n[875] VDPWR \$I116 \$I2 OMEGA_RX
+X$563 VGND sense_n[91] VDPWR \$I10 \$I2 OMEGA_RX
+X$564 VGND sense_n[116] VDPWR \$I17 \$I2 OMEGA_RX
+X$565 VGND sense_n[790] VDPWR \$I103 \$I2 OMEGA_RX
+X$566 VGND sense_n[871] VDPWR \$I112 \$I2 OMEGA_RX
+X$567 VGND sense_n[859] VDPWR \$I106 \$I2 OMEGA_RX
+X$568 VGND sense_n[847] VDPWR \$I106 \$I2 OMEGA_RX
+X$569 VGND sense_n[835] VDPWR \$I106 \$I2 OMEGA_RX
+X$570 VGND sense_n[20] VDPWR \$I5 \$I2 OMEGA_RX
+X$571 VGND sense_n[896] VDPWR \$I113 \$I2 OMEGA_RX
+X$572 VGND sense_n[884] VDPWR \$I113 \$I2 OMEGA_RX
+X$573 VGND sense_n[56] VDPWR \$I11 \$I2 OMEGA_RX
+X$574 VGND sense_n[920] VDPWR \$I119 \$I2 OMEGA_RX
+X$575 VGND sense_n[32] VDPWR \$I5 \$I2 OMEGA_RX
+X$576 VGND sense_n[798] VDPWR \$I99 \$I2 OMEGA_RX
+X$577 VGND sense_n[932] VDPWR \$I119 \$I2 OMEGA_RX
+X$578 VGND sense_n[906] VDPWR \$I111 \$I2 OMEGA_RX
+X$579 VGND sense_n[8] VDPWR \$I5 \$I2 OMEGA_RX
+X$580 VGND sense_n[930] VDPWR \$I117 \$I2 OMEGA_RX
+X$581 VGND sense_n[918] VDPWR \$I117 \$I2 OMEGA_RX
+X$582 VGND sense_n[894] VDPWR \$I111 \$I2 OMEGA_RX
+X$583 VGND sense_n[882] VDPWR \$I111 \$I2 OMEGA_RX
+X$584 VGND sense_n[990] VDPWR \$I123 \$I2 OMEGA_RX
+X$585 VGND sense_n[942] VDPWR \$I117 \$I2 OMEGA_RX
+X$586 VGND sense_n[966] VDPWR \$I123 \$I2 OMEGA_RX
+X$587 VGND sense_n[908] VDPWR \$I113 \$I2 OMEGA_RX
+X$588 VGND sense_n[762] VDPWR \$I93 \$I2 OMEGA_RX
+X$589 VGND sense_n[786] VDPWR \$I99 \$I2 OMEGA_RX
+X$590 VGND sense_n[822] VDPWR \$I105 \$I2 OMEGA_RX
+X$591 VGND sense_n[54] VDPWR \$I9 \$I2 OMEGA_RX
+X$592 VGND sense_n[858] VDPWR \$I105 \$I2 OMEGA_RX
+X$593 VGND sense_n[834] VDPWR \$I105 \$I2 OMEGA_RX
+X$594 VGND sense_n[870] VDPWR \$I111 \$I2 OMEGA_RX
+X$595 VGND sense_n[846] VDPWR \$I105 \$I2 OMEGA_RX
+X$596 VGND sense_n[824] VDPWR \$I107 \$I2 OMEGA_RX
+X$597 VGND sense_n[860] VDPWR \$I107 \$I2 OMEGA_RX
+X$598 VGND sense_n[775] VDPWR \$I100 \$I2 OMEGA_RX
+X$599 VGND sense_n[836] VDPWR \$I107 \$I2 OMEGA_RX
+X$600 VGND sense_n[6] VDPWR \$I3 \$I2 OMEGA_RX
+X$601 VGND sense_n[848] VDPWR \$I107 \$I2 OMEGA_RX
+X$602 VGND sense_n[872] VDPWR \$I113 \$I2 OMEGA_RX
+X$603 VGND sense_n[823] VDPWR \$I106 \$I2 OMEGA_RX
+X$604 VGND sense_n[812] VDPWR \$I101 \$I2 OMEGA_RX
+X$605 VGND sense_n[811] VDPWR \$I100 \$I2 OMEGA_RX
+X$606 VGND sense_n[810] VDPWR \$I99 \$I2 OMEGA_RX
+X$607 VGND sense_n[763] VDPWR \$I94 \$I2 OMEGA_RX
+X$608 VGND sense_n[799] VDPWR \$I100 \$I2 OMEGA_RX
+X$609 VGND sense_n[787] VDPWR \$I100 \$I2 OMEGA_RX
+X$610 VGND sense_n[30] VDPWR \$I3 \$I2 OMEGA_RX
+X$611 VGND sense_n[345] VDPWR \$I48 \$I2 OMEGA_RX
+X$612 VGND sense_n[333] VDPWR \$I42 \$I2 OMEGA_RX
+X$613 VGND sense_n[321] VDPWR \$I42 \$I2 OMEGA_RX
+X$614 VGND sense_n[309] VDPWR \$I42 \$I2 OMEGA_RX
+X$615 VGND sense_n[498] VDPWR \$I63 \$I2 OMEGA_RX
+X$616 VGND sense_n[285] VDPWR \$I36 \$I2 OMEGA_RX
+X$617 VGND sense_n[273] VDPWR \$I36 \$I2 OMEGA_RX
+X$618 VGND sense_n[261] VDPWR \$I36 \$I2 OMEGA_RX
+X$619 VGND sense_n[33] VDPWR \$I6 \$I2 OMEGA_RX
+X$620 VGND sense_n[45] VDPWR \$I6 \$I2 OMEGA_RX
+X$621 VGND sense_n[251] VDPWR \$I38 \$I2 OMEGA_RX
+X$622 VGND sense_n[584] VDPWR \$I77 \$I2 OMEGA_RX
+X$623 VGND sense_n[57] VDPWR \$I12 \$I2 OMEGA_RX
+X$624 VGND sense_n[249] VDPWR \$I36 \$I2 OMEGA_RX
+X$625 VGND sense_n[248] VDPWR \$I35 \$I2 OMEGA_RX
+X$626 VGND sense_n[69] VDPWR \$I12 \$I2 OMEGA_RX
+X$627 VGND sense_n[247] VDPWR \$I34 \$I2 OMEGA_RX
+X$628 VGND sense_n[246] VDPWR \$I33 \$I2 OMEGA_RX
+X$629 VGND sense_n[81] VDPWR \$I12 \$I2 OMEGA_RX
+X$630 VGND sense_n[539] VDPWR \$I74 \$I2 OMEGA_RX
+X$631 VGND sense_n[93] VDPWR \$I12 \$I2 OMEGA_RX
+X$632 VGND sense_n[190] VDPWR \$I25 \$I2 OMEGA_RX
+X$633 VGND sense_n[191] VDPWR \$I26 \$I2 OMEGA_RX
+X$634 VGND sense_n[551] VDPWR \$I74 \$I2 OMEGA_RX
+X$635 VGND sense_n[250] VDPWR \$I37 \$I2 OMEGA_RX
+X$636 VGND sense_n[165] VDPWR \$I24 \$I2 OMEGA_RX
+X$637 VGND sense_n[491] VDPWR \$I67 \$I2 OMEGA_RX
+X$638 VGND sense_n[177] VDPWR \$I24 \$I2 OMEGA_RX
+X$639 VGND sense_n[189] VDPWR \$I24 \$I2 OMEGA_RX
+X$640 VGND sense_n[201] VDPWR \$I29 \$I2 OMEGA_RX
+X$641 VGND sense_n[213] VDPWR \$I29 \$I2 OMEGA_RX
+X$642 VGND sense_n[225] VDPWR \$I29 \$I2 OMEGA_RX
+X$643 VGND sense_n[443] VDPWR \$I61 \$I2 OMEGA_RX
+X$644 VGND sense_n[442] VDPWR \$I60 \$I2 OMEGA_RX
+X$645 VGND sense_n[237] VDPWR \$I29 \$I2 OMEGA_RX
+X$646 VGND sense_n[105] VDPWR \$I18 \$I2 OMEGA_RX
+X$647 VGND sense_n[357] VDPWR \$I48 \$I2 OMEGA_RX
+X$648 VGND sense_n[21] VDPWR \$I6 \$I2 OMEGA_RX
+X$649 VGND sense_n[489] VDPWR \$I65 \$I2 OMEGA_RX
+X$650 VGND sense_n[477] VDPWR \$I59 \$I2 OMEGA_RX
+X$651 VGND sense_n[465] VDPWR \$I59 \$I2 OMEGA_RX
+X$652 VGND sense_n[453] VDPWR \$I59 \$I2 OMEGA_RX
+X$653 VGND sense_n[441] VDPWR \$I59 \$I2 OMEGA_RX
+X$654 VGND sense_n[429] VDPWR \$I54 \$I2 OMEGA_RX
+X$655 VGND sense_n[417] VDPWR \$I54 \$I2 OMEGA_RX
+X$656 VGND sense_n[405] VDPWR \$I54 \$I2 OMEGA_RX
+X$657 VGND sense_n[393] VDPWR \$I54 \$I2 OMEGA_RX
+X$658 VGND sense_n[381] VDPWR \$I48 \$I2 OMEGA_RX
+X$659 VGND sense_n[369] VDPWR \$I48 \$I2 OMEGA_RX
+X$660 VGND sense_n[9] VDPWR \$I6 \$I2 OMEGA_RX
+X$661 VGND sense_n[130] VDPWR \$I19 \$I2 OMEGA_RX
+X$662 VGND sense_n[562] VDPWR \$I73 \$I2 OMEGA_RX
+X$663 VGND sense_n[154] VDPWR \$I25 \$I2 OMEGA_RX
+X$664 VGND sense_n[178] VDPWR \$I25 \$I2 OMEGA_RX
+X$665 VGND sense_n[512] VDPWR \$I64 \$I2 OMEGA_RX
+X$666 VGND sense_n[548] VDPWR \$I71 \$I2 OMEGA_RX
+X$667 VGND sense_n[524] VDPWR \$I64 \$I2 OMEGA_RX
+X$668 VGND sense_n[166] VDPWR \$I25 \$I2 OMEGA_RX
+X$669 VGND sense_n[536] VDPWR \$I71 \$I2 OMEGA_RX
+X$670 VGND sense_n[534] VDPWR \$I69 \$I2 OMEGA_RX
+X$671 VGND sense_n[510] VDPWR \$I63 \$I2 OMEGA_RX
+X$672 VGND sense_n[527] VDPWR \$I67 \$I2 OMEGA_RX
+X$673 VGND sense_n[522] VDPWR \$I63 \$I2 OMEGA_RX
+X$674 VGND sense_n[618] VDPWR \$I75 \$I2 OMEGA_RX
+X$675 VGND sense_n[594] VDPWR \$I75 \$I2 OMEGA_RX
+X$676 VGND sense_n[606] VDPWR \$I75 \$I2 OMEGA_RX
+X$677 VGND sense_n[570] VDPWR \$I69 \$I2 OMEGA_RX
+X$678 VGND sense_n[143] VDPWR \$I20 \$I2 OMEGA_RX
+X$679 VGND sense_n[582] VDPWR \$I75 \$I2 OMEGA_RX
+X$680 VGND sense_n[131] VDPWR \$I20 \$I2 OMEGA_RX
+X$681 VGND sense_n[596] VDPWR \$I77 \$I2 OMEGA_RX
+X$682 VGND sense_n[155] VDPWR \$I26 \$I2 OMEGA_RX
+X$683 VGND sense_n[620] VDPWR \$I77 \$I2 OMEGA_RX
+X$684 VGND sense_n[572] VDPWR \$I71 \$I2 OMEGA_RX
+X$685 VGND sense_n[546] VDPWR \$I69 \$I2 OMEGA_RX
+X$686 VGND sense_n[515] VDPWR \$I67 \$I2 OMEGA_RX
+X$687 VGND sense_n[526] VDPWR \$I66 \$I2 OMEGA_RX
+X$688 VGND sense_n[550] VDPWR \$I73 \$I2 OMEGA_RX
+X$689 VGND sense_n[514] VDPWR \$I66 \$I2 OMEGA_RX
+X$690 VGND sense_n[538] VDPWR \$I73 \$I2 OMEGA_RX
+X$691 VGND sense_n[586] VDPWR \$I79 \$I2 OMEGA_RX
+X$692 VGND sense_n[622] VDPWR \$I79 \$I2 OMEGA_RX
+X$693 VGND sense_n[610] VDPWR \$I79 \$I2 OMEGA_RX
+X$694 VGND sense_n[598] VDPWR \$I79 \$I2 OMEGA_RX
+X$695 VGND sense_n[574] VDPWR \$I73 \$I2 OMEGA_RX
+X$696 VGND sense_n[215] VDPWR \$I31 \$I2 OMEGA_RX
+X$697 VGND sense_n[563] VDPWR \$I74 \$I2 OMEGA_RX
+X$698 VGND sense_n[611] VDPWR \$I80 \$I2 OMEGA_RX
+X$699 VGND sense_n[227] VDPWR \$I31 \$I2 OMEGA_RX
+X$700 VGND sense_n[239] VDPWR \$I31 \$I2 OMEGA_RX
+X$701 VGND sense_n[202] VDPWR \$I30 \$I2 OMEGA_RX
+X$702 VGND sense_n[623] VDPWR \$I80 \$I2 OMEGA_RX
+X$703 VGND sense_n[238] VDPWR \$I30 \$I2 OMEGA_RX
+X$704 VGND sense_n[587] VDPWR \$I80 \$I2 OMEGA_RX
+X$705 VGND sense_n[575] VDPWR \$I74 \$I2 OMEGA_RX
+X$706 VGND sense_n[599] VDPWR \$I80 \$I2 OMEGA_RX
+X$707 VGND sense_n[226] VDPWR \$I30 \$I2 OMEGA_RX
+X$708 VGND sense_n[214] VDPWR \$I30 \$I2 OMEGA_RX
+X$709 VGND sense_n[142] VDPWR \$I19 \$I2 OMEGA_RX
+X$710 VGND sense_n[203] VDPWR \$I31 \$I2 OMEGA_RX
+X$711 VGND sense_n[295] VDPWR \$I40 \$I2 OMEGA_RX
+X$712 VGND sense_n[283] VDPWR \$I34 \$I2 OMEGA_RX
+X$713 VGND sense_n[271] VDPWR \$I34 \$I2 OMEGA_RX
+X$714 VGND sense_n[367] VDPWR \$I46 \$I2 OMEGA_RX
+X$715 VGND sense_n[355] VDPWR \$I46 \$I2 OMEGA_RX
+X$716 VGND sense_n[343] VDPWR \$I46 \$I2 OMEGA_RX
+X$717 VGND sense_n[331] VDPWR \$I40 \$I2 OMEGA_RX
+X$718 VGND sense_n[404] VDPWR \$I53 \$I2 OMEGA_RX
+X$719 VGND sense_n[335] VDPWR \$I44 \$I2 OMEGA_RX
+X$720 VGND sense_n[347] VDPWR \$I50 \$I2 OMEGA_RX
+X$721 VGND sense_n[392] VDPWR \$I53 \$I2 OMEGA_RX
+X$722 VGND sense_n[467] VDPWR \$I61 \$I2 OMEGA_RX
+X$723 VGND sense_n[416] VDPWR \$I53 \$I2 OMEGA_RX
+X$724 VGND sense_n[371] VDPWR \$I50 \$I2 OMEGA_RX
+X$725 VGND sense_n[380] VDPWR \$I47 \$I2 OMEGA_RX
+X$726 VGND sense_n[402] VDPWR \$I51 \$I2 OMEGA_RX
+X$727 VGND sense_n[426] VDPWR \$I51 \$I2 OMEGA_RX
+X$728 VGND sense_n[334] VDPWR \$I43 \$I2 OMEGA_RX
+X$729 VGND sense_n[414] VDPWR \$I51 \$I2 OMEGA_RX
+X$730 VGND sense_n[390] VDPWR \$I51 \$I2 OMEGA_RX
+X$731 VGND sense_n[378] VDPWR \$I45 \$I2 OMEGA_RX
+X$732 VGND sense_n[450] VDPWR \$I57 \$I2 OMEGA_RX
+X$733 VGND sense_n[462] VDPWR \$I57 \$I2 OMEGA_RX
+X$734 VGND sense_n[474] VDPWR \$I57 \$I2 OMEGA_RX
+X$735 VGND sense_n[428] VDPWR \$I53 \$I2 OMEGA_RX
+X$736 VGND sense_n[296] VDPWR \$I41 \$I2 OMEGA_RX
+X$737 VGND sense_n[272] VDPWR \$I35 \$I2 OMEGA_RX
+X$738 VGND sense_n[260] VDPWR \$I35 \$I2 OMEGA_RX
+X$739 VGND sense_n[308] VDPWR \$I41 \$I2 OMEGA_RX
+X$740 VGND sense_n[284] VDPWR \$I35 \$I2 OMEGA_RX
+X$741 VGND sense_n[294] VDPWR \$I39 \$I2 OMEGA_RX
+X$742 VGND sense_n[258] VDPWR \$I33 \$I2 OMEGA_RX
+X$743 VGND sense_n[282] VDPWR \$I33 \$I2 OMEGA_RX
+X$744 VGND sense_n[270] VDPWR \$I33 \$I2 OMEGA_RX
+X$745 VGND sense_n[306] VDPWR \$I39 \$I2 OMEGA_RX
+X$746 VGND sense_n[342] VDPWR \$I45 \$I2 OMEGA_RX
+X$747 VGND sense_n[259] VDPWR \$I34 \$I2 OMEGA_RX
+X$748 VGND sense_n[330] VDPWR \$I39 \$I2 OMEGA_RX
+X$749 VGND sense_n[354] VDPWR \$I45 \$I2 OMEGA_RX
+X$750 VGND sense_n[366] VDPWR \$I45 \$I2 OMEGA_RX
+X$751 VGND sense_n[320] VDPWR \$I41 \$I2 OMEGA_RX
+X$752 VGND sense_n[323] VDPWR \$I44 \$I2 OMEGA_RX
+X$753 VGND sense_n[356] VDPWR \$I47 \$I2 OMEGA_RX
+X$754 VGND sense_n[332] VDPWR \$I41 \$I2 OMEGA_RX
+X$755 VGND sense_n[344] VDPWR \$I47 \$I2 OMEGA_RX
+X$756 VGND sense_n[368] VDPWR \$I47 \$I2 OMEGA_RX
+X$757 VGND sense_n[359] VDPWR \$I50 \$I2 OMEGA_RX
+X$758 VGND sense_n[319] VDPWR \$I40 \$I2 OMEGA_RX
+X$759 VGND sense_n[307] VDPWR \$I40 \$I2 OMEGA_RX
+X$760 VGND sense_n[318] VDPWR \$I39 \$I2 OMEGA_RX
+X$761 VGND sense_n[383] VDPWR \$I50 \$I2 OMEGA_RX
+X$762 VGND sense_n[274] VDPWR \$I37 \$I2 OMEGA_RX
+X$763 VGND sense_n[262] VDPWR \$I37 \$I2 OMEGA_RX
+X$764 VGND sense_n[310] VDPWR \$I43 \$I2 OMEGA_RX
+X$765 VGND sense_n[287] VDPWR \$I38 \$I2 OMEGA_RX
+X$766 VGND sense_n[275] VDPWR \$I38 \$I2 OMEGA_RX
+X$767 VGND sense_n[418] VDPWR \$I55 \$I2 OMEGA_RX
+X$768 VGND sense_n[382] VDPWR \$I49 \$I2 OMEGA_RX
+X$769 VGND sense_n[406] VDPWR \$I55 \$I2 OMEGA_RX
+X$770 VGND sense_n[394] VDPWR \$I55 \$I2 OMEGA_RX
+X$771 VGND sense_n[430] VDPWR \$I55 \$I2 OMEGA_RX
+X$772 VGND sense_n[486] VDPWR \$I63 \$I2 OMEGA_RX
+X$773 VGND sense_n[263] VDPWR \$I38 \$I2 OMEGA_RX
+X$774 VGND sense_n[490] VDPWR \$I66 \$I2 OMEGA_RX
+X$775 VGND sense_n[454] VDPWR \$I60 \$I2 OMEGA_RX
+X$776 VGND sense_n[466] VDPWR \$I60 \$I2 OMEGA_RX
+X$777 VGND sense_n[478] VDPWR \$I60 \$I2 OMEGA_RX
+X$778 VGND sense_n[479] VDPWR \$I61 \$I2 OMEGA_RX
+X$779 VGND sense_n[311] VDPWR \$I44 \$I2 OMEGA_RX
+X$780 VGND sense_n[117] VDPWR \$I18 \$I2 OMEGA_RX
+X$781 VGND sense_n[129] VDPWR \$I18 \$I2 OMEGA_RX
+X$782 VGND sense_n[141] VDPWR \$I18 \$I2 OMEGA_RX
+X$783 VGND sense_n[153] VDPWR \$I24 \$I2 OMEGA_RX
+X$784 VGND sense_n[455] VDPWR \$I61 \$I2 OMEGA_RX
+X$785 VGND sense_n[299] VDPWR \$I44 \$I2 OMEGA_RX
+X$786 VGND sense_n[464] VDPWR \$I58 \$I2 OMEGA_RX
+X$787 VGND sense_n[358] VDPWR \$I49 \$I2 OMEGA_RX
+X$788 VGND sense_n[476] VDPWR \$I58 \$I2 OMEGA_RX
+X$789 VGND sense_n[452] VDPWR \$I58 \$I2 OMEGA_RX
+X$790 VGND sense_n[370] VDPWR \$I49 \$I2 OMEGA_RX
+X$791 VGND sense_n[346] VDPWR \$I49 \$I2 OMEGA_RX
+X$792 VGND sense_n[488] VDPWR \$I64 \$I2 OMEGA_RX
+X$793 VGND sense_n[322] VDPWR \$I43 \$I2 OMEGA_RX
+X$794 VGND sense_n[415] VDPWR \$I52 \$I2 OMEGA_RX
+X$795 VGND sense_n[451] VDPWR \$I62 \$I2 OMEGA_RX
+X$796 VGND sense_n[440] VDPWR \$I58 \$I2 OMEGA_RX
+X$797 VGND sense_n[286] VDPWR \$I37 \$I2 OMEGA_RX
+X$798 VGND sense_n[419] VDPWR \$I56 \$I2 OMEGA_RX
+X$799 VGND sense_n[438] VDPWR \$I57 \$I2 OMEGA_RX
+X$800 VGND sense_n[391] VDPWR \$I52 \$I2 OMEGA_RX
+X$801 VGND sense_n[487] VDPWR \$I68 \$I2 OMEGA_RX
+X$802 VGND sense_n[403] VDPWR \$I52 \$I2 OMEGA_RX
+X$803 VGND sense_n[427] VDPWR \$I52 \$I2 OMEGA_RX
+X$804 VGND sense_n[475] VDPWR \$I62 \$I2 OMEGA_RX
+X$805 VGND sense_n[379] VDPWR \$I46 \$I2 OMEGA_RX
+X$806 VGND sense_n[463] VDPWR \$I62 \$I2 OMEGA_RX
+X$807 VGND sense_n[298] VDPWR \$I43 \$I2 OMEGA_RX
+X$808 VGND sense_n[407] VDPWR \$I56 \$I2 OMEGA_RX
+X$809 VGND sense_n[431] VDPWR \$I56 \$I2 OMEGA_RX
+X$810 VGND sense_n[395] VDPWR \$I56 \$I2 OMEGA_RX
+X$811 VGND sense_n[439] VDPWR \$I62 \$I2 OMEGA_RX
+X$812 VGND sense_n[571] VDPWR \$I70 \$I2 OMEGA_RX
+X$813 VGND sense_n[200] VDPWR \$I28 \$I2 OMEGA_RX
+X$814 VGND sense_n[740] VDPWR \$I95 \$I2 OMEGA_RX
+X$815 VGND sense_n[151] VDPWR \$I22 \$I2 OMEGA_RX
+X$816 VGND sense_n[583] VDPWR \$I76 \$I2 OMEGA_RX
+X$817 VGND sense_n[728] VDPWR \$I95 \$I2 OMEGA_RX
+X$818 VGND sense_n[704] VDPWR \$I89 \$I2 OMEGA_RX
+X$819 VGND sense_n[595] VDPWR \$I76 \$I2 OMEGA_RX
+X$820 VGND sense_n[666] VDPWR \$I81 \$I2 OMEGA_RX
+X$821 VGND sense_n[224] VDPWR \$I28 \$I2 OMEGA_RX
+X$822 VGND sense_n[175] VDPWR \$I22 \$I2 OMEGA_RX
+X$823 VGND sense_n[690] VDPWR \$I87 \$I2 OMEGA_RX
+X$824 VGND sense_n[654] VDPWR \$I81 \$I2 OMEGA_RX
+X$825 VGND sense_n[127] VDPWR \$I16 \$I2 OMEGA_RX
+X$826 VGND sense_n[523] VDPWR \$I68 \$I2 OMEGA_RX
+X$827 VGND sense_n[212] VDPWR \$I28 \$I2 OMEGA_RX
+X$828 VGND sense_n[535] VDPWR \$I70 \$I2 OMEGA_RX
+X$829 VGND sense_n[635] VDPWR \$I86 \$I2 OMEGA_RX
+X$830 VGND sense_n[716] VDPWR \$I89 \$I2 OMEGA_RX
+X$831 VGND sense_n[236] VDPWR \$I28 \$I2 OMEGA_RX
+X$832 VGND sense_n[642] VDPWR \$I81 \$I2 OMEGA_RX
+X$833 VGND sense_n[702] VDPWR \$I87 \$I2 OMEGA_RX
+X$834 VGND sense_n[547] VDPWR \$I70 \$I2 OMEGA_RX
+X$835 VGND sense_n[607] VDPWR \$I76 \$I2 OMEGA_RX
+X$836 VGND sense_n[187] VDPWR \$I22 \$I2 OMEGA_RX
+X$837 VGND sense_n[644] VDPWR \$I83 \$I2 OMEGA_RX
+X$838 VGND sense_n[188] VDPWR \$I23 \$I2 OMEGA_RX
+X$839 VGND sense_n[656] VDPWR \$I83 \$I2 OMEGA_RX
+X$840 VGND sense_n[703] VDPWR \$I88 \$I2 OMEGA_RX
+X$841 VGND sense_n[667] VDPWR \$I82 \$I2 OMEGA_RX
+X$842 VGND sense_n[680] VDPWR \$I89 \$I2 OMEGA_RX
+X$843 VGND sense_n[691] VDPWR \$I88 \$I2 OMEGA_RX
+X$844 VGND sense_n[643] VDPWR \$I82 \$I2 OMEGA_RX
+X$845 VGND sense_n[186] VDPWR \$I21 \$I2 OMEGA_RX
+X$846 VGND sense_n[211] VDPWR \$I32 \$I2 OMEGA_RX
+X$847 VGND sense_n[631] VDPWR \$I82 \$I2 OMEGA_RX
+X$848 VGND sense_n[632] VDPWR \$I83 \$I2 OMEGA_RX
+X$849 VGND sense_n[668] VDPWR \$I83 \$I2 OMEGA_RX
+X$850 VGND sense_n[139] VDPWR \$I16 \$I2 OMEGA_RX
+X$851 VGND sense_n[739] VDPWR \$I94 \$I2 OMEGA_RX
+X$852 VGND sense_n[619] VDPWR \$I76 \$I2 OMEGA_RX
+X$853 VGND sense_n[655] VDPWR \$I82 \$I2 OMEGA_RX
+X$854 VGND sense_n[560] VDPWR \$I71 \$I2 OMEGA_RX
+X$855 VGND sense_n[679] VDPWR \$I88 \$I2 OMEGA_RX
+X$856 VGND sense_n[727] VDPWR \$I94 \$I2 OMEGA_RX
+X$857 VGND sense_n[511] VDPWR \$I68 \$I2 OMEGA_RX
+X$858 VGND sense_n[692] VDPWR \$I89 \$I2 OMEGA_RX
+X$859 VGND sense_n[715] VDPWR \$I88 \$I2 OMEGA_RX
+X$860 VGND sense_n[167] VDPWR \$I26 \$I2 OMEGA_RX
+X$861 VGND sense_n[297] VDPWR \$I42 \$I2 OMEGA_RX
+X$862 VGND sense_n[659] VDPWR \$I86 \$I2 OMEGA_RX
+X$863 VGND sense_n[683] VDPWR \$I92 \$I2 OMEGA_RX
+X$864 VGND sense_n[199] VDPWR \$I32 \$I2 OMEGA_RX
+X$865 VGND sense_n[726] VDPWR \$I93 \$I2 OMEGA_RX
+X$866 VGND sense_n[678] VDPWR \$I87 \$I2 OMEGA_RX
+X$867 VGND sense_n[714] VDPWR \$I87 \$I2 OMEGA_RX
+X$868 VGND sense_n[223] VDPWR \$I32 \$I2 OMEGA_RX
+X$869 VGND sense_n[235] VDPWR \$I32 \$I2 OMEGA_RX
+X$870 VGND sense_n[559] VDPWR \$I70 \$I2 OMEGA_RX
+X$871 VGND sense_n[630] VDPWR \$I81 \$I2 OMEGA_RX
+X$872 VGND sense_n[647] VDPWR \$I86 \$I2 OMEGA_RX
+X$873 VGND sense_n[558] VDPWR \$I69 \$I2 OMEGA_RX
+X$874 VGND sense_n[608] VDPWR \$I77 \$I2 OMEGA_RX
+X$875 VGND sense_n[671] VDPWR \$I86 \$I2 OMEGA_RX
+X$876 VGND sense_n[738] VDPWR \$I93 \$I2 OMEGA_RX
+X$877 VGND sense_n[198] VDPWR \$I27 \$I2 OMEGA_RX
+X$878 VGND sense_n[163] VDPWR \$I22 \$I2 OMEGA_RX
+X$879 VGND sense_n[179] VDPWR \$I26 \$I2 OMEGA_RX
+X$880 VGND sense_n[222] VDPWR \$I27 \$I2 OMEGA_RX
+X$881 VGND sense_n[734] VDPWR \$I95 \$I2 OMEGA_RX
+X$882 VGND sense_n[892] VDPWR \$I115 \$I2 OMEGA_RX
+X$883 VGND sense_n[746] VDPWR \$I95 \$I2 OMEGA_RX
+X$884 VGND sense_n[168] VDPWR \$I21 \$I2 OMEGA_RX
+X$885 VGND sense_n[461] VDPWR \$I61 \$I2 OMEGA_RX
+X$886 VGND sense_n[385] VDPWR \$I52 \$I2 OMEGA_RX
+X$887 VGND sense_n[458] VDPWR \$I58 \$I2 OMEGA_RX
+X$888 VGND sense_n[916] VDPWR \$I121 \$I2 OMEGA_RX
+X$889 VGND sense_n[484] VDPWR \$I66 \$I2 OMEGA_RX
+X$890 VGND sense_n[460] VDPWR \$I60 \$I2 OMEGA_RX
+X$891 VGND sense_n[445] VDPWR \$I62 \$I2 OMEGA_RX
+X$892 VGND sense_n[293] VDPWR \$I44 \$I2 OMEGA_RX
+X$893 VGND sense_n[904] VDPWR \$I115 \$I2 OMEGA_RX
+X$894 VGND sense_n[952] VDPWR \$I121 \$I2 OMEGA_RX
+X$895 VGND sense_n[409] VDPWR \$I52 \$I2 OMEGA_RX
+X$896 VGND sense_n[722] VDPWR \$I95 \$I2 OMEGA_RX
+X$897 VGND sense_n[77] VDPWR \$I14 \$I2 OMEGA_RX
+X$898 VGND sense_n[194] VDPWR \$I28 \$I2 OMEGA_RX
+X$899 VGND sense_n[701] VDPWR \$I92 \$I2 OMEGA_RX
+X$900 VGND sense_n[113] VDPWR \$I20 \$I2 OMEGA_RX
+X$901 VGND sense_n[485] VDPWR \$I67 \$I2 OMEGA_RX
+X$902 VGND sense_n[496] VDPWR \$I66 \$I2 OMEGA_RX
+X$903 VGND sense_n[446] VDPWR \$I58 \$I2 OMEGA_RX
+X$904 VGND sense_n[340] VDPWR \$I49 \$I2 OMEGA_RX
+X$905 VGND sense_n[328] VDPWR \$I43 \$I2 OMEGA_RX
+X$906 VGND sense_n[986] VDPWR \$I125 \$I2 OMEGA_RX
+X$907 VGND sense_n[964] VDPWR \$I127 \$I2 OMEGA_RX
+X$908 VGND sense_n[649] VDPWR \$I82 \$I2 OMEGA_RX
+X$909 VGND sense_n[976] VDPWR \$I127 \$I2 OMEGA_RX
+X$910 VGND sense_n[709] VDPWR \$I88 \$I2 OMEGA_RX
+X$911 VGND sense_n[89] VDPWR \$I14 \$I2 OMEGA_RX
+X$912 VGND sense_n[397] VDPWR \$I52 \$I2 OMEGA_RX
+X$913 VGND sense_n[305] VDPWR \$I44 \$I2 OMEGA_RX
+X$914 VGND sense_n[101] VDPWR \$I20 \$I2 OMEGA_RX
+X$915 VGND sense_n[470] VDPWR \$I58 \$I2 OMEGA_RX
+X$916 VGND sense_n[482] VDPWR \$I64 \$I2 OMEGA_RX
+X$917 VGND sense_n[472] VDPWR \$I60 \$I2 OMEGA_RX
+X$918 VGND sense_n[434] VDPWR \$I58 \$I2 OMEGA_RX
+X$919 VGND sense_n[432] VDPWR \$I57 \$I2 OMEGA_RX
+X$920 VGND sense_n[998] VDPWR \$I125 \$I2 OMEGA_RX
+X$921 VGND sense_n[988] VDPWR \$I127 \$I2 OMEGA_RX
+X$922 VGND sense_n[928] VDPWR \$I121 \$I2 OMEGA_RX
+X$923 VGND sense_n[457] VDPWR \$I62 \$I2 OMEGA_RX
+X$924 VGND sense_n[180] VDPWR \$I21 \$I2 OMEGA_RX
+X$925 VGND sense_n[708] VDPWR \$I87 \$I2 OMEGA_RX
+X$926 VGND sense_n[65] VDPWR \$I14 \$I2 OMEGA_RX
+X$927 VGND sense_n[997] VDPWR \$I124 \$I2 OMEGA_RX
+X$928 VGND sense_n[725] VDPWR \$I98 \$I2 OMEGA_RX
+X$929 VGND sense_n[905] VDPWR \$I116 \$I2 OMEGA_RX
+X$930 VGND sense_n[389] VDPWR \$I56 \$I2 OMEGA_RX
+X$931 VGND sense_n[64] VDPWR \$I13 \$I2 OMEGA_RX
+X$932 VGND sense_n[425] VDPWR \$I56 \$I2 OMEGA_RX
+X$933 VGND sense_n[412] VDPWR \$I55 \$I2 OMEGA_RX
+X$934 VGND sense_n[304] VDPWR \$I43 \$I2 OMEGA_RX
+X$935 VGND sense_n[938] VDPWR \$I119 \$I2 OMEGA_RX
+X$936 VGND sense_n[720] VDPWR \$I93 \$I2 OMEGA_RX
+X$937 VGND sense_n[280] VDPWR \$I37 \$I2 OMEGA_RX
+X$938 VGND sense_n[448] VDPWR \$I60 \$I2 OMEGA_RX
+X$939 VGND sense_n[937] VDPWR \$I118 \$I2 OMEGA_RX
+X$940 VGND sense_n[269] VDPWR \$I38 \$I2 OMEGA_RX
+X$941 VGND sense_n[257] VDPWR \$I38 \$I2 OMEGA_RX
+X$942 VGND sense_n[281] VDPWR \$I38 \$I2 OMEGA_RX
+X$943 VGND sense_n[925] VDPWR \$I118 \$I2 OMEGA_RX
+X$944 VGND sense_n[973] VDPWR \$I124 \$I2 OMEGA_RX
+X$945 VGND sense_n[424] VDPWR \$I55 \$I2 OMEGA_RX
+X$946 VGND sense_n[145] VDPWR \$I22 \$I2 OMEGA_RX
+X$947 VGND sense_n[400] VDPWR \$I55 \$I2 OMEGA_RX
+X$948 VGND sense_n[936] VDPWR \$I117 \$I2 OMEGA_RX
+X$949 VGND sense_n[985] VDPWR \$I124 \$I2 OMEGA_RX
+X$950 VGND sense_n[241] VDPWR \$I34 \$I2 OMEGA_RX
+X$951 VGND sense_n[205] VDPWR \$I32 \$I2 OMEGA_RX
+X$952 VGND sense_n[169] VDPWR \$I22 \$I2 OMEGA_RX
+X$953 VGND sense_n[268] VDPWR \$I37 \$I2 OMEGA_RX
+X$954 VGND sense_n[146] VDPWR \$I23 \$I2 OMEGA_RX
+X$955 VGND sense_n[749] VDPWR \$I98 \$I2 OMEGA_RX
+X$956 VGND sense_n[493] VDPWR \$I68 \$I2 OMEGA_RX
+X$957 VGND sense_n[433] VDPWR \$I62 \$I2 OMEGA_RX
+X$958 VGND sense_n[901] VDPWR \$I112 \$I2 OMEGA_RX
+X$959 VGND sense_n[961] VDPWR \$I124 \$I2 OMEGA_RX
+X$960 VGND sense_n[481] VDPWR \$I68 \$I2 OMEGA_RX
+X$961 VGND sense_n[698] VDPWR \$I89 \$I2 OMEGA_RX
+X$962 VGND sense_n[696] VDPWR \$I87 \$I2 OMEGA_RX
+X$963 VGND sense_n[713] VDPWR \$I92 \$I2 OMEGA_RX
+X$964 VGND sense_n[388] VDPWR \$I55 \$I2 OMEGA_RX
+X$965 VGND sense_n[469] VDPWR \$I62 \$I2 OMEGA_RX
+X$966 VGND sense_n[710] VDPWR \$I89 \$I2 OMEGA_RX
+X$967 VGND sense_n[889] VDPWR \$I112 \$I2 OMEGA_RX
+X$968 VGND sense_n[737] VDPWR \$I98 \$I2 OMEGA_RX
+X$969 VGND sense_n[401] VDPWR \$I56 \$I2 OMEGA_RX
+X$970 VGND sense_n[413] VDPWR \$I56 \$I2 OMEGA_RX
+X$971 VGND sense_n[256] VDPWR \$I37 \$I2 OMEGA_RX
+X$972 VGND sense_n[182] VDPWR \$I23 \$I2 OMEGA_RX
+X$973 VGND sense_n[917] VDPWR \$I122 \$I2 OMEGA_RX
+X$974 VGND sense_n[949] VDPWR \$I118 \$I2 OMEGA_RX
+X$975 VGND sense_n[292] VDPWR \$I43 \$I2 OMEGA_RX
+X$976 VGND sense_n[893] VDPWR \$I116 \$I2 OMEGA_RX
+X$977 VGND sense_n[637] VDPWR \$I82 \$I2 OMEGA_RX
+X$978 VGND sense_n[929] VDPWR \$I122 \$I2 OMEGA_RX
+X$979 VGND sense_n[913] VDPWR \$I118 \$I2 OMEGA_RX
+X$980 VGND sense_n[744] VDPWR \$I93 \$I2 OMEGA_RX
+X$981 VGND sense_n[421] VDPWR \$I52 \$I2 OMEGA_RX
+X$982 VGND sense_n[336] VDPWR \$I45 \$I2 OMEGA_RX
+X$983 VGND sense_n[831] VDPWR \$I108 \$I2 OMEGA_RX
+X$984 VGND sense_n[653] VDPWR \$I86 \$I2 OMEGA_RX
+X$985 VGND sense_n[843] VDPWR \$I108 \$I2 OMEGA_RX
+X$986 VGND sense_n[242] VDPWR \$I35 \$I2 OMEGA_RX
+X$987 VGND sense_n[855] VDPWR \$I108 \$I2 OMEGA_RX
+X$988 VGND sense_n[736] VDPWR \$I97 \$I2 OMEGA_RX
+X$989 VGND sense_n[867] VDPWR \$I114 \$I2 OMEGA_RX
+X$990 VGND sense_n[341] VDPWR \$I50 \$I2 OMEGA_RX
+X$991 VGND sense_n[876] VDPWR \$I111 \$I2 OMEGA_RX
+X$992 VGND sense_n[218] VDPWR \$I28 \$I2 OMEGA_RX
+X$993 VGND sense_n[877] VDPWR \$I112 \$I2 OMEGA_RX
+X$994 VGND sense_n[350] VDPWR \$I47 \$I2 OMEGA_RX
+X$995 VGND sense_n[878] VDPWR \$I113 \$I2 OMEGA_RX
+X$996 VGND sense_n[353] VDPWR \$I50 \$I2 OMEGA_RX
+X$997 VGND sense_n[974] VDPWR \$I125 \$I2 OMEGA_RX
+X$998 VGND sense_n[963] VDPWR \$I126 \$I2 OMEGA_RX
+X$999 VGND sense_n[313] VDPWR \$I40 \$I2 OMEGA_RX
+X$1000 VGND sense_n[951] VDPWR \$I120 \$I2 OMEGA_RX
+X$1001 VGND sense_n[314] VDPWR \$I41 \$I2 OMEGA_RX
+X$1002 VGND sense_n[939] VDPWR \$I120 \$I2 OMEGA_RX
+X$1003 VGND sense_n[927] VDPWR \$I120 \$I2 OMEGA_RX
+X$1004 VGND sense_n[915] VDPWR \$I120 \$I2 OMEGA_RX
+X$1005 VGND sense_n[879] VDPWR \$I114 \$I2 OMEGA_RX
+X$1006 VGND sense_n[903] VDPWR \$I114 \$I2 OMEGA_RX
+X$1007 VGND sense_n[326] VDPWR \$I41 \$I2 OMEGA_RX
+X$1008 VGND sense_n[891] VDPWR \$I114 \$I2 OMEGA_RX
+X$1009 VGND sense_n[329] VDPWR \$I44 \$I2 OMEGA_RX
+X$1010 VGND sense_n[881] VDPWR \$I116 \$I2 OMEGA_RX
+X$1011 VGND sense_n[338] VDPWR \$I47 \$I2 OMEGA_RX
+X$1012 VGND sense_n[880] VDPWR \$I115 \$I2 OMEGA_RX
+X$1013 VGND sense_n[206] VDPWR \$I28 \$I2 OMEGA_RX
+X$1014 VGND sense_n[362] VDPWR \$I47 \$I2 OMEGA_RX
+X$1015 VGND sense_n[228] VDPWR \$I27 \$I2 OMEGA_RX
+X$1016 VGND sense_n[290] VDPWR \$I41 \$I2 OMEGA_RX
+X$1017 VGND sense_n[278] VDPWR \$I35 \$I2 OMEGA_RX
+X$1018 VGND sense_n[254] VDPWR \$I35 \$I2 OMEGA_RX
+X$1019 VGND sense_n[664] VDPWR \$I85 \$I2 OMEGA_RX
+X$1020 VGND sense_n[216] VDPWR \$I27 \$I2 OMEGA_RX
+X$1021 VGND sense_n[302] VDPWR \$I41 \$I2 OMEGA_RX
+X$1022 VGND sense_n[266] VDPWR \$I35 \$I2 OMEGA_RX
+X$1023 VGND sense_n[276] VDPWR \$I33 \$I2 OMEGA_RX
+X$1024 VGND sense_n[288] VDPWR \$I39 \$I2 OMEGA_RX
+X$1025 VGND sense_n[641] VDPWR \$I86 \$I2 OMEGA_RX
+X$1026 VGND sense_n[53] VDPWR \$I14 \$I2 OMEGA_RX
+X$1027 VGND sense_n[252] VDPWR \$I33 \$I2 OMEGA_RX
+X$1028 VGND sense_n[240] VDPWR \$I33 \$I2 OMEGA_RX
+X$1029 VGND sense_n[316] VDPWR \$I43 \$I2 OMEGA_RX
+X$1030 VGND sense_n[819] VDPWR \$I108 \$I2 OMEGA_RX
+X$1031 VGND sense_n[807] VDPWR \$I102 \$I2 OMEGA_RX
+X$1032 VGND sense_n[676] VDPWR \$I91 \$I2 OMEGA_RX
+X$1033 VGND sense_n[795] VDPWR \$I102 \$I2 OMEGA_RX
+X$1034 VGND sense_n[317] VDPWR \$I44 \$I2 OMEGA_RX
+X$1035 VGND sense_n[783] VDPWR \$I102 \$I2 OMEGA_RX
+X$1036 VGND sense_n[665] VDPWR \$I86 \$I2 OMEGA_RX
+X$1037 VGND sense_n[771] VDPWR \$I102 \$I2 OMEGA_RX
+X$1038 VGND sense_n[677] VDPWR \$I92 \$I2 OMEGA_RX
+X$1039 VGND sense_n[759] VDPWR \$I96 \$I2 OMEGA_RX
+X$1040 VGND sense_n[652] VDPWR \$I85 \$I2 OMEGA_RX
+X$1041 VGND sense_n[360] VDPWR \$I45 \$I2 OMEGA_RX
+X$1042 VGND sense_n[640] VDPWR \$I85 \$I2 OMEGA_RX
+X$1043 VGND sense_n[324] VDPWR \$I39 \$I2 OMEGA_RX
+X$1044 VGND sense_n[41] VDPWR \$I8 \$I2 OMEGA_RX
+X$1045 VGND sense_n[300] VDPWR \$I39 \$I2 OMEGA_RX
+X$1046 VGND sense_n[264] VDPWR \$I33 \$I2 OMEGA_RX
+X$1047 VGND sense_n[348] VDPWR \$I45 \$I2 OMEGA_RX
+X$1048 VGND sense_n[16] VDPWR \$I7 \$I2 OMEGA_RX
+X$1049 VGND sense_n[989] VDPWR \$I128 \$I2 OMEGA_RX
+X$1050 VGND sense_n[684] VDPWR \$I87 \$I2 OMEGA_RX
+X$1051 VGND sense_n[386] VDPWR \$I53 \$I2 OMEGA_RX
+X$1052 VGND sense_n[965] VDPWR \$I128 \$I2 OMEGA_RX
+X$1053 VGND sense_n[408] VDPWR \$I51 \$I2 OMEGA_RX
+X$1054 VGND sense_n[420] VDPWR \$I51 \$I2 OMEGA_RX
+X$1055 VGND sense_n[396] VDPWR \$I51 \$I2 OMEGA_RX
+X$1056 VGND sense_n[40] VDPWR \$I7 \$I2 OMEGA_RX
+X$1057 VGND sense_n[4] VDPWR \$I7 \$I2 OMEGA_RX
+X$1058 VGND sense_n[953] VDPWR \$I122 \$I2 OMEGA_RX
+X$1059 VGND sense_n[384] VDPWR \$I51 \$I2 OMEGA_RX
+X$1060 VGND sense_n[685] VDPWR \$I88 \$I2 OMEGA_RX
+X$1061 VGND sense_n[352] VDPWR \$I49 \$I2 OMEGA_RX
+X$1062 VGND sense_n[686] VDPWR \$I89 \$I2 OMEGA_RX
+X$1063 VGND sense_n[312] VDPWR \$I39 \$I2 OMEGA_RX
+X$1064 VGND sense_n[494] VDPWR \$I64 \$I2 OMEGA_RX
+X$1065 VGND sense_n[468] VDPWR \$I57 \$I2 OMEGA_RX
+X$1066 VGND sense_n[76] VDPWR \$I13 \$I2 OMEGA_RX
+X$1067 VGND sense_n[156] VDPWR \$I21 \$I2 OMEGA_RX
+X$1068 VGND sense_n[456] VDPWR \$I57 \$I2 OMEGA_RX
+X$1069 VGND sense_n[112] VDPWR \$I19 \$I2 OMEGA_RX
+X$1070 VGND sense_n[492] VDPWR \$I63 \$I2 OMEGA_RX
+X$1071 VGND sense_n[745] VDPWR \$I94 \$I2 OMEGA_RX
+X$1072 VGND sense_n[697] VDPWR \$I88 \$I2 OMEGA_RX
+X$1073 VGND sense_n[480] VDPWR \$I63 \$I2 OMEGA_RX
+X$1074 VGND sense_n[364] VDPWR \$I49 \$I2 OMEGA_RX
+X$1075 VGND sense_n[661] VDPWR \$I82 \$I2 OMEGA_RX
+X$1076 VGND sense_n[132] VDPWR \$I15 \$I2 OMEGA_RX
+X$1077 VGND sense_n[88] VDPWR \$I13 \$I2 OMEGA_RX
+X$1078 VGND sense_n[144] VDPWR \$I21 \$I2 OMEGA_RX
+X$1079 VGND sense_n[100] VDPWR \$I19 \$I2 OMEGA_RX
+X$1080 VGND sense_n[444] VDPWR \$I57 \$I2 OMEGA_RX
+X$1081 VGND sense_n[941] VDPWR \$I122 \$I2 OMEGA_RX
+X$1082 VGND sense_n[721] VDPWR \$I94 \$I2 OMEGA_RX
+X$1083 VGND sense_n[940] VDPWR \$I121 \$I2 OMEGA_RX
+X$1084 VGND sense_n[277] VDPWR \$I34 \$I2 OMEGA_RX
+X$1085 VGND sense_n[253] VDPWR \$I34 \$I2 OMEGA_RX
+X$1086 VGND sense_n[29] VDPWR \$I8 \$I2 OMEGA_RX
+X$1087 VGND sense_n[748] VDPWR \$I97 \$I2 OMEGA_RX
+X$1088 VGND sense_n[422] VDPWR \$I53 \$I2 OMEGA_RX
+X$1089 VGND sense_n[289] VDPWR \$I40 \$I2 OMEGA_RX
+X$1090 VGND sense_n[17] VDPWR \$I8 \$I2 OMEGA_RX
+X$1091 VGND sense_n[673] VDPWR \$I88 \$I2 OMEGA_RX
+X$1092 VGND sense_n[230] VDPWR \$I28 \$I2 OMEGA_RX
+X$1093 VGND sense_n[999] VDPWR \$I126 \$I2 OMEGA_RX
+X$1094 VGND sense_n[301] VDPWR \$I40 \$I2 OMEGA_RX
+X$1095 VGND sense_n[987] VDPWR \$I126 \$I2 OMEGA_RX
+X$1096 VGND sense_n[975] VDPWR \$I126 \$I2 OMEGA_RX
+X$1097 VGND sense_n[5] VDPWR \$I8 \$I2 OMEGA_RX
+X$1098 VGND sense_n[410] VDPWR \$I53 \$I2 OMEGA_RX
+X$1099 VGND sense_n[977] VDPWR \$I128 \$I2 OMEGA_RX
+X$1100 VGND sense_n[365] VDPWR \$I50 \$I2 OMEGA_RX
+X$1101 VGND sense_n[700] VDPWR \$I91 \$I2 OMEGA_RX
+X$1102 VGND sense_n[733] VDPWR \$I94 \$I2 OMEGA_RX
+X$1103 VGND sense_n[204] VDPWR \$I27 \$I2 OMEGA_RX
+X$1104 VGND sense_n[192] VDPWR \$I27 \$I2 OMEGA_RX
+X$1105 VGND sense_n[712] VDPWR \$I91 \$I2 OMEGA_RX
+X$1106 VGND sense_n[325] VDPWR \$I40 \$I2 OMEGA_RX
+X$1107 VGND sense_n[337] VDPWR \$I46 \$I2 OMEGA_RX
+X$1108 VGND sense_n[265] VDPWR \$I34 \$I2 OMEGA_RX
+X$1109 VGND sense_n[28] VDPWR \$I7 \$I2 OMEGA_RX
+X$1110 VGND sense_n[349] VDPWR \$I46 \$I2 OMEGA_RX
+X$1111 VGND sense_n[724] VDPWR \$I97 \$I2 OMEGA_RX
+X$1112 VGND sense_n[361] VDPWR \$I46 \$I2 OMEGA_RX
+X$1113 VGND sense_n[52] VDPWR \$I13 \$I2 OMEGA_RX
+X$1114 VGND sense_n[398] VDPWR \$I53 \$I2 OMEGA_RX
+X$1115 VGND sense_n[616] VDPWR \$I79 \$I2 OMEGA_RX
+X$1116 VGND sense_n[84] VDPWR \$I9 \$I2 OMEGA_RX
+X$1117 VGND sense_n[580] VDPWR \$I79 \$I2 OMEGA_RX
+X$1118 VGND sense_n[134] VDPWR \$I17 \$I2 OMEGA_RX
+X$1119 VGND sense_n[181] VDPWR \$I22 \$I2 OMEGA_RX
+X$1120 VGND sense_n[577] VDPWR \$I76 \$I2 OMEGA_RX
+X$1121 VGND sense_n[770] VDPWR \$I101 \$I2 OMEGA_RX
+X$1122 VGND sense_n[96] VDPWR \$I15 \$I2 OMEGA_RX
+X$1123 VGND sense_n[221] VDPWR \$I31 \$I2 OMEGA_RX
+X$1124 VGND sense_n[233] VDPWR \$I31 \$I2 OMEGA_RX
+X$1125 VGND sense_n[589] VDPWR \$I76 \$I2 OMEGA_RX
+X$1126 VGND sense_n[108] VDPWR \$I15 \$I2 OMEGA_RX
+X$1127 VGND sense_n[245] VDPWR \$I38 \$I2 OMEGA_RX
+X$1128 VGND sense_n[232] VDPWR \$I30 \$I2 OMEGA_RX
+X$1129 VGND sense_n[208] VDPWR \$I30 \$I2 OMEGA_RX
+X$1130 VGND sense_n[147] VDPWR \$I24 \$I2 OMEGA_RX
+X$1131 VGND sense_n[184] VDPWR \$I25 \$I2 OMEGA_RX
+X$1132 VGND sense_n[569] VDPWR \$I74 \$I2 OMEGA_RX
+X$1133 VGND sense_n[517] VDPWR \$I68 \$I2 OMEGA_RX
+X$1134 VGND sense_n[568] VDPWR \$I73 \$I2 OMEGA_RX
+X$1135 VGND sense_n[244] VDPWR \$I37 \$I2 OMEGA_RX
+X$1136 VGND sense_n[98] VDPWR \$I17 \$I2 OMEGA_RX
+X$1137 VGND sense_n[593] VDPWR \$I80 \$I2 OMEGA_RX
+X$1138 VGND sense_n[72] VDPWR \$I9 \$I2 OMEGA_RX
+X$1139 VGND sense_n[617] VDPWR \$I80 \$I2 OMEGA_RX
+X$1140 VGND sense_n[605] VDPWR \$I80 \$I2 OMEGA_RX
+X$1141 VGND sense_n[581] VDPWR \$I80 \$I2 OMEGA_RX
+X$1142 VGND sense_n[565] VDPWR \$I70 \$I2 OMEGA_RX
+X$1143 VGND sense_n[196] VDPWR \$I30 \$I2 OMEGA_RX
+X$1144 VGND sense_n[158] VDPWR \$I23 \$I2 OMEGA_RX
+X$1145 VGND sense_n[797] VDPWR \$I104 \$I2 OMEGA_RX
+X$1146 VGND sense_n[220] VDPWR \$I30 \$I2 OMEGA_RX
+X$1147 VGND sense_n[601] VDPWR \$I76 \$I2 OMEGA_RX
+X$1148 VGND sense_n[521] VDPWR \$I67 \$I2 OMEGA_RX
+X$1149 VGND sense_n[804] VDPWR \$I99 \$I2 OMEGA_RX
+X$1150 VGND sense_n[603] VDPWR \$I78 \$I2 OMEGA_RX
+X$1151 VGND sense_n[780] VDPWR \$I99 \$I2 OMEGA_RX
+X$1152 VGND sense_n[545] VDPWR \$I74 \$I2 OMEGA_RX
+X$1153 VGND sense_n[509] VDPWR \$I67 \$I2 OMEGA_RX
+X$1154 VGND sense_n[533] VDPWR \$I74 \$I2 OMEGA_RX
+X$1155 VGND sense_n[197] VDPWR \$I31 \$I2 OMEGA_RX
+X$1156 VGND sense_n[792] VDPWR \$I99 \$I2 OMEGA_RX
+X$1157 VGND sense_n[624] VDPWR \$I81 \$I2 OMEGA_RX
+X$1158 VGND sense_n[756] VDPWR \$I93 \$I2 OMEGA_RX
+X$1159 VGND sense_n[48] VDPWR \$I9 \$I2 OMEGA_RX
+X$1160 VGND sense_n[99] VDPWR \$I18 \$I2 OMEGA_RX
+X$1161 VGND sense_n[828] VDPWR \$I105 \$I2 OMEGA_RX
+X$1162 VGND sense_n[557] VDPWR \$I74 \$I2 OMEGA_RX
+X$1163 VGND sense_n[625] VDPWR \$I82 \$I2 OMEGA_RX
+X$1164 VGND sense_n[615] VDPWR \$I78 \$I2 OMEGA_RX
+X$1165 VGND sense_n[604] VDPWR \$I79 \$I2 OMEGA_RX
+X$1166 VGND sense_n[209] VDPWR \$I31 \$I2 OMEGA_RX
+X$1167 VGND sense_n[567] VDPWR \$I72 \$I2 OMEGA_RX
+X$1168 VGND sense_n[794] VDPWR \$I101 \$I2 OMEGA_RX
+X$1169 VGND sense_n[505] VDPWR \$I68 \$I2 OMEGA_RX
+X$1170 VGND sense_n[592] VDPWR \$I79 \$I2 OMEGA_RX
+X$1171 VGND sense_n[782] VDPWR \$I101 \$I2 OMEGA_RX
+X$1172 VGND sense_n[768] VDPWR \$I99 \$I2 OMEGA_RX
+X$1173 VGND sense_n[758] VDPWR \$I95 \$I2 OMEGA_RX
+X$1174 VGND sense_n[591] VDPWR \$I78 \$I2 OMEGA_RX
+X$1175 VGND sense_n[544] VDPWR \$I73 \$I2 OMEGA_RX
+X$1176 VGND sense_n[520] VDPWR \$I66 \$I2 OMEGA_RX
+X$1177 VGND sense_n[806] VDPWR \$I101 \$I2 OMEGA_RX
+X$1178 VGND sense_n[556] VDPWR \$I73 \$I2 OMEGA_RX
+X$1179 VGND sense_n[532] VDPWR \$I73 \$I2 OMEGA_RX
+X$1180 VGND sense_n[508] VDPWR \$I66 \$I2 OMEGA_RX
+X$1181 VGND sense_n[579] VDPWR \$I78 \$I2 OMEGA_RX
+X$1182 VGND sense_n[540] VDPWR \$I69 \$I2 OMEGA_RX
+X$1183 VGND sense_n[844] VDPWR \$I109 \$I2 OMEGA_RX
+X$1184 VGND sense_n[185] VDPWR \$I26 \$I2 OMEGA_RX
+X$1185 VGND sense_n[820] VDPWR \$I109 \$I2 OMEGA_RX
+X$1186 VGND sense_n[564] VDPWR \$I69 \$I2 OMEGA_RX
+X$1187 VGND sense_n[856] VDPWR \$I109 \$I2 OMEGA_RX
+X$1188 VGND sense_n[832] VDPWR \$I109 \$I2 OMEGA_RX
+X$1189 VGND sense_n[785] VDPWR \$I104 \$I2 OMEGA_RX
+X$1190 VGND sense_n[868] VDPWR \$I115 \$I2 OMEGA_RX
+X$1191 VGND sense_n[137] VDPWR \$I20 \$I2 OMEGA_RX
+X$1192 VGND sense_n[578] VDPWR \$I77 \$I2 OMEGA_RX
+X$1193 VGND sense_n[761] VDPWR \$I98 \$I2 OMEGA_RX
+X$1194 VGND sense_n[602] VDPWR \$I77 \$I2 OMEGA_RX
+X$1195 VGND sense_n[73] VDPWR \$I10 \$I2 OMEGA_RX
+X$1196 VGND sense_n[576] VDPWR \$I75 \$I2 OMEGA_RX
+X$1197 VGND sense_n[529] VDPWR \$I70 \$I2 OMEGA_RX
+X$1198 VGND sense_n[161] VDPWR \$I26 \$I2 OMEGA_RX
+X$1199 VGND sense_n[808] VDPWR \$I103 \$I2 OMEGA_RX
+X$1200 VGND sense_n[590] VDPWR \$I77 \$I2 OMEGA_RX
+X$1201 VGND sense_n[61] VDPWR \$I10 \$I2 OMEGA_RX
+X$1202 VGND sense_n[796] VDPWR \$I103 \$I2 OMEGA_RX
+X$1203 VGND sense_n[614] VDPWR \$I77 \$I2 OMEGA_RX
+X$1204 VGND sense_n[760] VDPWR \$I97 \$I2 OMEGA_RX
+X$1205 VGND sense_n[109] VDPWR \$I16 \$I2 OMEGA_RX
+X$1206 VGND sense_n[784] VDPWR \$I103 \$I2 OMEGA_RX
+X$1207 VGND sense_n[60] VDPWR \$I9 \$I2 OMEGA_RX
+X$1208 VGND sense_n[773] VDPWR \$I104 \$I2 OMEGA_RX
+X$1209 VGND sense_n[62] VDPWR \$I11 \$I2 OMEGA_RX
+X$1210 VGND sense_n[149] VDPWR \$I26 \$I2 OMEGA_RX
+X$1211 VGND sense_n[588] VDPWR \$I75 \$I2 OMEGA_RX
+X$1212 VGND sense_n[612] VDPWR \$I75 \$I2 OMEGA_RX
+X$1213 VGND sense_n[600] VDPWR \$I75 \$I2 OMEGA_RX
+X$1214 VGND sense_n[772] VDPWR \$I103 \$I2 OMEGA_RX
+X$1215 VGND sense_n[37] VDPWR \$I4 \$I2 OMEGA_RX
+X$1216 VGND sense_n[845] VDPWR \$I110 \$I2 OMEGA_RX
+X$1217 VGND sense_n[160] VDPWR \$I25 \$I2 OMEGA_RX
+X$1218 VGND sense_n[530] VDPWR \$I71 \$I2 OMEGA_RX
+X$1219 VGND sense_n[74] VDPWR \$I11 \$I2 OMEGA_RX
+X$1220 VGND sense_n[554] VDPWR \$I71 \$I2 OMEGA_RX
+X$1221 VGND sense_n[110] VDPWR \$I17 \$I2 OMEGA_RX
+X$1222 VGND sense_n[85] VDPWR \$I10 \$I2 OMEGA_RX
+X$1223 VGND sense_n[506] VDPWR \$I64 \$I2 OMEGA_RX
+X$1224 VGND sense_n[541] VDPWR \$I70 \$I2 OMEGA_RX
+X$1225 VGND sense_n[25] VDPWR \$I4 \$I2 OMEGA_RX
+X$1226 VGND sense_n[613] VDPWR \$I76 \$I2 OMEGA_RX
+X$1227 VGND sense_n[13] VDPWR \$I4 \$I2 OMEGA_RX
+X$1228 VGND sense_n[136] VDPWR \$I19 \$I2 OMEGA_RX
+X$1229 VGND sense_n[86] VDPWR \$I11 \$I2 OMEGA_RX
+X$1230 VGND sense_n[148] VDPWR \$I25 \$I2 OMEGA_RX
+X$1231 VGND sense_n[1] VDPWR \$I4 \$I2 OMEGA_RX
+X$1232 VGND sense_n[566] VDPWR \$I71 \$I2 OMEGA_RX
+X$1233 VGND sense_n[97] VDPWR \$I16 \$I2 OMEGA_RX
+X$1234 VGND sense_n[173] VDPWR \$I26 \$I2 OMEGA_RX
+X$1235 VGND sense_n[869] VDPWR \$I116 \$I2 OMEGA_RX
+X$1236 VGND sense_n[504] VDPWR \$I63 \$I2 OMEGA_RX
+X$1237 VGND sense_n[821] VDPWR \$I110 \$I2 OMEGA_RX
+X$1238 VGND sense_n[552] VDPWR \$I69 \$I2 OMEGA_RX
+X$1239 VGND sense_n[518] VDPWR \$I64 \$I2 OMEGA_RX
+X$1240 VGND sense_n[516] VDPWR \$I63 \$I2 OMEGA_RX
+X$1241 VGND sense_n[49] VDPWR \$I10 \$I2 OMEGA_RX
+X$1242 VGND sense_n[809] VDPWR \$I104 \$I2 OMEGA_RX
+X$1243 VGND sense_n[172] VDPWR \$I25 \$I2 OMEGA_RX
+X$1244 VGND sense_n[553] VDPWR \$I70 \$I2 OMEGA_RX
+X$1245 VGND sense_n[857] VDPWR \$I110 \$I2 OMEGA_RX
+X$1246 VGND sense_n[542] VDPWR \$I71 \$I2 OMEGA_RX
+X$1247 VGND sense_n[833] VDPWR \$I110 \$I2 OMEGA_RX
+X$1248 VGND sense_n[528] VDPWR \$I69 \$I2 OMEGA_RX
+X$1249 VGND sense_n[555] VDPWR \$I72 \$I2 OMEGA_RX
+X$1250 VGND sense_n[38] VDPWR \$I5 \$I2 OMEGA_RX
+X$1251 VGND sense_n[3] VDPWR \$I6 \$I2 OMEGA_RX
+X$1252 VGND sense_n[207] VDPWR \$I29 \$I2 OMEGA_RX
+X$1253 VGND sense_n[133] VDPWR \$I16 \$I2 OMEGA_RX
+X$1254 VGND sense_n[219] VDPWR \$I29 \$I2 OMEGA_RX
+X$1255 VGND sense_n[888] VDPWR \$I111 \$I2 OMEGA_RX
+X$1256 VGND sense_n[543] VDPWR \$I72 \$I2 OMEGA_RX
+X$1257 VGND sense_n[900] VDPWR \$I111 \$I2 OMEGA_RX
+X$1258 VGND sense_n[660] VDPWR \$I81 \$I2 OMEGA_RX
+X$1259 VGND sense_n[231] VDPWR \$I29 \$I2 OMEGA_RX
+X$1260 VGND sense_n[531] VDPWR \$I72 \$I2 OMEGA_RX
+X$1261 VGND sense_n[890] VDPWR \$I113 \$I2 OMEGA_RX
+X$1262 VGND sense_n[243] VDPWR \$I36 \$I2 OMEGA_RX
+X$1263 VGND sense_n[14] VDPWR \$I5 \$I2 OMEGA_RX
+X$1264 VGND sense_n[87] VDPWR \$I12 \$I2 OMEGA_RX
+X$1265 VGND sense_n[672] VDPWR \$I87 \$I2 OMEGA_RX
+X$1266 VGND sense_n[435] VDPWR \$I59 \$I2 OMEGA_RX
+X$1267 VGND sense_n[735] VDPWR \$I96 \$I2 OMEGA_RX
+X$1268 VGND sense_n[926] VDPWR \$I119 \$I2 OMEGA_RX
+X$1269 VGND sense_n[447] VDPWR \$I59 \$I2 OMEGA_RX
+X$1270 VGND sense_n[459] VDPWR \$I59 \$I2 OMEGA_RX
+X$1271 VGND sense_n[747] VDPWR \$I96 \$I2 OMEGA_RX
+X$1272 VGND sense_n[519] VDPWR \$I65 \$I2 OMEGA_RX
+X$1273 VGND sense_n[507] VDPWR \$I65 \$I2 OMEGA_RX
+X$1274 VGND sense_n[483] VDPWR \$I65 \$I2 OMEGA_RX
+X$1275 VGND sense_n[914] VDPWR \$I119 \$I2 OMEGA_RX
+X$1276 VGND sense_n[495] VDPWR \$I65 \$I2 OMEGA_RX
+X$1277 VGND sense_n[27] VDPWR \$I6 \$I2 OMEGA_RX
+X$1278 VGND sense_n[170] VDPWR \$I23 \$I2 OMEGA_RX
+X$1279 VGND sense_n[15] VDPWR \$I6 \$I2 OMEGA_RX
+X$1280 VGND sense_n[217] VDPWR \$I32 \$I2 OMEGA_RX
+X$1281 VGND sense_n[471] VDPWR \$I59 \$I2 OMEGA_RX
+X$1282 VGND sense_n[984] VDPWR \$I123 \$I2 OMEGA_RX
+X$1283 VGND sense_n[229] VDPWR \$I32 \$I2 OMEGA_RX
+X$1284 VGND sense_n[996] VDPWR \$I123 \$I2 OMEGA_RX
+X$1285 VGND sense_n[135] VDPWR \$I18 \$I2 OMEGA_RX
+X$1286 VGND sense_n[689] VDPWR \$I92 \$I2 OMEGA_RX
+X$1287 VGND sense_n[125] VDPWR \$I20 \$I2 OMEGA_RX
+X$1288 VGND sense_n[962] VDPWR \$I125 \$I2 OMEGA_RX
+X$1289 VGND sense_n[195] VDPWR \$I29 \$I2 OMEGA_RX
+X$1290 VGND sense_n[123] VDPWR \$I18 \$I2 OMEGA_RX
+X$1291 VGND sense_n[122] VDPWR \$I17 \$I2 OMEGA_RX
+X$1292 VGND sense_n[2] VDPWR \$I5 \$I2 OMEGA_RX
+X$1293 VGND sense_n[121] VDPWR \$I16 \$I2 OMEGA_RX
+X$1294 VGND sense_n[120] VDPWR \$I15 \$I2 OMEGA_RX
+X$1295 VGND sense_n[111] VDPWR \$I18 \$I2 OMEGA_RX
+X$1296 VGND sense_n[732] VDPWR \$I93 \$I2 OMEGA_RX
+X$1297 VGND sense_n[950] VDPWR \$I119 \$I2 OMEGA_RX
+X$1298 VGND sense_n[124] VDPWR \$I19 \$I2 OMEGA_RX
+X$1299 VGND sense_n[648] VDPWR \$I81 \$I2 OMEGA_RX
+X$1300 VGND sense_n[183] VDPWR \$I24 \$I2 OMEGA_RX
+X$1301 VGND sense_n[436] VDPWR \$I60 \$I2 OMEGA_RX
+X$1302 VGND sense_n[912] VDPWR \$I117 \$I2 OMEGA_RX
+X$1303 VGND sense_n[924] VDPWR \$I117 \$I2 OMEGA_RX
+X$1304 VGND sense_n[437] VDPWR \$I61 \$I2 OMEGA_RX
+X$1305 VGND sense_n[948] VDPWR \$I117 \$I2 OMEGA_RX
+X$1306 VGND sense_n[473] VDPWR \$I61 \$I2 OMEGA_RX
+X$1307 VGND sense_n[449] VDPWR \$I61 \$I2 OMEGA_RX
+X$1308 VGND sense_n[636] VDPWR \$I81 \$I2 OMEGA_RX
+X$1309 VGND sense_n[960] VDPWR \$I123 \$I2 OMEGA_RX
+X$1310 VGND sense_n[972] VDPWR \$I123 \$I2 OMEGA_RX
+X$1311 VGND sense_n[497] VDPWR \$I67 \$I2 OMEGA_RX
+X$1312 VGND sense_n[159] VDPWR \$I24 \$I2 OMEGA_RX
+X$1313 VGND sense_n[26] VDPWR \$I5 \$I2 OMEGA_RX
+X$1314 VGND sense_n[688] VDPWR \$I91 \$I2 OMEGA_RX
+X$1315 VGND sense_n[171] VDPWR \$I24 \$I2 OMEGA_RX
+X$1316 VGND sense_n[327] VDPWR \$I42 \$I2 OMEGA_RX
+X$1317 VGND sense_n[842] VDPWR \$I107 \$I2 OMEGA_RX
+X$1318 VGND sense_n[675] VDPWR \$I90 \$I2 OMEGA_RX
+X$1319 VGND sense_n[315] VDPWR \$I42 \$I2 OMEGA_RX
+X$1320 VGND sense_n[303] VDPWR \$I42 \$I2 OMEGA_RX
+X$1321 VGND sense_n[663] VDPWR \$I84 \$I2 OMEGA_RX
+X$1322 VGND sense_n[291] VDPWR \$I42 \$I2 OMEGA_RX
+X$1323 VGND sense_n[157] VDPWR \$I22 \$I2 OMEGA_RX
+X$1324 VGND sense_n[279] VDPWR \$I36 \$I2 OMEGA_RX
+X$1325 VGND sense_n[854] VDPWR \$I107 \$I2 OMEGA_RX
+X$1326 VGND sense_n[651] VDPWR \$I84 \$I2 OMEGA_RX
+X$1327 VGND sense_n[267] VDPWR \$I36 \$I2 OMEGA_RX
+X$1328 VGND sense_n[255] VDPWR \$I36 \$I2 OMEGA_RX
+X$1329 VGND sense_n[639] VDPWR \$I84 \$I2 OMEGA_RX
+X$1330 VGND sense_n[818] VDPWR \$I107 \$I2 OMEGA_RX
+X$1331 VGND sense_n[423] VDPWR \$I54 \$I2 OMEGA_RX
+X$1332 VGND sense_n[864] VDPWR \$I111 \$I2 OMEGA_RX
+X$1333 VGND sense_n[12] VDPWR \$I3 \$I2 OMEGA_RX
+X$1334 VGND sense_n[638] VDPWR \$I83 \$I2 OMEGA_RX
+X$1335 VGND sense_n[852] VDPWR \$I105 \$I2 OMEGA_RX
+X$1336 VGND sense_n[840] VDPWR \$I105 \$I2 OMEGA_RX
+X$1337 VGND sense_n[626] VDPWR \$I83 \$I2 OMEGA_RX
+X$1338 VGND sense_n[75] VDPWR \$I12 \$I2 OMEGA_RX
+X$1339 VGND sense_n[39] VDPWR \$I6 \$I2 OMEGA_RX
+X$1340 VGND sense_n[816] VDPWR \$I105 \$I2 OMEGA_RX
+X$1341 VGND sense_n[627] VDPWR \$I84 \$I2 OMEGA_RX
+X$1342 VGND sense_n[63] VDPWR \$I12 \$I2 OMEGA_RX
+X$1343 VGND sense_n[628] VDPWR \$I85 \$I2 OMEGA_RX
+X$1344 VGND sense_n[24] VDPWR \$I3 \$I2 OMEGA_RX
+X$1345 VGND sense_n[629] VDPWR \$I86 \$I2 OMEGA_RX
+X$1346 VGND sense_n[51] VDPWR \$I12 \$I2 OMEGA_RX
+X$1347 VGND sense_n[650] VDPWR \$I83 \$I2 OMEGA_RX
+X$1348 VGND sense_n[793] VDPWR \$I100 \$I2 OMEGA_RX
+X$1349 VGND sense_n[662] VDPWR \$I83 \$I2 OMEGA_RX
+X$1350 VGND sense_n[757] VDPWR \$I94 \$I2 OMEGA_RX
+X$1351 VGND sense_n[781] VDPWR \$I100 \$I2 OMEGA_RX
+X$1352 VGND sense_n[387] VDPWR \$I54 \$I2 OMEGA_RX
+X$1353 VGND sense_n[711] VDPWR \$I90 \$I2 OMEGA_RX
+X$1354 VGND sense_n[865] VDPWR \$I112 \$I2 OMEGA_RX
+X$1355 VGND sense_n[36] VDPWR \$I3 \$I2 OMEGA_RX
+X$1356 VGND sense_n[853] VDPWR \$I106 \$I2 OMEGA_RX
+X$1357 VGND sense_n[674] VDPWR \$I89 \$I2 OMEGA_RX
+X$1358 VGND sense_n[769] VDPWR \$I100 \$I2 OMEGA_RX
+X$1359 VGND sense_n[841] VDPWR \$I106 \$I2 OMEGA_RX
+X$1360 VGND sense_n[411] VDPWR \$I54 \$I2 OMEGA_RX
+X$1361 VGND sense_n[829] VDPWR \$I106 \$I2 OMEGA_RX
+X$1362 VGND sense_n[902] VDPWR \$I113 \$I2 OMEGA_RX
+X$1363 VGND sense_n[723] VDPWR \$I96 \$I2 OMEGA_RX
+X$1364 VGND sense_n[399] VDPWR \$I54 \$I2 OMEGA_RX
+X$1365 VGND sense_n[339] VDPWR \$I48 \$I2 OMEGA_RX
+X$1366 VGND sense_n[830] VDPWR \$I107 \$I2 OMEGA_RX
+X$1367 VGND sense_n[687] VDPWR \$I90 \$I2 OMEGA_RX
+X$1368 VGND sense_n[866] VDPWR \$I113 \$I2 OMEGA_RX
+X$1369 VGND sense_n[351] VDPWR \$I48 \$I2 OMEGA_RX
+X$1370 VGND sense_n[193] VDPWR \$I32 \$I2 OMEGA_RX
+X$1371 VGND sense_n[363] VDPWR \$I48 \$I2 OMEGA_RX
+X$1372 VGND sense_n[377] VDPWR \$I50 \$I2 OMEGA_RX
+X$1373 VGND sense_n[50] VDPWR \$I11 \$I2 OMEGA_RX
+X$1374 VGND sense_n[699] VDPWR \$I90 \$I2 OMEGA_RX
+X$1375 VGND sense_n[372] VDPWR \$I45 \$I2 OMEGA_RX
+X$1376 VGND sense_n[373] VDPWR \$I46 \$I2 OMEGA_RX
+X$1377 VGND sense_n[374] VDPWR \$I47 \$I2 OMEGA_RX
+X$1378 VGND sense_n[375] VDPWR \$I48 \$I2 OMEGA_RX
+X$1379 VGND sense_n[805] VDPWR \$I100 \$I2 OMEGA_RX
+X$1380 VGND sense_n[376] VDPWR \$I49 \$I2 OMEGA_RX
+X$1381 VGND sense_n[817] VDPWR \$I106 \$I2 OMEGA_RX
+X$1382 \$I2 VDPWR VGND sg13g2_antennanp
+X$1383 \$I2 VDPWR VGND sg13g2_antennanp
+X$1384 \$I2 VDPWR VGND sg13g2_antennanp
+X$1385 \$I2 VDPWR VGND sg13g2_antennanp
+X$1386 \$I2 VDPWR VGND sg13g2_antennanp
+X$1387 \$I2 VDPWR VGND sg13g2_antennanp
+X$1388 \$I2 VDPWR VGND sg13g2_antennanp
+X$1389 \$I2 VDPWR VGND sg13g2_antennanp
+X$1390 \$I2 VDPWR VGND sg13g2_antennanp
+X$1391 \$I2 VDPWR VGND sg13g2_antennanp
+X$1392 \$I2 VDPWR VGND sg13g2_antennanp
+X$1393 \$I2 VDPWR VGND sg13g2_antennanp
+X$1394 \$I2 VDPWR VGND sg13g2_antennanp
+X$1395 \$I2 VDPWR VGND sg13g2_antennanp
+X$1396 \$I2 VDPWR VGND sg13g2_antennanp
+X$1397 \$I2 VDPWR VGND sg13g2_antennanp
+X$1398 \$I2 VDPWR VGND sg13g2_antennanp
+X$1399 \$I2 VDPWR VGND sg13g2_antennanp
+X$1400 \$I2 VDPWR VGND sg13g2_antennanp
+X$1401 \$I2 VDPWR VGND sg13g2_antennanp
+X$1402 \$I2 VDPWR VGND sg13g2_antennanp
+X$1403 \$I2 VDPWR VGND sg13g2_antennanp
+X$1404 \$I2 VDPWR VGND sg13g2_antennanp
+X$1405 \$I2 VDPWR VGND sg13g2_antennanp
+X$1406 \$I2 VDPWR VGND sg13g2_antennanp
+X$1407 \$I2 VDPWR VGND sg13g2_antennanp
+X$1408 \$I2 VDPWR VGND sg13g2_antennanp
+X$1409 \$I2 VDPWR VGND sg13g2_antennanp
+X$1410 \$I2 VDPWR VGND sg13g2_antennanp
+X$1411 \$I2 VDPWR VGND sg13g2_antennanp
+X$1412 \$I2 VDPWR VGND sg13g2_antennanp
+X$1413 \$I2 VDPWR VGND sg13g2_antennanp
+X$1414 \$I2 VDPWR VGND sg13g2_antennanp
+X$1415 \$I2 VDPWR VGND sg13g2_antennanp
+X$1416 \$I2 VDPWR VGND sg13g2_antennanp
+X$1417 \$I2 VDPWR VGND sg13g2_antennanp
+X$1418 \$I2 VDPWR VGND sg13g2_antennanp
+X$1419 \$I2 VDPWR VGND sg13g2_antennanp
+X$1420 \$I2 VDPWR VGND sg13g2_antennanp
+X$1421 \$I2 VDPWR VGND sg13g2_antennanp
+X$1422 \$I2 VDPWR VGND sg13g2_antennanp
+X$1423 \$I2 VDPWR VGND sg13g2_antennanp
+X$1424 \$I2 VDPWR VGND sg13g2_antennanp
+X$1425 \$I2 VDPWR VGND sg13g2_antennanp
+X$1426 \$I2 VDPWR VGND sg13g2_antennanp
+X$1427 \$I2 VDPWR VGND sg13g2_antennanp
+X$1428 \$I2 VDPWR VGND sg13g2_antennanp
+X$1429 \$I2 VDPWR VGND sg13g2_antennanp
+X$1430 \$I2 VDPWR VGND sg13g2_antennanp
+X$1431 \$I2 VDPWR VGND sg13g2_antennanp
+X$1432 \$I2 VDPWR VGND sg13g2_antennanp
+X$1433 \$I2 VDPWR VGND sg13g2_antennanp
+X$1434 \$I2 VDPWR VGND sg13g2_antennanp
+X$1435 \$I2 VDPWR VGND sg13g2_antennanp
+X$1436 \$I2 VDPWR VGND sg13g2_antennanp
+X$1437 \$I2 VDPWR VGND sg13g2_antennanp
+X$1438 \$I2 VDPWR VGND sg13g2_antennanp
+X$1439 \$I2 VDPWR VGND sg13g2_antennanp
+X$1440 \$I2 VDPWR VGND sg13g2_antennanp
+X$1441 \$I2 VDPWR VGND sg13g2_antennanp
+X$1442 \$I2 VDPWR VGND sg13g2_antennanp
+X$1443 \$I2 VDPWR VGND sg13g2_antennanp
+X$1444 \$I2 VDPWR VGND sg13g2_antennanp
+X$1445 \$I2 VDPWR VGND sg13g2_antennanp
+X$1446 \$I2 VDPWR VGND sg13g2_antennanp
+X$1447 \$I2 VDPWR VGND sg13g2_antennanp
+X$1448 \$I2 VDPWR VGND sg13g2_antennanp
+X$1449 \$I2 VDPWR VGND sg13g2_antennanp
+X$1450 \$I2 VDPWR VGND sg13g2_antennanp
+X$1451 \$I2 VDPWR VGND sg13g2_antennanp
+X$1452 \$I2 VDPWR VGND sg13g2_antennanp
+X$1453 \$I2 VDPWR VGND sg13g2_antennanp
+X$1454 \$I2 VDPWR VGND sg13g2_antennanp
+X$1455 \$I2 VDPWR VGND sg13g2_antennanp
+X$1456 \$I2 VDPWR VGND sg13g2_antennanp
+X$1457 \$I2 VDPWR VGND sg13g2_antennanp
+X$1458 \$I2 VDPWR VGND sg13g2_antennanp
+X$1459 \$I2 VDPWR VGND sg13g2_antennanp
+X$1460 \$I2 VDPWR VGND sg13g2_antennanp
+X$1461 \$I2 VDPWR VGND sg13g2_antennanp
+X$1462 \$I2 VDPWR VGND sg13g2_antennanp
+X$1463 \$I2 VDPWR VGND sg13g2_antennanp
+X$1464 \$I2 VDPWR VGND sg13g2_antennanp
+X$1465 \$I2 VDPWR VGND sg13g2_antennanp
+X$1466 \$I2 VDPWR VGND sg13g2_antennanp
+X$1467 \$I2 VDPWR VGND sg13g2_antennanp
+X$1468 \$I2 VDPWR VGND sg13g2_antennanp
+X$1469 \$I2 VDPWR VGND sg13g2_antennanp
+X$1470 \$I2 VDPWR VGND sg13g2_antennanp
+X$1471 \$I2 VDPWR VGND sg13g2_antennanp
+X$1472 \$I2 VDPWR VGND sg13g2_antennanp
+X$1473 \$I2 VDPWR VGND sg13g2_antennanp
+X$1474 \$I2 VDPWR VGND sg13g2_antennanp
+X$1475 \$I2 VDPWR VGND sg13g2_antennanp
+X$1476 \$I2 VDPWR VGND sg13g2_antennanp
+X$1477 \$I2 VDPWR VGND sg13g2_antennanp
+X$1478 \$I2 VDPWR VGND sg13g2_antennanp
+X$1479 \$I2 VDPWR VGND sg13g2_antennanp
+X$1480 \$I2 VDPWR VGND sg13g2_antennanp
+X$1481 \$I2 VDPWR VGND sg13g2_antennanp
+X$1482 \$I2 VDPWR VGND sg13g2_antennanp
+X$1483 \$I2 VDPWR VGND sg13g2_antennanp
+X$1484 \$I2 VDPWR VGND sg13g2_antennanp
+X$1485 \$I2 VDPWR VGND sg13g2_antennanp
+X$1486 \$I2 VDPWR VGND sg13g2_antennanp
+X$1487 \$I2 VDPWR VGND sg13g2_antennanp
+X$1488 \$I2 VDPWR VGND sg13g2_antennanp
+X$1489 \$I2 VDPWR VGND sg13g2_antennanp
+X$1490 \$I2 VDPWR VGND sg13g2_antennanp
+X$1491 \$I2 VDPWR VGND sg13g2_antennanp
+X$1492 \$I2 VDPWR VGND sg13g2_antennanp
+X$1493 \$I2 VDPWR VGND sg13g2_antennanp
+X$1494 \$I2 VDPWR VGND sg13g2_antennanp
+X$1495 \$I2 VDPWR VGND sg13g2_antennanp
+X$1496 \$I2 VDPWR VGND sg13g2_antennanp
+X$1497 \$I2 VDPWR VGND sg13g2_antennanp
+X$1498 \$I2 VDPWR VGND sg13g2_antennanp
+X$1499 \$I2 VDPWR VGND sg13g2_antennanp
+X$1500 \$I2 VDPWR VGND sg13g2_antennanp
+X$1501 \$I2 VDPWR VGND sg13g2_antennanp
+X$1502 \$I2 VDPWR VGND sg13g2_antennanp
+X$1503 \$I2 VDPWR VGND sg13g2_antennanp
+X$1504 \$I2 VDPWR VGND sg13g2_antennanp
+X$1505 \$I2 VDPWR VGND sg13g2_antennanp
+X$1506 \$I2 VDPWR VGND sg13g2_antennanp
+X$1507 \$I2 VDPWR VGND sg13g2_antennanp
+X$1508 \$I2 VDPWR VGND sg13g2_antennanp
+X$1509 \$I2 VDPWR VGND sg13g2_antennanp
+X$1510 \$I2 VDPWR VGND sg13g2_antennanp
+X$1511 \$I2 VDPWR VGND sg13g2_antennanp
+X$1512 \$I2 VDPWR VGND sg13g2_antennanp
+X$1513 \$I2 VDPWR VGND sg13g2_antennanp
+X$1514 \$I2 VDPWR VGND sg13g2_antennanp
+X$1515 \$I2 VDPWR VGND sg13g2_antennanp
+X$1516 \$I2 VDPWR VGND sg13g2_antennanp
+X$1517 \$I2 VDPWR VGND sg13g2_antennanp
+X$1518 \$I2 VDPWR VGND sg13g2_antennanp
+X$1519 \$I2 VDPWR VGND sg13g2_antennanp
+X$1520 \$I2 VDPWR VGND sg13g2_antennanp
+X$1521 \$I2 VDPWR VGND sg13g2_antennanp
+X$1522 \$I2 VDPWR VGND sg13g2_antennanp
+X$1523 \$I2 VDPWR VGND sg13g2_antennanp
+X$1524 \$I2 VDPWR VGND sg13g2_antennanp
+X$1525 \$I2 VDPWR VGND sg13g2_antennanp
+X$1526 \$I2 VDPWR VGND sg13g2_antennanp
+X$1527 \$I2 VDPWR VGND sg13g2_antennanp
+X$1528 \$I2 VDPWR VGND sg13g2_antennanp
+X$1529 \$I2 VDPWR VGND sg13g2_antennanp
+X$1530 \$I2 VDPWR VGND sg13g2_antennanp
+X$1531 \$I2 VDPWR VGND sg13g2_antennanp
+X$1532 \$I2 VDPWR VGND sg13g2_antennanp
+X$1533 \$I2 VDPWR VGND sg13g2_antennanp
+X$1534 \$I2 VDPWR VGND sg13g2_antennanp
+X$1535 \$I2 VDPWR VGND sg13g2_antennanp
+X$1536 \$I2 VDPWR VGND sg13g2_antennanp
+X$1537 \$I2 VDPWR VGND sg13g2_antennanp
+X$1538 \$I2 VDPWR VGND sg13g2_antennanp
+X$1539 \$I2 VDPWR VGND sg13g2_antennanp
+X$1540 \$I2 VDPWR VGND sg13g2_antennanp
+X$1541 \$I2 VDPWR VGND sg13g2_antennanp
+X$1542 \$I2 VDPWR VGND sg13g2_antennanp
+X$1543 \$I2 VDPWR VGND sg13g2_antennanp
+X$1544 \$I2 VDPWR VGND sg13g2_antennanp
+X$1545 \$I2 VDPWR VGND sg13g2_antennanp
+X$1546 \$I2 VDPWR VGND sg13g2_antennanp
+X$1547 \$I2 VDPWR VGND sg13g2_antennanp
+X$1548 \$I2 VDPWR VGND sg13g2_antennanp
+X$1549 \$I2 VDPWR VGND sg13g2_antennanp
+X$1550 \$I2 VDPWR VGND sg13g2_antennanp
+X$1552 \$I2 VDPWR VGND sg13g2_antennanp
+X$1553 \$I2 VDPWR VGND sg13g2_antennanp
+X$1554 \$I2 VDPWR VGND sg13g2_antennanp
+X$1555 \$I2 VDPWR VGND sg13g2_antennanp
+X$1556 \$I2 VDPWR VGND sg13g2_antennanp
+X$1557 \$I2 VDPWR VGND sg13g2_antennanp
+X$1558 \$I2 VDPWR VGND sg13g2_antennanp
+X$1559 \$I2 VDPWR VGND sg13g2_antennanp
+X$1560 \$I2 VDPWR VGND sg13g2_antennanp
+X$1561 \$I2 VDPWR VGND sg13g2_antennanp
+X$1562 \$I2 VDPWR VGND sg13g2_antennanp
+X$1563 \$I2 VDPWR VGND sg13g2_antennanp
+X$1564 \$I2 VDPWR VGND sg13g2_antennanp
+X$1565 \$I2 VDPWR VGND sg13g2_antennanp
+X$1566 \$I2 VDPWR VGND sg13g2_antennanp
+X$1567 \$I2 VDPWR VGND sg13g2_antennanp
+X$1568 \$I2 VDPWR VGND sg13g2_antennanp
+X$1569 \$I2 VDPWR VGND sg13g2_antennanp
+X$1570 \$I2 VDPWR VGND sg13g2_antennanp
+X$1571 \$I2 VDPWR VGND sg13g2_antennanp
+X$1572 \$I2 VDPWR VGND sg13g2_antennanp
+X$1573 \$I2 VDPWR VGND sg13g2_antennanp
+X$1574 \$I2 VDPWR VGND sg13g2_antennanp
+X$1575 \$I2 VDPWR VGND sg13g2_antennanp
+X$1576 \$I2 VDPWR VGND sg13g2_antennanp
+X$1577 \$I2 VDPWR VGND sg13g2_antennanp
+X$1578 \$I2 VDPWR VGND sg13g2_antennanp
+X$1579 \$I2 VDPWR VGND sg13g2_antennanp
+X$1580 \$I2 VDPWR VGND sg13g2_antennanp
+X$1581 \$I2 VDPWR VGND sg13g2_antennanp
+X$1582 \$I2 VDPWR VGND sg13g2_antennanp
+X$1583 \$I2 VDPWR VGND sg13g2_antennanp
+X$1584 \$I2 VDPWR VGND sg13g2_antennanp
+X$1585 \$I2 VDPWR VGND sg13g2_antennanp
+X$1586 \$I2 VDPWR VGND sg13g2_antennanp
+X$1587 \$I2 VDPWR VGND sg13g2_antennanp
+X$1588 \$I2 VDPWR VGND sg13g2_antennanp
+X$1589 \$I2 VDPWR VGND sg13g2_antennanp
+X$1590 \$I2 VDPWR VGND sg13g2_antennanp
+X$1591 \$I2 VDPWR VGND sg13g2_antennanp
+X$1592 \$I2 VDPWR VGND sg13g2_antennanp
+X$1593 \$I2 VDPWR VGND sg13g2_antennanp
+X$1594 \$I2 VDPWR VGND sg13g2_antennanp
+X$1595 \$I2 VDPWR VGND sg13g2_antennanp
+X$1596 \$I2 VDPWR VGND sg13g2_antennanp
+X$1597 \$I2 VDPWR VGND sg13g2_antennanp
+X$1598 \$I2 VDPWR VGND sg13g2_antennanp
+X$1599 \$I2 VDPWR VGND sg13g2_antennanp
+X$1600 \$I2 VDPWR VGND sg13g2_antennanp
+X$1601 \$I2 VDPWR VGND sg13g2_antennanp
+X$1602 \$I2 VDPWR VGND sg13g2_antennanp
+X$1603 \$I2 VDPWR VGND sg13g2_antennanp
+X$1604 \$I2 VDPWR VGND sg13g2_antennanp
+X$1605 \$I2 VDPWR VGND sg13g2_antennanp
+X$1606 \$I2 VDPWR VGND sg13g2_antennanp
+X$1607 \$I2 VDPWR VGND sg13g2_antennanp
+X$1608 \$I2 VDPWR VGND sg13g2_antennanp
+X$1609 \$I2 VDPWR VGND sg13g2_antennanp
+X$1610 \$I2 VDPWR VGND sg13g2_antennanp
+X$1611 \$I2 VDPWR VGND sg13g2_antennanp
+X$1612 \$I2 VDPWR VGND sg13g2_antennanp
+X$1613 \$I2 VDPWR VGND sg13g2_antennanp
+X$1614 \$I2 VDPWR VGND sg13g2_antennanp
+X$1615 \$I2 VDPWR VGND sg13g2_antennanp
+X$1616 \$I2 VDPWR VGND sg13g2_antennanp
+X$1617 \$I2 VDPWR VGND sg13g2_antennanp
+X$1618 \$I2 VDPWR VGND sg13g2_antennanp
+X$1619 \$I2 VDPWR VGND sg13g2_antennanp
+X$1620 \$I2 VDPWR VGND sg13g2_antennanp
+X$1621 \$I2 VDPWR VGND sg13g2_antennanp
+X$1622 \$I2 VDPWR VGND sg13g2_antennanp
+X$1623 \$I2 VDPWR VGND sg13g2_antennanp
+X$1624 \$I2 VDPWR VGND sg13g2_antennanp
+X$1625 \$I2 VDPWR VGND sg13g2_antennanp
+X$1626 \$I2 VDPWR VGND sg13g2_antennanp
+X$1627 \$I2 VDPWR VGND sg13g2_antennanp
+X$1628 \$I2 VDPWR VGND sg13g2_antennanp
+X$1629 \$I2 VDPWR VGND sg13g2_antennanp
+X$1630 \$I2 VDPWR VGND sg13g2_antennanp
+X$1631 \$I2 VDPWR VGND sg13g2_antennanp
+X$1632 \$I2 VDPWR VGND sg13g2_antennanp
+X$1633 \$I2 VDPWR VGND sg13g2_antennanp
+X$1634 \$I2 VDPWR VGND sg13g2_antennanp
+X$1635 \$I2 VDPWR VGND sg13g2_antennanp
+X$1636 \$I2 VDPWR VGND sg13g2_antennanp
+X$1637 \$I2 VDPWR VGND sg13g2_antennanp
+X$1638 \$I2 VDPWR VGND sg13g2_antennanp
+X$1639 \$I2 VDPWR VGND sg13g2_antennanp
+X$1640 \$I2 VDPWR VGND sg13g2_antennanp
+X$1641 \$I2 VDPWR VGND sg13g2_antennanp
+X$1642 \$I2 VDPWR VGND sg13g2_antennanp
+X$1643 \$I2 VDPWR VGND sg13g2_antennanp
+X$1644 \$I2 VDPWR VGND sg13g2_antennanp
+X$1645 \$I2 VDPWR VGND sg13g2_antennanp
+X$1646 \$I2 VDPWR VGND sg13g2_antennanp
+X$1647 \$I2 VDPWR VGND sg13g2_antennanp
+X$1648 \$I2 VDPWR VGND sg13g2_antennanp
+X$1649 \$I2 VDPWR VGND sg13g2_antennanp
+X$1650 \$I2 VDPWR VGND sg13g2_antennanp
+X$1651 \$I2 VDPWR VGND sg13g2_antennanp
+X$1652 \$I2 VDPWR VGND sg13g2_antennanp
+X$1653 \$I2 VDPWR VGND sg13g2_antennanp
+X$1654 \$I2 VDPWR VGND sg13g2_antennanp
+X$1655 \$I2 VDPWR VGND sg13g2_antennanp
+X$1656 \$I2 VDPWR VGND sg13g2_antennanp
+X$1657 \$I2 VDPWR VGND sg13g2_antennanp
+X$1658 \$I2 VDPWR VGND sg13g2_antennanp
+X$1659 \$I2 VDPWR VGND sg13g2_antennanp
+X$1660 \$I2 VDPWR VGND sg13g2_antennanp
+X$1661 \$I2 VDPWR VGND sg13g2_antennanp
+X$1662 \$I2 VDPWR VGND sg13g2_antennanp
+X$1663 \$I2 VDPWR VGND sg13g2_antennanp
+X$1664 \$I2 VDPWR VGND sg13g2_antennanp
+X$1665 \$I2 VDPWR VGND sg13g2_antennanp
+X$1666 \$I2 VDPWR VGND sg13g2_antennanp
+X$1667 \$I2 VDPWR VGND sg13g2_antennanp
+X$1668 \$I2 VDPWR VGND sg13g2_antennanp
+X$1669 \$I2 VDPWR VGND sg13g2_antennanp
+X$1670 \$I2 VDPWR VGND sg13g2_antennanp
+X$1671 \$I2 VDPWR VGND sg13g2_antennanp
+X$1672 \$I2 VDPWR VGND sg13g2_antennanp
+X$1673 \$I2 VDPWR VGND sg13g2_antennanp
+X$1674 \$I2 VDPWR VGND sg13g2_antennanp
+X$1675 \$I2 VDPWR VGND sg13g2_antennanp
+X$1676 \$I2 VDPWR VGND sg13g2_antennanp
+X$1677 \$I2 VDPWR VGND sg13g2_antennanp
+X$1678 \$I2 VDPWR VGND sg13g2_antennanp
+X$1679 \$I2 VDPWR VGND sg13g2_antennanp
+X$1680 \$I2 VDPWR VGND sg13g2_antennanp
+X$1681 \$I2 VDPWR VGND sg13g2_antennanp
+X$1682 \$I2 VDPWR VGND sg13g2_antennanp
+X$1683 \$I2 VDPWR VGND sg13g2_antennanp
+X$1684 \$I2 VDPWR VGND sg13g2_antennanp
+X$1685 \$I2 VDPWR VGND sg13g2_antennanp
+X$1686 \$I2 VDPWR VGND sg13g2_antennanp
+X$1687 \$I2 VDPWR VGND sg13g2_antennanp
+X$1688 \$I2 VDPWR VGND sg13g2_antennanp
+X$1689 \$I2 VDPWR VGND sg13g2_antennanp
+X$1690 \$I2 VDPWR VGND sg13g2_antennanp
+X$1691 \$I2 VDPWR VGND sg13g2_antennanp
+X$1692 \$I2 VDPWR VGND sg13g2_antennanp
+X$1693 \$I2 VDPWR VGND sg13g2_antennanp
+X$1694 \$I2 VDPWR VGND sg13g2_antennanp
+X$1695 \$I2 VDPWR VGND sg13g2_antennanp
+X$1696 \$I2 VDPWR VGND sg13g2_antennanp
+X$1697 \$I2 VDPWR VGND sg13g2_antennanp
+X$1698 \$I2 VDPWR VGND sg13g2_antennanp
+X$1699 \$I2 VDPWR VGND sg13g2_antennanp
+X$1700 \$I2 VDPWR VGND sg13g2_antennanp
+X$1701 \$I2 VDPWR VGND sg13g2_antennanp
+X$1702 \$I2 VDPWR VGND sg13g2_antennanp
+X$1703 \$I2 VDPWR VGND sg13g2_antennanp
+X$1704 \$I2 VDPWR VGND sg13g2_antennanp
+X$1705 \$I2 VDPWR VGND sg13g2_antennanp
+X$1706 \$I2 VDPWR VGND sg13g2_antennanp
+X$1707 \$I2 VDPWR VGND sg13g2_antennanp
+X$1708 \$I2 VDPWR VGND sg13g2_antennanp
+X$1709 \$I2 VDPWR VGND sg13g2_antennanp
+X$1710 \$I2 VDPWR VGND sg13g2_antennanp
+X$1711 \$I2 VDPWR VGND sg13g2_antennanp
+X$1712 \$I2 VDPWR VGND sg13g2_antennanp
+X$1713 \$I2 VDPWR VGND sg13g2_antennanp
+X$1714 \$I2 VDPWR VGND sg13g2_antennanp
+X$1715 \$I2 VDPWR VGND sg13g2_antennanp
+X$1716 \$I2 VDPWR VGND sg13g2_antennanp
+X$1717 \$I2 VDPWR VGND sg13g2_antennanp
+X$1718 \$I2 VDPWR VGND sg13g2_antennanp
+X$1719 \$I2 VDPWR VGND sg13g2_antennanp
+X$1720 \$I2 VDPWR VGND sg13g2_antennanp
+X$1721 \$I2 VDPWR VGND sg13g2_antennanp
+X$1722 \$I2 VDPWR VGND sg13g2_antennanp
+X$1723 \$I2 VDPWR VGND sg13g2_antennanp
+X$1724 \$I2 VDPWR VGND sg13g2_antennanp
+X$1725 \$I2 VDPWR VGND sg13g2_antennanp
+X$1726 \$I2 VDPWR VGND sg13g2_antennanp
+X$1727 \$I2 VDPWR VGND sg13g2_antennanp
+X$1728 \$I2 VDPWR VGND sg13g2_antennanp
+X$1729 \$I2 VDPWR VGND sg13g2_antennanp
+X$1730 \$I2 VDPWR VGND sg13g2_antennanp
+X$1731 \$I2 VDPWR VGND sg13g2_antennanp
+X$1732 \$I2 VDPWR VGND sg13g2_antennanp
+X$1733 \$I2 VDPWR VGND sg13g2_antennanp
+X$1734 \$I2 VDPWR VGND sg13g2_antennanp
+X$1735 \$I2 VDPWR VGND sg13g2_antennanp
+X$1736 \$I2 VDPWR VGND sg13g2_antennanp
+X$1737 \$I2 VDPWR VGND sg13g2_antennanp
+X$1738 \$I2 VDPWR VGND sg13g2_antennanp
+X$1739 \$I2 VDPWR VGND sg13g2_antennanp
+X$1740 \$I2 VDPWR VGND sg13g2_antennanp
+X$1741 \$I2 VDPWR VGND sg13g2_antennanp
+X$1742 \$I2 VDPWR VGND sg13g2_antennanp
+X$1743 \$I2 VDPWR VGND sg13g2_antennanp
+X$1744 \$I2 VDPWR VGND sg13g2_antennanp
+X$1745 \$I2 VDPWR VGND sg13g2_antennanp
+X$1746 \$I2 VDPWR VGND sg13g2_antennanp
+X$1747 \$I2 VDPWR VGND sg13g2_antennanp
+X$1748 \$I2 VDPWR VGND sg13g2_antennanp
+X$1749 \$I2 VDPWR VGND sg13g2_antennanp
+X$1750 \$I2 VDPWR VGND sg13g2_antennanp
+X$1751 \$I2 VDPWR VGND sg13g2_antennanp
+X$1752 \$I2 VDPWR VGND sg13g2_antennanp
+X$1753 \$I2 VDPWR VGND sg13g2_antennanp
+X$1754 \$I2 VDPWR VGND sg13g2_antennanp
+X$1755 \$I2 VDPWR VGND sg13g2_antennanp
+X$1756 \$I2 VDPWR VGND sg13g2_antennanp
+X$1757 \$I2 VDPWR VGND sg13g2_antennanp
+X$1758 \$I2 VDPWR VGND sg13g2_antennanp
+X$1759 \$I2 VDPWR VGND sg13g2_antennanp
+X$1760 \$I2 VDPWR VGND sg13g2_antennanp
+X$1761 \$I2 VDPWR VGND sg13g2_antennanp
+X$1762 \$I2 VDPWR VGND sg13g2_antennanp
+X$1763 \$I2 VDPWR VGND sg13g2_antennanp
+X$1764 \$I2 VDPWR VGND sg13g2_antennanp
+X$1765 \$I2 VDPWR VGND sg13g2_antennanp
+X$1766 \$I2 VDPWR VGND sg13g2_antennanp
+X$1767 \$I2 VDPWR VGND sg13g2_antennanp
+X$1768 \$I2 VDPWR VGND sg13g2_antennanp
+X$1769 \$I2 VDPWR VGND sg13g2_antennanp
+X$1770 \$I2 VDPWR VGND sg13g2_antennanp
+X$1771 \$I2 VDPWR VGND sg13g2_antennanp
+X$1772 \$I2 VDPWR VGND sg13g2_antennanp
+X$1773 \$I2 VDPWR VGND sg13g2_antennanp
+X$1774 \$I2 VDPWR VGND sg13g2_antennanp
+X$1775 \$I2 VDPWR VGND sg13g2_antennanp
+X$1776 \$I2 VDPWR VGND sg13g2_antennanp
+X$1777 \$I2 VDPWR VGND sg13g2_antennanp
+X$1778 \$I2 VDPWR VGND sg13g2_antennanp
+X$1779 \$I2 VDPWR VGND sg13g2_antennanp
+X$1780 \$I2 VDPWR VGND sg13g2_antennanp
+X$1781 \$I2 VDPWR VGND sg13g2_antennanp
+X$1782 \$I2 VDPWR VGND sg13g2_antennanp
+X$1783 \$I2 VDPWR VGND sg13g2_antennanp
+X$1784 \$I2 VDPWR VGND sg13g2_antennanp
+X$1785 \$I2 VDPWR VGND sg13g2_antennanp
+X$1786 \$I2 VDPWR VGND sg13g2_antennanp
+X$1787 \$I2 VDPWR VGND sg13g2_antennanp
+X$1788 \$I2 VDPWR VGND sg13g2_antennanp
+X$1789 \$I2 VDPWR VGND sg13g2_antennanp
+X$1790 \$I2 VDPWR VGND sg13g2_antennanp
+X$1791 \$I2 VDPWR VGND sg13g2_antennanp
+X$1792 \$I2 VDPWR VGND sg13g2_antennanp
+X$1793 \$I2 VDPWR VGND sg13g2_antennanp
+X$1794 \$I2 VDPWR VGND sg13g2_antennanp
+X$1795 \$I2 VDPWR VGND sg13g2_antennanp
+X$1796 \$I2 VDPWR VGND sg13g2_antennanp
+X$1797 \$I2 VDPWR VGND sg13g2_antennanp
+X$1798 \$I2 VDPWR VGND sg13g2_antennanp
+X$1799 \$I2 VDPWR VGND sg13g2_antennanp
+X$1800 \$I2 VDPWR VGND sg13g2_antennanp
+X$1801 \$I2 VDPWR VGND sg13g2_antennanp
+X$1802 \$I2 VDPWR VGND sg13g2_antennanp
+X$1803 \$I2 VDPWR VGND sg13g2_antennanp
+X$1804 \$I2 VDPWR VGND sg13g2_antennanp
+X$1805 \$I2 VDPWR VGND sg13g2_antennanp
+X$1806 \$I2 VDPWR VGND sg13g2_antennanp
+X$1807 \$I2 VDPWR VGND sg13g2_antennanp
+X$1808 \$I2 VDPWR VGND sg13g2_antennanp
+X$1809 \$I2 VDPWR VGND sg13g2_antennanp
+X$1810 \$I2 VDPWR VGND sg13g2_antennanp
+X$1811 \$I2 VDPWR VGND sg13g2_antennanp
+X$1812 \$I2 VDPWR VGND sg13g2_antennanp
+X$1813 \$I2 VDPWR VGND sg13g2_antennanp
+X$1814 \$I2 VDPWR VGND sg13g2_antennanp
+X$1815 \$I2 VDPWR VGND sg13g2_antennanp
+X$1816 \$I2 VDPWR VGND sg13g2_antennanp
+X$1817 \$I2 VDPWR VGND sg13g2_antennanp
+X$1818 \$I2 VDPWR VGND sg13g2_antennanp
+X$1819 \$I2 VDPWR VGND sg13g2_antennanp
+X$1820 \$I2 VDPWR VGND sg13g2_antennanp
+X$1821 \$I2 VDPWR VGND sg13g2_antennanp
+X$1822 \$I2 VDPWR VGND sg13g2_antennanp
+X$1823 \$I2 VDPWR VGND sg13g2_antennanp
+X$1824 \$I2 VDPWR VGND sg13g2_antennanp
+X$1825 \$I2 VDPWR VGND sg13g2_antennanp
+X$1826 \$I2 VDPWR VGND sg13g2_antennanp
+X$1827 \$I2 VDPWR VGND sg13g2_antennanp
+X$1828 \$I2 VDPWR VGND sg13g2_antennanp
+X$1829 \$I2 VDPWR VGND sg13g2_antennanp
+X$1830 \$I2 VDPWR VGND sg13g2_antennanp
+X$1831 \$I2 VDPWR VGND sg13g2_antennanp
+X$1832 \$I2 VDPWR VGND sg13g2_antennanp
+X$1833 \$I2 VDPWR VGND sg13g2_antennanp
+X$1834 \$I2 VDPWR VGND sg13g2_antennanp
+X$1835 \$I2 VDPWR VGND sg13g2_antennanp
+X$1836 \$I2 VDPWR VGND sg13g2_antennanp
+X$1837 \$I2 VDPWR VGND sg13g2_antennanp
+X$1838 \$I2 VDPWR VGND sg13g2_antennanp
+X$1839 \$I2 VDPWR VGND sg13g2_antennanp
+X$1840 \$I2 VDPWR VGND sg13g2_antennanp
+X$1841 \$I2 VDPWR VGND sg13g2_antennanp
+X$1842 \$I2 VDPWR VGND sg13g2_antennanp
+X$1843 \$I2 VDPWR VGND sg13g2_antennanp
+X$1844 \$I2 VDPWR VGND sg13g2_antennanp
+X$1846 \$I2 VDPWR VGND sg13g2_antennanp
+X$1847 \$I2 VDPWR VGND sg13g2_antennanp
+X$1848 \$I2 VDPWR VGND sg13g2_antennanp
+X$1849 \$I2 VDPWR VGND sg13g2_antennanp
+X$1850 \$I2 VDPWR VGND sg13g2_antennanp
+X$1851 \$I2 VDPWR VGND sg13g2_antennanp
+X$1852 \$I2 VDPWR VGND sg13g2_antennanp
+X$1853 \$I2 VDPWR VGND sg13g2_antennanp
+X$1854 \$I2 VDPWR VGND sg13g2_antennanp
+X$1855 \$I2 VDPWR VGND sg13g2_antennanp
+X$1856 \$I2 VDPWR VGND sg13g2_antennanp
+X$1857 \$I2 VDPWR VGND sg13g2_antennanp
+X$1858 \$I2 VDPWR VGND sg13g2_antennanp
+X$1859 \$I2 VDPWR VGND sg13g2_antennanp
+X$1860 \$I2 VDPWR VGND sg13g2_antennanp
+X$1861 \$I2 VDPWR VGND sg13g2_antennanp
+X$1862 \$I2 VDPWR VGND sg13g2_antennanp
+X$1863 \$I2 VDPWR VGND sg13g2_antennanp
+X$1864 \$I2 VDPWR VGND sg13g2_antennanp
+X$1865 \$I2 VDPWR VGND sg13g2_antennanp
+X$1866 \$I2 VDPWR VGND sg13g2_antennanp
+X$1867 \$I2 VDPWR VGND sg13g2_antennanp
+X$1868 \$I2 VDPWR VGND sg13g2_antennanp
+X$1869 \$I2 VDPWR VGND sg13g2_antennanp
+X$1870 \$I2 VDPWR VGND sg13g2_antennanp
+X$1871 \$I2 VDPWR VGND sg13g2_antennanp
+X$1872 \$I2 VDPWR VGND sg13g2_antennanp
+X$1873 \$I2 VDPWR VGND sg13g2_antennanp
+X$1874 \$I2 VDPWR VGND sg13g2_antennanp
+X$1875 \$I2 VDPWR VGND sg13g2_antennanp
+X$1876 \$I2 VDPWR VGND sg13g2_antennanp
+X$1877 \$I2 VDPWR VGND sg13g2_antennanp
+X$1878 \$I2 VDPWR VGND sg13g2_antennanp
+X$1879 \$I2 VDPWR VGND sg13g2_antennanp
+X$1880 \$I2 VDPWR VGND sg13g2_antennanp
+X$1881 \$I2 VDPWR VGND sg13g2_antennanp
+X$1882 \$I2 VDPWR VGND sg13g2_antennanp
+X$1883 \$I2 VDPWR VGND sg13g2_antennanp
+X$1884 \$I2 VDPWR VGND sg13g2_antennanp
+X$1885 \$I2 VDPWR VGND sg13g2_antennanp
+X$1886 \$I2 VDPWR VGND sg13g2_antennanp
+X$1887 \$I2 VDPWR VGND sg13g2_antennanp
+X$1888 \$I2 VDPWR VGND sg13g2_antennanp
+X$1889 \$I2 VDPWR VGND sg13g2_antennanp
+X$1890 \$I2 VDPWR VGND sg13g2_antennanp
+X$1891 \$I2 VDPWR VGND sg13g2_antennanp
+X$1892 \$I2 VDPWR VGND sg13g2_antennanp
+X$1893 \$I2 VDPWR VGND sg13g2_antennanp
+X$1894 \$I2 VDPWR VGND sg13g2_antennanp
+X$1895 \$I2 VDPWR VGND sg13g2_antennanp
+X$1896 \$I2 VDPWR VGND sg13g2_antennanp
+X$1897 \$I2 VDPWR VGND sg13g2_antennanp
+X$1898 \$I2 VDPWR VGND sg13g2_antennanp
+X$1899 \$I2 VDPWR VGND sg13g2_antennanp
+X$1900 \$I2 VDPWR VGND sg13g2_antennanp
+X$1901 \$I2 VDPWR VGND sg13g2_antennanp
+X$1902 \$I2 VDPWR VGND sg13g2_antennanp
+X$1903 \$I2 VDPWR VGND sg13g2_antennanp
+X$1904 \$I2 VDPWR VGND sg13g2_antennanp
+X$1905 \$I2 VDPWR VGND sg13g2_antennanp
+X$1906 \$I2 VDPWR VGND sg13g2_antennanp
+X$1907 \$I2 VDPWR VGND sg13g2_antennanp
+X$1908 \$I2 VDPWR VGND sg13g2_antennanp
+X$1909 \$I2 VDPWR VGND sg13g2_antennanp
+X$1910 \$I2 VDPWR VGND sg13g2_antennanp
+X$1911 \$I2 VDPWR VGND sg13g2_antennanp
+X$1912 \$I2 VDPWR VGND sg13g2_antennanp
+X$1913 \$I2 VDPWR VGND sg13g2_antennanp
+X$1914 \$I2 VDPWR VGND sg13g2_antennanp
+X$1915 \$I2 VDPWR VGND sg13g2_antennanp
+X$1916 \$I2 VDPWR VGND sg13g2_antennanp
+X$1917 \$I2 VDPWR VGND sg13g2_antennanp
+X$1918 \$I2 VDPWR VGND sg13g2_antennanp
+X$1919 \$I2 VDPWR VGND sg13g2_antennanp
+X$1920 \$I2 VDPWR VGND sg13g2_antennanp
+X$1921 \$I2 VDPWR VGND sg13g2_antennanp
+X$1922 \$I2 VDPWR VGND sg13g2_antennanp
+X$1923 \$I2 VDPWR VGND sg13g2_antennanp
+X$1924 \$I2 VDPWR VGND sg13g2_antennanp
+X$1925 \$I2 VDPWR VGND sg13g2_antennanp
+X$1926 \$I2 VDPWR VGND sg13g2_antennanp
+X$1927 \$I2 VDPWR VGND sg13g2_antennanp
+X$1928 \$I2 VDPWR VGND sg13g2_antennanp
+X$1929 \$I2 VDPWR VGND sg13g2_antennanp
+X$1930 \$I2 VDPWR VGND sg13g2_antennanp
+X$1931 \$I2 VDPWR VGND sg13g2_antennanp
+X$1932 \$I2 VDPWR VGND sg13g2_antennanp
+X$1933 \$I2 VDPWR VGND sg13g2_antennanp
+X$1934 \$I2 VDPWR VGND sg13g2_antennanp
+X$1935 \$I2 VDPWR VGND sg13g2_antennanp
+X$1936 \$I2 VDPWR VGND sg13g2_antennanp
+X$1937 \$I2 VDPWR VGND sg13g2_antennanp
+X$1938 \$I2 VDPWR VGND sg13g2_antennanp
+X$1939 \$I2 VDPWR VGND sg13g2_antennanp
+X$1940 \$I2 VDPWR VGND sg13g2_antennanp
+X$1941 \$I2 VDPWR VGND sg13g2_antennanp
+X$1942 \$I2 VDPWR VGND sg13g2_antennanp
+X$1943 \$I2 VDPWR VGND sg13g2_antennanp
+X$1944 \$I2 VDPWR VGND sg13g2_antennanp
+X$1945 \$I2 VDPWR VGND sg13g2_antennanp
+X$1946 \$I2 VDPWR VGND sg13g2_antennanp
+X$1947 \$I2 VDPWR VGND sg13g2_antennanp
+X$1948 \$I2 VDPWR VGND sg13g2_antennanp
+X$1949 \$I2 VDPWR VGND sg13g2_antennanp
+X$1950 \$I2 VDPWR VGND sg13g2_antennanp
+X$1951 \$I2 VDPWR VGND sg13g2_antennanp
+X$1952 \$I2 VDPWR VGND sg13g2_antennanp
+X$1953 \$I2 VDPWR VGND sg13g2_antennanp
+X$1954 \$I2 VDPWR VGND sg13g2_antennanp
+X$1955 \$I2 VDPWR VGND sg13g2_antennanp
+X$1956 \$I2 VDPWR VGND sg13g2_antennanp
+X$1957 \$I2 VDPWR VGND sg13g2_antennanp
+X$1958 \$I2 VDPWR VGND sg13g2_antennanp
+X$1959 \$I2 VDPWR VGND sg13g2_antennanp
+X$1960 \$I2 VDPWR VGND sg13g2_antennanp
+X$1961 \$I2 VDPWR VGND sg13g2_antennanp
+X$1962 \$I2 VDPWR VGND sg13g2_antennanp
+X$1963 \$I2 VDPWR VGND sg13g2_antennanp
+X$1964 \$I2 VDPWR VGND sg13g2_antennanp
+X$1965 \$I2 VDPWR VGND sg13g2_antennanp
+X$1966 \$I2 VDPWR VGND sg13g2_antennanp
+X$1967 \$I2 VDPWR VGND sg13g2_antennanp
+X$1968 \$I2 VDPWR VGND sg13g2_antennanp
+X$1969 \$I2 VDPWR VGND sg13g2_antennanp
+X$1970 \$I2 VDPWR VGND sg13g2_antennanp
+X$1971 \$I2 VDPWR VGND sg13g2_antennanp
+X$1972 \$I2 VDPWR VGND sg13g2_antennanp
+X$1973 \$I2 VDPWR VGND sg13g2_antennanp
+X$1974 \$I2 VDPWR VGND sg13g2_antennanp
+X$1975 \$I2 VDPWR VGND sg13g2_antennanp
+X$1976 \$I2 VDPWR VGND sg13g2_antennanp
+X$1977 \$I2 VDPWR VGND sg13g2_antennanp
+X$1978 \$I2 VDPWR VGND sg13g2_antennanp
+X$1979 \$I2 VDPWR VGND sg13g2_antennanp
+X$1980 \$I2 VDPWR VGND sg13g2_antennanp
+X$1981 \$I2 VDPWR VGND sg13g2_antennanp
+X$1982 \$I2 VDPWR VGND sg13g2_antennanp
+X$1983 \$I2 VDPWR VGND sg13g2_antennanp
+X$1984 \$I2 VDPWR VGND sg13g2_antennanp
+X$1985 \$I2 VDPWR VGND sg13g2_antennanp
+X$1986 \$I2 VDPWR VGND sg13g2_antennanp
+X$1987 \$I2 VDPWR VGND sg13g2_antennanp
+X$1988 \$I2 VDPWR VGND sg13g2_antennanp
+X$1989 \$I2 VDPWR VGND sg13g2_antennanp
+X$1990 \$I2 VDPWR VGND sg13g2_antennanp
+X$1991 \$I2 VDPWR VGND sg13g2_antennanp
+X$1992 \$I2 VDPWR VGND sg13g2_antennanp
+X$1993 \$I2 VDPWR VGND sg13g2_antennanp
+X$1994 \$I2 VDPWR VGND sg13g2_antennanp
+X$1995 \$I2 VDPWR VGND sg13g2_antennanp
+X$1996 \$I2 VDPWR VGND sg13g2_antennanp
+X$1997 \$I2 VDPWR VGND sg13g2_antennanp
+X$1998 \$I2 VDPWR VGND sg13g2_antennanp
+X$1999 \$I2 VDPWR VGND sg13g2_antennanp
+X$2000 \$I2 VDPWR VGND sg13g2_antennanp
+X$2001 \$I2 VDPWR VGND sg13g2_antennanp
+X$2002 \$I2 VDPWR VGND sg13g2_antennanp
+X$2003 \$I2 VDPWR VGND sg13g2_antennanp
+X$2004 \$I2 VDPWR VGND sg13g2_antennanp
+X$2005 \$I2 VDPWR VGND sg13g2_antennanp
+X$2006 \$I2 VDPWR VGND sg13g2_antennanp
+X$2007 \$I2 VDPWR VGND sg13g2_antennanp
+X$2008 \$I2 VDPWR VGND sg13g2_antennanp
+X$2009 \$I2 VDPWR VGND sg13g2_antennanp
+X$2010 \$I2 VDPWR VGND sg13g2_antennanp
+X$2011 \$I2 VDPWR VGND sg13g2_antennanp
+X$2012 \$I2 VDPWR VGND sg13g2_antennanp
+X$2013 \$I2 VDPWR VGND sg13g2_antennanp
+X$2014 \$I2 VDPWR VGND sg13g2_antennanp
+X$2015 \$I2 VDPWR VGND sg13g2_antennanp
+X$2016 \$I2 VDPWR VGND sg13g2_antennanp
+X$2017 \$I2 VDPWR VGND sg13g2_antennanp
+X$2018 \$I2 VDPWR VGND sg13g2_antennanp
+X$2019 \$I2 VDPWR VGND sg13g2_antennanp
+X$2020 \$I2 VDPWR VGND sg13g2_antennanp
+X$2021 \$I2 VDPWR VGND sg13g2_antennanp
+X$2022 \$I2 VDPWR VGND sg13g2_antennanp
+X$2023 \$I2 VDPWR VGND sg13g2_antennanp
+X$2024 \$I2 VDPWR VGND sg13g2_antennanp
+X$2025 \$I2 VDPWR VGND sg13g2_antennanp
+X$2026 \$I2 VDPWR VGND sg13g2_antennanp
+X$2027 \$I2 VDPWR VGND sg13g2_antennanp
+X$2028 \$I2 VDPWR VGND sg13g2_antennanp
+X$2029 \$I2 VDPWR VGND sg13g2_antennanp
+X$2030 \$I2 VDPWR VGND sg13g2_antennanp
+X$2031 \$I2 VDPWR VGND sg13g2_antennanp
+X$2032 \$I2 VDPWR VGND sg13g2_antennanp
+X$2033 \$I2 VDPWR VGND sg13g2_antennanp
+X$2034 \$I2 VDPWR VGND sg13g2_antennanp
+X$2035 \$I2 VDPWR VGND sg13g2_antennanp
+X$2036 \$I2 VDPWR VGND sg13g2_antennanp
+X$2037 \$I2 VDPWR VGND sg13g2_antennanp
+X$2038 \$I2 VDPWR VGND sg13g2_antennanp
+X$2039 \$I2 VDPWR VGND sg13g2_antennanp
+X$2040 \$I2 VDPWR VGND sg13g2_antennanp
+X$2041 \$I2 VDPWR VGND sg13g2_antennanp
+X$2042 \$I2 VDPWR VGND sg13g2_antennanp
+X$2043 \$I2 VDPWR VGND sg13g2_antennanp
+X$2044 \$I2 VDPWR VGND sg13g2_antennanp
+X$2045 \$I2 VDPWR VGND sg13g2_antennanp
+X$2046 \$I2 VDPWR VGND sg13g2_antennanp
+X$2047 \$I2 VDPWR VGND sg13g2_antennanp
+X$2048 \$I2 VDPWR VGND sg13g2_antennanp
+X$2049 \$I2 VDPWR VGND sg13g2_antennanp
+X$2050 \$I2 VDPWR VGND sg13g2_antennanp
+X$2051 \$I2 VDPWR VGND sg13g2_antennanp
+X$2052 \$I2 VDPWR VGND sg13g2_antennanp
+X$2053 \$I2 VDPWR VGND sg13g2_antennanp
+X$2054 \$I2 VDPWR VGND sg13g2_antennanp
+X$2055 \$I2 VDPWR VGND sg13g2_antennanp
+X$2056 \$I2 VDPWR VGND sg13g2_antennanp
+X$2057 \$I2 VDPWR VGND sg13g2_antennanp
+X$2058 \$I2 VDPWR VGND sg13g2_antennanp
+X$2059 \$I2 VDPWR VGND sg13g2_antennanp
+X$2060 \$I2 VDPWR VGND sg13g2_antennanp
+X$2061 \$I2 VDPWR VGND sg13g2_antennanp
+X$2062 \$I2 VDPWR VGND sg13g2_antennanp
+X$2063 \$I2 VDPWR VGND sg13g2_antennanp
+X$2064 \$I2 VDPWR VGND sg13g2_antennanp
+X$2065 \$I2 VDPWR VGND sg13g2_antennanp
+X$2066 \$I2 VDPWR VGND sg13g2_antennanp
+X$2067 \$I2 VDPWR VGND sg13g2_antennanp
+X$2068 \$I2 VDPWR VGND sg13g2_antennanp
+X$2069 \$I2 VDPWR VGND sg13g2_antennanp
+X$2070 \$I2 VDPWR VGND sg13g2_antennanp
+X$2071 \$I2 VDPWR VGND sg13g2_antennanp
+X$2072 \$I2 VDPWR VGND sg13g2_antennanp
+X$2073 \$I2 VDPWR VGND sg13g2_antennanp
+X$2074 \$I2 VDPWR VGND sg13g2_antennanp
+X$2075 \$I2 VDPWR VGND sg13g2_antennanp
+X$2076 \$I2 VDPWR VGND sg13g2_antennanp
+X$2077 \$I2 VDPWR VGND sg13g2_antennanp
+X$2078 \$I2 VDPWR VGND sg13g2_antennanp
+X$2079 \$I2 VDPWR VGND sg13g2_antennanp
+X$2080 \$I2 VDPWR VGND sg13g2_antennanp
+X$2081 \$I2 VDPWR VGND sg13g2_antennanp
+X$2082 \$I2 VDPWR VGND sg13g2_antennanp
+X$2083 \$I2 VDPWR VGND sg13g2_antennanp
+X$2084 \$I2 VDPWR VGND sg13g2_antennanp
+X$2085 \$I2 VDPWR VGND sg13g2_antennanp
+X$2086 \$I2 VDPWR VGND sg13g2_antennanp
+X$2087 \$I2 VDPWR VGND sg13g2_antennanp
+X$2088 \$I2 VDPWR VGND sg13g2_antennanp
+X$2089 \$I2 VDPWR VGND sg13g2_antennanp
+X$2090 \$I2 VDPWR VGND sg13g2_antennanp
+X$2091 \$I2 VDPWR VGND sg13g2_antennanp
+X$2092 \$I2 VDPWR VGND sg13g2_antennanp
+X$2093 \$I2 VDPWR VGND sg13g2_antennanp
+X$2094 \$I2 VDPWR VGND sg13g2_antennanp
+X$2095 \$I2 VDPWR VGND sg13g2_antennanp
+X$2096 \$I2 VDPWR VGND sg13g2_antennanp
+X$2097 \$I2 VDPWR VGND sg13g2_antennanp
+X$2098 \$I2 VDPWR VGND sg13g2_antennanp
+X$2099 \$I2 VDPWR VGND sg13g2_antennanp
+X$2100 \$I2 VDPWR VGND sg13g2_antennanp
+X$2101 \$I2 VDPWR VGND sg13g2_antennanp
+X$2102 \$I2 VDPWR VGND sg13g2_antennanp
+X$2103 \$I2 VDPWR VGND sg13g2_antennanp
+X$2104 \$I2 VDPWR VGND sg13g2_antennanp
+X$2105 \$I2 VDPWR VGND sg13g2_antennanp
+X$2106 \$I2 VDPWR VGND sg13g2_antennanp
+X$2107 \$I2 VDPWR VGND sg13g2_antennanp
+X$2108 \$I2 VDPWR VGND sg13g2_antennanp
+X$2109 \$I2 VDPWR VGND sg13g2_antennanp
+X$2110 \$I2 VDPWR VGND sg13g2_antennanp
+X$2111 \$I2 VDPWR VGND sg13g2_antennanp
+X$2112 \$I2 VDPWR VGND sg13g2_antennanp
+X$2113 \$I2 VDPWR VGND sg13g2_antennanp
+X$2114 \$I2 VDPWR VGND sg13g2_antennanp
+X$2115 \$I2 VDPWR VGND sg13g2_antennanp
+X$2116 \$I2 VDPWR VGND sg13g2_antennanp
+X$2117 \$I2 VDPWR VGND sg13g2_antennanp
+X$2118 \$I2 VDPWR VGND sg13g2_antennanp
+X$2119 \$I2 VDPWR VGND sg13g2_antennanp
+X$2120 \$I2 VDPWR VGND sg13g2_antennanp
+X$2121 \$I2 VDPWR VGND sg13g2_antennanp
+X$2122 \$I2 VDPWR VGND sg13g2_antennanp
+X$2123 \$I2 VDPWR VGND sg13g2_antennanp
+X$2124 \$I2 VDPWR VGND sg13g2_antennanp
+X$2125 \$I2 VDPWR VGND sg13g2_antennanp
+X$2126 \$I2 VDPWR VGND sg13g2_antennanp
+X$2127 \$I2 VDPWR VGND sg13g2_antennanp
+X$2128 \$I2 VDPWR VGND sg13g2_antennanp
+X$2129 \$I2 VDPWR VGND sg13g2_antennanp
+X$2130 VDPWR VGND bank_en[0] \$I3 sg13g2_buf_2
+X$2132 \$I2 VDPWR VGND sg13g2_antennanp
+X$2133 \$I2 VDPWR VGND sg13g2_antennanp
+X$2134 \$I2 VDPWR VGND sg13g2_antennanp
+X$2135 \$I2 VDPWR VGND sg13g2_antennanp
+X$2136 \$I2 VDPWR VGND sg13g2_antennanp
+X$2137 \$I2 VDPWR VGND sg13g2_antennanp
+X$2138 \$I2 VDPWR VGND sg13g2_antennanp
+X$2139 \$I2 VDPWR VGND sg13g2_antennanp
+X$2140 \$I2 VDPWR VGND sg13g2_antennanp
+X$2141 \$I2 VDPWR VGND sg13g2_antennanp
+X$2142 \$I2 VDPWR VGND sg13g2_antennanp
+X$2143 \$I2 VDPWR VGND sg13g2_antennanp
+X$2144 \$I2 VDPWR VGND sg13g2_antennanp
+X$2145 \$I2 VDPWR VGND sg13g2_antennanp
+X$2146 \$I2 VDPWR VGND sg13g2_antennanp
+X$2147 \$I2 VDPWR VGND sg13g2_antennanp
+X$2148 \$I2 VDPWR VGND sg13g2_antennanp
+X$2149 \$I2 VDPWR VGND sg13g2_antennanp
+X$2150 \$I2 VDPWR VGND sg13g2_antennanp
+X$2151 \$I2 VDPWR VGND sg13g2_antennanp
+X$2152 \$I2 VDPWR VGND sg13g2_antennanp
+X$2153 \$I2 VDPWR VGND sg13g2_antennanp
+X$2154 \$I2 VDPWR VGND sg13g2_antennanp
+X$2155 \$I2 VDPWR VGND sg13g2_antennanp
+X$2156 \$I2 VDPWR VGND sg13g2_antennanp
+X$2157 \$I2 VDPWR VGND sg13g2_antennanp
+X$2158 \$I2 VDPWR VGND sg13g2_antennanp
+X$2159 \$I2 VDPWR VGND sg13g2_antennanp
+X$2160 \$I2 VDPWR VGND sg13g2_antennanp
+X$2161 \$I2 VDPWR VGND sg13g2_antennanp
+X$2162 \$I2 VDPWR VGND sg13g2_antennanp
+X$2163 \$I2 VDPWR VGND sg13g2_antennanp
+X$2164 \$I2 VDPWR VGND sg13g2_antennanp
+X$2165 \$I2 VDPWR VGND sg13g2_antennanp
+X$2166 \$I2 VDPWR VGND sg13g2_antennanp
+X$2167 \$I2 VDPWR VGND sg13g2_antennanp
+X$2168 \$I2 VDPWR VGND sg13g2_antennanp
+X$2169 \$I2 VDPWR VGND sg13g2_antennanp
+X$2170 \$I2 VDPWR VGND sg13g2_antennanp
+X$2171 \$I2 VDPWR VGND sg13g2_antennanp
+X$2172 \$I2 VDPWR VGND sg13g2_antennanp
+X$2173 \$I2 VDPWR VGND sg13g2_antennanp
+X$2174 \$I2 VDPWR VGND sg13g2_antennanp
+X$2175 \$I2 VDPWR VGND sg13g2_antennanp
+X$2176 \$I2 VDPWR VGND sg13g2_antennanp
+X$2177 \$I2 VDPWR VGND sg13g2_antennanp
+X$2178 \$I2 VDPWR VGND sg13g2_antennanp
+X$2179 \$I2 VDPWR VGND sg13g2_antennanp
+X$2180 \$I2 VDPWR VGND sg13g2_antennanp
+X$2181 \$I2 VDPWR VGND sg13g2_antennanp
+X$2182 \$I2 VDPWR VGND sg13g2_antennanp
+X$2183 \$I2 VDPWR VGND sg13g2_antennanp
+X$2184 \$I2 VDPWR VGND sg13g2_antennanp
+X$2185 \$I2 VDPWR VGND sg13g2_antennanp
+X$2186 \$I2 VDPWR VGND sg13g2_antennanp
+X$2187 \$I2 VDPWR VGND sg13g2_antennanp
+X$2188 \$I2 VDPWR VGND sg13g2_antennanp
+X$2189 \$I2 VDPWR VGND sg13g2_antennanp
+X$2190 \$I2 VDPWR VGND sg13g2_antennanp
+X$2191 \$I2 VDPWR VGND sg13g2_antennanp
+X$2192 \$I2 VDPWR VGND sg13g2_antennanp
+X$2193 \$I2 VDPWR VGND sg13g2_antennanp
+X$2194 \$I2 VDPWR VGND sg13g2_antennanp
+X$2195 \$I2 VDPWR VGND sg13g2_antennanp
+X$2196 \$I2 VDPWR VGND sg13g2_antennanp
+X$2197 \$I2 VDPWR VGND sg13g2_antennanp
+X$2198 \$I2 VDPWR VGND sg13g2_antennanp
+X$2199 \$I2 VDPWR VGND sg13g2_antennanp
+X$2200 \$I2 VDPWR VGND sg13g2_antennanp
+X$2201 \$I2 VDPWR VGND sg13g2_antennanp
+X$2202 \$I2 VDPWR VGND sg13g2_antennanp
+X$2203 \$I2 VDPWR VGND sg13g2_antennanp
+X$2204 \$I2 VDPWR VGND sg13g2_antennanp
+X$2205 \$I2 VDPWR VGND sg13g2_antennanp
+X$2206 \$I2 VDPWR VGND sg13g2_antennanp
+X$2207 \$I2 VDPWR VGND sg13g2_antennanp
+X$2208 \$I2 VDPWR VGND sg13g2_antennanp
+X$2209 \$I2 VDPWR VGND sg13g2_antennanp
+X$2210 \$I2 VDPWR VGND sg13g2_antennanp
+X$2211 \$I2 VDPWR VGND sg13g2_antennanp
+X$2212 \$I2 VDPWR VGND sg13g2_antennanp
+X$2213 \$I2 VDPWR VGND sg13g2_antennanp
+X$2214 \$I2 VDPWR VGND sg13g2_antennanp
+X$2215 \$I2 VDPWR VGND sg13g2_antennanp
+X$2216 \$I2 VDPWR VGND sg13g2_antennanp
+X$2217 \$I2 VDPWR VGND sg13g2_antennanp
+X$2218 \$I2 VDPWR VGND sg13g2_antennanp
+X$2219 \$I2 VDPWR VGND sg13g2_antennanp
+X$2220 \$I2 VDPWR VGND sg13g2_antennanp
+X$2221 \$I2 VDPWR VGND sg13g2_antennanp
+X$2222 \$I2 VDPWR VGND sg13g2_antennanp
+X$2223 \$I2 VDPWR VGND sg13g2_antennanp
+X$2224 \$I2 VDPWR VGND sg13g2_antennanp
+X$2225 \$I2 VDPWR VGND sg13g2_antennanp
+X$2226 \$I2 VDPWR VGND sg13g2_antennanp
+X$2227 \$I2 VDPWR VGND sg13g2_antennanp
+X$2228 \$I2 VDPWR VGND sg13g2_antennanp
+X$2229 \$I2 VDPWR VGND sg13g2_antennanp
+X$2230 \$I2 VDPWR VGND sg13g2_antennanp
+X$2231 \$I2 VDPWR VGND sg13g2_antennanp
+X$2232 \$I2 VDPWR VGND sg13g2_antennanp
+X$2233 \$I2 VDPWR VGND sg13g2_antennanp
+X$2234 \$I2 VDPWR VGND sg13g2_antennanp
+X$2235 \$I2 VDPWR VGND sg13g2_antennanp
+X$2236 \$I2 VDPWR VGND sg13g2_antennanp
+X$2237 \$I2 VDPWR VGND sg13g2_antennanp
+X$2238 \$I2 VDPWR VGND sg13g2_antennanp
+X$2239 \$I2 VDPWR VGND sg13g2_antennanp
+X$2240 \$I2 VDPWR VGND sg13g2_antennanp
+X$2241 \$I2 VDPWR VGND sg13g2_antennanp
+X$2242 \$I2 VDPWR VGND sg13g2_antennanp
+X$2243 \$I2 VDPWR VGND sg13g2_antennanp
+X$2244 \$I2 VDPWR VGND sg13g2_antennanp
+X$2245 \$I2 VDPWR VGND sg13g2_antennanp
+X$2246 \$I2 VDPWR VGND sg13g2_antennanp
+X$2247 \$I2 VDPWR VGND sg13g2_antennanp
+X$2248 \$I2 VDPWR VGND sg13g2_antennanp
+X$2249 \$I2 VDPWR VGND sg13g2_antennanp
+X$2250 \$I2 VDPWR VGND sg13g2_antennanp
+X$2251 \$I2 VDPWR VGND sg13g2_antennanp
+X$2252 \$I2 VDPWR VGND sg13g2_antennanp
+X$2253 \$I2 VDPWR VGND sg13g2_antennanp
+X$2254 \$I2 VDPWR VGND sg13g2_antennanp
+X$2255 \$I2 VDPWR VGND sg13g2_antennanp
+X$2256 \$I2 VDPWR VGND sg13g2_antennanp
+X$2257 \$I2 VDPWR VGND sg13g2_antennanp
+X$2258 \$I2 VDPWR VGND sg13g2_antennanp
+X$2259 \$I2 VDPWR VGND sg13g2_antennanp
+X$2260 \$I2 VDPWR VGND sg13g2_antennanp
+X$2261 \$I2 VDPWR VGND sg13g2_antennanp
+X$2262 \$I2 VDPWR VGND sg13g2_antennanp
+X$2263 \$I2 VDPWR VGND sg13g2_antennanp
+X$2264 \$I2 VDPWR VGND sg13g2_antennanp
+X$2265 \$I2 VDPWR VGND sg13g2_antennanp
+X$2266 \$I2 VDPWR VGND sg13g2_antennanp
+X$2267 \$I2 VDPWR VGND sg13g2_antennanp
+X$2268 \$I2 VDPWR VGND sg13g2_antennanp
+X$2269 \$I2 VDPWR VGND sg13g2_antennanp
+X$2270 \$I2 VDPWR VGND sg13g2_antennanp
+X$2271 \$I2 VDPWR VGND sg13g2_antennanp
+X$2272 \$I2 VDPWR VGND sg13g2_antennanp
+X$2273 \$I2 VDPWR VGND sg13g2_antennanp
+X$2274 \$I2 VDPWR VGND sg13g2_antennanp
+X$2275 \$I2 VDPWR VGND sg13g2_antennanp
+X$2276 \$I2 VDPWR VGND sg13g2_antennanp
+X$2277 \$I2 VDPWR VGND sg13g2_antennanp
+X$2278 \$I2 VDPWR VGND sg13g2_antennanp
+X$2279 \$I2 VDPWR VGND sg13g2_antennanp
+X$2280 \$I2 VDPWR VGND sg13g2_antennanp
+X$2281 \$I2 VDPWR VGND sg13g2_antennanp
+X$2282 \$I2 VDPWR VGND sg13g2_antennanp
+X$2283 \$I2 VDPWR VGND sg13g2_antennanp
+X$2284 \$I2 VDPWR VGND sg13g2_antennanp
+X$2285 \$I2 VDPWR VGND sg13g2_antennanp
+X$2286 \$I2 VDPWR VGND sg13g2_antennanp
+X$2287 \$I2 VDPWR VGND sg13g2_antennanp
+X$2288 \$I2 VDPWR VGND sg13g2_antennanp
+X$2289 \$I2 VDPWR VGND sg13g2_antennanp
+X$2290 \$I2 VDPWR VGND sg13g2_antennanp
+X$2291 \$I2 VDPWR VGND sg13g2_antennanp
+X$2292 \$I2 VDPWR VGND sg13g2_antennanp
+X$2293 \$I2 VDPWR VGND sg13g2_antennanp
+X$2294 \$I2 VDPWR VGND sg13g2_antennanp
+X$2295 \$I2 VDPWR VGND sg13g2_antennanp
+X$2296 \$I2 VDPWR VGND sg13g2_antennanp
+X$2297 \$I2 VDPWR VGND sg13g2_antennanp
+X$2298 \$I2 VDPWR VGND sg13g2_antennanp
+X$2299 \$I2 VDPWR VGND sg13g2_antennanp
+X$2300 \$I2 VDPWR VGND sg13g2_antennanp
+X$2301 \$I2 VDPWR VGND sg13g2_antennanp
+X$2302 \$I2 VDPWR VGND sg13g2_antennanp
+X$2303 \$I2 VDPWR VGND sg13g2_antennanp
+X$2304 \$I2 VDPWR VGND sg13g2_antennanp
+X$2305 \$I2 VDPWR VGND sg13g2_antennanp
+X$2306 \$I2 VDPWR VGND sg13g2_antennanp
+X$2307 \$I2 VDPWR VGND sg13g2_antennanp
+X$2308 \$I2 VDPWR VGND sg13g2_antennanp
+X$2309 \$I2 VDPWR VGND sg13g2_antennanp
+X$2310 \$I2 VDPWR VGND sg13g2_antennanp
+X$2311 \$I2 VDPWR VGND sg13g2_antennanp
+X$2312 \$I2 VDPWR VGND sg13g2_antennanp
+X$2313 \$I2 VDPWR VGND sg13g2_antennanp
+X$2314 \$I2 VDPWR VGND sg13g2_antennanp
+X$2315 \$I2 VDPWR VGND sg13g2_antennanp
+X$2316 \$I2 VDPWR VGND sg13g2_antennanp
+X$2317 \$I2 VDPWR VGND sg13g2_antennanp
+X$2318 \$I2 VDPWR VGND sg13g2_antennanp
+X$2319 \$I2 VDPWR VGND sg13g2_antennanp
+X$2320 \$I2 VDPWR VGND sg13g2_antennanp
+X$2321 \$I2 VDPWR VGND sg13g2_antennanp
+X$2322 \$I2 VDPWR VGND sg13g2_antennanp
+X$2323 \$I2 VDPWR VGND sg13g2_antennanp
+X$2324 \$I2 VDPWR VGND sg13g2_antennanp
+X$2325 \$I2 VDPWR VGND sg13g2_antennanp
+X$2326 \$I2 VDPWR VGND sg13g2_antennanp
+X$2327 \$I2 VDPWR VGND sg13g2_antennanp
+X$2328 \$I2 VDPWR VGND sg13g2_antennanp
+X$2329 \$I2 VDPWR VGND sg13g2_antennanp
+X$2330 \$I2 VDPWR VGND sg13g2_antennanp
+X$2331 \$I2 VDPWR VGND sg13g2_antennanp
+X$2332 \$I2 VDPWR VGND sg13g2_antennanp
+X$2333 \$I2 VDPWR VGND sg13g2_antennanp
+X$2334 \$I2 VDPWR VGND sg13g2_antennanp
+X$2335 \$I2 VDPWR VGND sg13g2_antennanp
+X$2336 \$I2 VDPWR VGND sg13g2_antennanp
+X$2337 \$I2 VDPWR VGND sg13g2_antennanp
+X$2338 \$I2 VDPWR VGND sg13g2_antennanp
+X$2339 \$I2 VDPWR VGND sg13g2_antennanp
+X$2340 \$I2 VDPWR VGND sg13g2_antennanp
+X$2341 \$I2 VDPWR VGND sg13g2_antennanp
+X$2342 \$I2 VDPWR VGND sg13g2_antennanp
+X$2343 \$I2 VDPWR VGND sg13g2_antennanp
+X$2344 \$I2 VDPWR VGND sg13g2_antennanp
+X$2345 \$I2 VDPWR VGND sg13g2_antennanp
+X$2346 \$I2 VDPWR VGND sg13g2_antennanp
+X$2347 \$I2 VDPWR VGND sg13g2_antennanp
+X$2348 \$I2 VDPWR VGND sg13g2_antennanp
+X$2349 \$I2 VDPWR VGND sg13g2_antennanp
+X$2350 \$I2 VDPWR VGND sg13g2_antennanp
+X$2351 \$I2 VDPWR VGND sg13g2_antennanp
+X$2352 \$I2 VDPWR VGND sg13g2_antennanp
+X$2353 \$I2 VDPWR VGND sg13g2_antennanp
+X$2354 \$I2 VDPWR VGND sg13g2_antennanp
+X$2355 \$I2 VDPWR VGND sg13g2_antennanp
+X$2356 \$I2 VDPWR VGND sg13g2_antennanp
+X$2357 \$I2 VDPWR VGND sg13g2_antennanp
+X$2358 \$I2 VDPWR VGND sg13g2_antennanp
+X$2359 \$I2 VDPWR VGND sg13g2_antennanp
+X$2360 \$I2 VDPWR VGND sg13g2_antennanp
+X$2361 \$I2 VDPWR VGND sg13g2_antennanp
+X$2362 \$I2 VDPWR VGND sg13g2_antennanp
+X$2363 \$I2 VDPWR VGND sg13g2_antennanp
+X$2364 \$I2 VDPWR VGND sg13g2_antennanp
+X$2365 \$I2 VDPWR VGND sg13g2_antennanp
+X$2366 \$I2 VDPWR VGND sg13g2_antennanp
+X$2367 \$I2 VDPWR VGND sg13g2_antennanp
+X$2368 \$I2 VDPWR VGND sg13g2_antennanp
+X$2369 \$I2 VDPWR VGND sg13g2_antennanp
+X$2370 \$I2 VDPWR VGND sg13g2_antennanp
+X$2371 \$I2 VDPWR VGND sg13g2_antennanp
+X$2372 \$I2 VDPWR VGND sg13g2_antennanp
+X$2373 \$I2 VDPWR VGND sg13g2_antennanp
+X$2374 \$I2 VDPWR VGND sg13g2_antennanp
+X$2375 \$I2 VDPWR VGND sg13g2_antennanp
+X$2376 \$I2 VDPWR VGND sg13g2_antennanp
+X$2377 \$I2 VDPWR VGND sg13g2_antennanp
+X$2378 \$I2 VDPWR VGND sg13g2_antennanp
+X$2379 \$I2 VDPWR VGND sg13g2_antennanp
+X$2380 \$I2 VDPWR VGND sg13g2_antennanp
+X$2381 \$I2 VDPWR VGND sg13g2_antennanp
+X$2382 \$I2 VDPWR VGND sg13g2_antennanp
+X$2383 \$I2 VDPWR VGND sg13g2_antennanp
+X$2384 \$I2 VDPWR VGND sg13g2_antennanp
+.ENDS OMEGA_FRONTEND
+
+.SUBCKT OMEGA_TX VSS A X VDD
+M$1 \$3 A VSS VSS sg13_lv_nmos L=0.13u W=2.22u AS=0.5365p AD=0.4218p PS=4.41u
++ PD=3.36u rfmode=0
+M$4 VSS \$3 X VSS sg13_lv_nmos L=0.6u W=5.92u AS=1.1248p AD=1.2358p PS=8.96u
++ PD=10u rfmode=0
+M$12 \$3 A VDD VDD sg13_lv_pmos L=0.13u W=3.36u AS=0.8064p AD=0.6384p PS=5.92u
++ PD=4.5u rfmode=0
+M$15 VDD \$3 X VDD sg13_lv_pmos L=0.23u W=8.96u AS=3.1528p AD=3.7408p PS=14.59u
++ PD=16.76u rfmode=0
+.ENDS OMEGA_TX
+
+.SUBCKT sg13g2_buf_2 VDD VSS A X
+M$1 VSS \$3 X VSS sg13_lv_nmos L=0.13u W=1.48u AS=0.3922p AD=0.2777p PS=3.28u
++ PD=2.24u rfmode=0
+M$3 VSS A \$3 VSS sg13_lv_nmos L=0.13u W=0.64u AS=0.1371p AD=0.2176p PS=1.12u
++ PD=1.96u rfmode=0
+M$4 VDD A \$3 VDD sg13_lv_pmos L=0.13u W=1u AS=0.2086p AD=0.34p PS=1.5u
++ PD=2.68u rfmode=0
+M$5 VDD \$3 X VDD sg13_lv_pmos L=0.13u W=2.24u AS=0.9464p AD=0.4214p PS=5.05u
++ PD=3u rfmode=0
+.ENDS sg13g2_buf_2
+
+.SUBCKT sg13g2_antennanp A VDD VSS
+D$1 VSS A dantenna A=0.6084p P=3.12u m=1
+D$2 A VDD dpantenna A=1.407p P=4.78u m=1
+.ENDS sg13g2_antennanp
+
+.SUBCKT OMEGA_RX VSS Y VDD B A
+M$1 VSS B \$8 VSS sg13_lv_nmos L=0.13u W=0.74u AS=0.2516p AD=0.1406p PS=2.16u
++ PD=1.12u rfmode=0
+M$2 \$8 A \$5 VSS sg13_lv_nmos L=0.25u W=0.74u AS=0.1406p AD=0.2516p PS=1.12u
++ PD=2.16u rfmode=0
+M$3 VSS \$3 Y VSS sg13_lv_nmos L=0.32u W=0.72u AS=0.1908p AD=0.2121p PS=2.14u
++ PD=2.08u rfmode=0
+M$5 VSS \$5 \$3 VSS sg13_lv_nmos L=0.21u W=0.64u AS=0.1437p AD=0.2176p PS=1.34u
++ PD=1.96u rfmode=0
+M$6 VDD B \$5 VDD sg13_lv_pmos L=0.13u W=1.12u AS=0.3808p AD=0.2128p PS=2.92u
++ PD=1.5u rfmode=0
+M$7 \$5 A VDD VDD sg13_lv_pmos L=0.25u W=1.12u AS=0.2128p AD=0.3808p PS=1.5u
++ PD=2.92u rfmode=0
+M$8 VDD \$5 \$3 VDD sg13_lv_pmos L=0.21u W=1u AS=0.3186p AD=0.34p PS=1.72u
++ PD=2.68u rfmode=0
+M$9 VDD \$3 Y VDD sg13_lv_pmos L=0.32u W=2.24u AS=0.9464p AD=0.5314p PS=5.05u
++ PD=3.22u rfmode=0
+.ENDS OMEGA_RX

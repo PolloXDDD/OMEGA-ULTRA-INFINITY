@@ -4,14 +4,68 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - rtl/omega_core.v
+      - checkpoints/core.v.gz
       - checkpoints/cts.odb.gz
+      - phys/pnr.tcl
+      - phys/synth.tcl
+      - phys/protect.*
+      - config/core.sdc
       - .github/workflows/route.yaml
 
 permissions:
   contents: read
 
 jobs:
+  synthesize:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim
+    timeout-minutes: 30
+    steps:
+      - name: Install the synthesis and floorplan tools
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git gzip yosys python3 python3-venv
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+          path: pdk
+          sparse-checkout: ihp-sg13g2/libs.ref/sg13g2_stdcell
+      - uses: actions/checkout@v7
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
+          path: tt
+          sparse-checkout: tech/ihp-sg13g2/def
+      - name: Map RTL and generate all placement constraints
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PDK_ROOT="$PWD/pdk" TT_TOOLS="$PWD/tt"
+          mkdir -p build
+          python3 -m venv build/venv
+          source build/venv/bin/activate
+          python -m pip install -r config/verification-requirements.txt
+          yosys -c phys/synth.tcl >build/synth.log
+          gzip -dc checkpoints/core.v.gz | cmp - build/core.v
+          python3 phys/protect.py
+          python3 experiments/drive/physical/floorplan.py
+          sha256sum build/{core.v,protected.v,pins.tcl} >build/mapped.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-mapped-design
+          if-no-files-found: error
+          path: |
+            build/core.v
+            build/protected.v
+            build/pins.tcl
+            build/mapped.sha256
+            build/synth.log
+
   route:
+    needs: synthesize
     runs-on: ubuntu-24.04
     container: ubuntu:22.04
     timeout-minutes: 300
@@ -36,6 +90,20 @@ jobs:
           sparse-checkout: |
             ihp-sg13g2/libs.ref/sg13g2_stdcell
             ihp-sg13g2/libs.tech/librelane/openrcx
+      - uses: actions/download-artifact@v8
+        with:
+          name: omega-mapped-design
+          path: build
+      - name: Place standard cells and synthesize the clock tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LD_LIBRARY_PATH=/opt/or-tools/lib PDK_ROOT="$PWD/pdk"
+          sha256sum -c build/mapped.sha256
+          cp experiments/drive/physical/pnr.tcl phys/pnr.tcl
+          THREADS=1 bash phys/run_pnr.sh place cts
+          sha256sum build/cts.odb >build/cts.sha256
+          gzip -dc checkpoints/cts.odb.gz | cmp - build/cts.odb
       - name: Global routing, detailed routing, filler cells and SPEF extraction
         shell: bash
         run: |
@@ -43,8 +111,7 @@ jobs:
           mkdir -p build
           export LD_LIBRARY_PATH=/opt/or-tools/lib
           export PDK_ROOT="$PWD/pdk" THREADS=4
-          gzip -dc checkpoints/cts.odb.gz >build/cts.odb
-          cp experiments/interface/pnr.tcl phys/pnr.tcl
+          sha256sum -c build/cts.sha256
           sha256sum build/cts.odb phys/pnr.tcl config/core.sdc >build/route.inputs
           bash phys/run_pnr.sh route extract
           grep 'Number of violations =' build/route.log | tail -1 | grep -F 'violations = 0.'
@@ -59,6 +126,9 @@ jobs:
           name: omega-route-checkpoint
           compression-level: 6
           path: |
+            build/place.log
+            build/cts.log
+            build/cts.sha256
             build/route.*
             build/core.guide
             build/extract.log
@@ -100,18 +170,22 @@ jobs:
           (cd build && sha256sum -c route.outputs)
           gzip -dc checkpoints/core.v.gz >build/core.v
           mkdir -p build/evidence
-          src=experiments/interface
+          src=experiments/drive/physical
           top=tt_um_polloxddd_omega
           python3 "$src/assemble.py"
           python3 "$src/netlist.py" build/route.def "netlist/$top.cdl"
           python3 phys/raw_gds.py "gds/$top.gds" >build/evidence/raw_gds.json
-          python3 "$src/metrology.py" "gds/$top.gds" "oasis/$top.oas" --output build/evidence/geometry.json
+          python3 experiments/interface/metrology.py "gds/$top.gds" "oasis/$top.oas" --output build/evidence/geometry.json
           python3 phys/compare.py "gds/$top.gds" "oasis/$top.oas" build/evidence/streams.json
           python3 "$src/trace.py" "gds/$top.gds" build/evidence/gds
           python3 "$src/trace.py" "oasis/$top.oas" build/evidence/oas
           cmp build/evidence/gds/taps.csv build/evidence/oas/taps.csv
           sha256sum "gds/$top.gds" "oasis/$top.oas" "lef/$top.lef" "netlist/$top.cdl" >build/evidence/streams.sha256
           cat build/evidence/streams.sha256 >>"$GITHUB_STEP_SUMMARY"
+          sha256sum -c reports/drive/revised/streams.sha256
+          (cd build && grep '  route.def$' ../reports/routing/route.outputs | sha256sum -c -)
+          cmp reports/routing/evidence/gds/taps.csv build/evidence/gds/taps.csv
+          echo 'The RTL rebuild matches the 6 × 4 reference DEF, revised streams, schematic, abstract and all 1,000 destinations.' >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: omega-physical-build

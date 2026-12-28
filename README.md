@@ -2,6 +2,8 @@
 
 # OMEGA ULTRA INFINITY
 
+> **Updated 6 × 4 layout.** [Download the revised GDSII, OASIS, LEF, CDL and geometry checks](reports/drive/revised/6x4-revised.zip). The [exciter comparison](experiments/drive/README.md) measures 39–45% less peak discharge current in matched simulations. The [physical build workflow](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/route.yaml) now starts from the RTL. Full chip validation is in progress. This archive is for review only.
+>
 > **6 × 4 routing complete.** The [first complete 6 × 4 physical build](reports/routing/README.md) contains the full grid, routed core, transistor schematic and all 1,000 destinations. [OpenROAD and the independent assembly checks passed](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/52193307421). Electrical and density review continues. The submission files and results below still describe the previous revision.
 >
 > **Submission hold.** The [official SG13G2 reference placer](config/SHUTTLE.md) rejected the 8 × 4 layout below. The 6 × 4 outline passed the empty-site test. The 27a shuttle uses a different process.

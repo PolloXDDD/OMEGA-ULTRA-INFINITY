@@ -1,0 +1,2263 @@
+* SG13G2 CDL excerpts, copyright IHP PDK Authors, Apache-2.0
+.SUBCKT OMEGA_RX Y A B VDD VSS
+*.PININFO A:I B:I Y:O VDD:B VSS:B
+MPB det B VDD VDD sg13_lv_pmos m=1 w=1.12u l=130n ng=1
+MPA det A VDD VDD sg13_lv_pmos m=1 w=1.12u l=250n ng=1
+MNB foot B VSS VSS sg13_lv_nmos m=1 w=740n l=130n ng=1
+MNA det A foot VSS sg13_lv_nmos m=1 w=740n l=250n ng=1
+MNG gain det VSS VSS sg13_lv_nmos m=1 w=640n l=210n ng=1
+MPG gain det VDD VDD sg13_lv_pmos m=1 w=1u l=210n ng=1
+MNY Y gain VSS VSS sg13_lv_nmos m=1 w=720n l=320n ng=2
+MPY Y gain VDD VDD sg13_lv_pmos m=1 w=2.24u l=320n ng=2
+.ENDS
+.SUBCKT OMEGA_TX X A VDD VSS
+*.PININFO A:I X:O VDD:B VSS:B
+MNA pre A VSS VSS sg13_lv_nmos m=1 w=2.22u l=130n ng=3
+MPA pre A VDD VDD sg13_lv_pmos m=1 w=3.36u l=130n ng=3
+MNX X pre VSS VSS sg13_lv_nmos m=1 w=5.92u l=600n ng=8
+MPX X pre VDD VDD sg13_lv_pmos m=1 w=8.96u l=230n ng=8
+.ENDS
+.SUBCKT sg13g2_antennanp A VDD VSS
+*.PININFO A:I VDD:B VSS:B
+DD1 VSS A dantenna m=1 w=780n l=780n a=608.4f p=3.12u
+DD0 A VDD dpantenna m=1 w=1.05u l=1.34u a=1.407p p=4.78u
+.ENDS
+.SUBCKT sg13g2_buf_2 X A VDD VSS
+*.PININFO A:I X:O VDD:B VSS:B
+MN0 net1 A VSS VSS sg13_lv_nmos m=1 w=640.00n l=130.00n ng=1
+MN1 X net1 VSS VSS sg13_lv_nmos m=1 w=1.48u l=130.00n ng=2
+MP1 X net1 VDD VDD sg13_lv_pmos m=1 w=2.24u l=130.00n ng=2
+MP0 net1 A VDD VDD sg13_lv_pmos m=1 w=1.000u l=130.00n ng=1
+.ENDS
+.SUBCKT OMEGA_FRONTEND
++ VDPWR VGND excite bank_en[0] bank_en[1] bank_en[2] bank_en[3] bank_en[4] bank_en[5] bank_en[6]
++ bank_en[7] bank_en[8] bank_en[9] bank_en[10] bank_en[11] bank_en[12] bank_en[13] bank_en[14] bank_en[15] bank_en[16]
++ bank_en[17] bank_en[18] bank_en[19] bank_en[20] sense_n[0] sense_n[1] sense_n[2] sense_n[3] sense_n[4] sense_n[5]
++ sense_n[6] sense_n[7] sense_n[8] sense_n[9] sense_n[10] sense_n[11] sense_n[12] sense_n[13] sense_n[14] sense_n[15]
++ sense_n[16] sense_n[17] sense_n[18] sense_n[19] sense_n[20] sense_n[21] sense_n[22] sense_n[23] sense_n[24] sense_n[25]
++ sense_n[26] sense_n[27] sense_n[28] sense_n[29] sense_n[30] sense_n[31] sense_n[32] sense_n[33] sense_n[34] sense_n[35]
++ sense_n[36] sense_n[37] sense_n[38] sense_n[39] sense_n[40] sense_n[41] sense_n[42] sense_n[43] sense_n[44] sense_n[45]
++ sense_n[46] sense_n[47] sense_n[48] sense_n[49] sense_n[50] sense_n[51] sense_n[52] sense_n[53] sense_n[54] sense_n[55]
++ sense_n[56] sense_n[57] sense_n[58] sense_n[59] sense_n[60] sense_n[61] sense_n[62] sense_n[63] sense_n[64] sense_n[65]
++ sense_n[66] sense_n[67] sense_n[68] sense_n[69] sense_n[70] sense_n[71] sense_n[72] sense_n[73] sense_n[74] sense_n[75]
++ sense_n[76] sense_n[77] sense_n[78] sense_n[79] sense_n[80] sense_n[81] sense_n[82] sense_n[83] sense_n[84] sense_n[85]
++ sense_n[86] sense_n[87] sense_n[88] sense_n[89] sense_n[90] sense_n[91] sense_n[92] sense_n[93] sense_n[94] sense_n[95]
++ sense_n[96] sense_n[97] sense_n[98] sense_n[99] sense_n[100] sense_n[101] sense_n[102] sense_n[103] sense_n[104] sense_n[105]
++ sense_n[106] sense_n[107] sense_n[108] sense_n[109] sense_n[110] sense_n[111] sense_n[112] sense_n[113] sense_n[114] sense_n[115]
++ sense_n[116] sense_n[117] sense_n[118] sense_n[119] sense_n[120] sense_n[121] sense_n[122] sense_n[123] sense_n[124] sense_n[125]
++ sense_n[126] sense_n[127] sense_n[128] sense_n[129] sense_n[130] sense_n[131] sense_n[132] sense_n[133] sense_n[134] sense_n[135]
++ sense_n[136] sense_n[137] sense_n[138] sense_n[139] sense_n[140] sense_n[141] sense_n[142] sense_n[143] sense_n[144] sense_n[145]
++ sense_n[146] sense_n[147] sense_n[148] sense_n[149] sense_n[150] sense_n[151] sense_n[152] sense_n[153] sense_n[154] sense_n[155]
++ sense_n[156] sense_n[157] sense_n[158] sense_n[159] sense_n[160] sense_n[161] sense_n[162] sense_n[163] sense_n[164] sense_n[165]
++ sense_n[166] sense_n[167] sense_n[168] sense_n[169] sense_n[170] sense_n[171] sense_n[172] sense_n[173] sense_n[174] sense_n[175]
++ sense_n[176] sense_n[177] sense_n[178] sense_n[179] sense_n[180] sense_n[181] sense_n[182] sense_n[183] sense_n[184] sense_n[185]
++ sense_n[186] sense_n[187] sense_n[188] sense_n[189] sense_n[190] sense_n[191] sense_n[192] sense_n[193] sense_n[194] sense_n[195]
++ sense_n[196] sense_n[197] sense_n[198] sense_n[199] sense_n[200] sense_n[201] sense_n[202] sense_n[203] sense_n[204] sense_n[205]
++ sense_n[206] sense_n[207] sense_n[208] sense_n[209] sense_n[210] sense_n[211] sense_n[212] sense_n[213] sense_n[214] sense_n[215]
++ sense_n[216] sense_n[217] sense_n[218] sense_n[219] sense_n[220] sense_n[221] sense_n[222] sense_n[223] sense_n[224] sense_n[225]
++ sense_n[226] sense_n[227] sense_n[228] sense_n[229] sense_n[230] sense_n[231] sense_n[232] sense_n[233] sense_n[234] sense_n[235]
++ sense_n[236] sense_n[237] sense_n[238] sense_n[239] sense_n[240] sense_n[241] sense_n[242] sense_n[243] sense_n[244] sense_n[245]
++ sense_n[246] sense_n[247] sense_n[248] sense_n[249] sense_n[250] sense_n[251] sense_n[252] sense_n[253] sense_n[254] sense_n[255]
++ sense_n[256] sense_n[257] sense_n[258] sense_n[259] sense_n[260] sense_n[261] sense_n[262] sense_n[263] sense_n[264] sense_n[265]
++ sense_n[266] sense_n[267] sense_n[268] sense_n[269] sense_n[270] sense_n[271] sense_n[272] sense_n[273] sense_n[274] sense_n[275]
++ sense_n[276] sense_n[277] sense_n[278] sense_n[279] sense_n[280] sense_n[281] sense_n[282] sense_n[283] sense_n[284] sense_n[285]
++ sense_n[286] sense_n[287] sense_n[288] sense_n[289] sense_n[290] sense_n[291] sense_n[292] sense_n[293] sense_n[294] sense_n[295]
++ sense_n[296] sense_n[297] sense_n[298] sense_n[299] sense_n[300] sense_n[301] sense_n[302] sense_n[303] sense_n[304] sense_n[305]
++ sense_n[306] sense_n[307] sense_n[308] sense_n[309] sense_n[310] sense_n[311] sense_n[312] sense_n[313] sense_n[314] sense_n[315]
++ sense_n[316] sense_n[317] sense_n[318] sense_n[319] sense_n[320] sense_n[321] sense_n[322] sense_n[323] sense_n[324] sense_n[325]
++ sense_n[326] sense_n[327] sense_n[328] sense_n[329] sense_n[330] sense_n[331] sense_n[332] sense_n[333] sense_n[334] sense_n[335]
++ sense_n[336] sense_n[337] sense_n[338] sense_n[339] sense_n[340] sense_n[341] sense_n[342] sense_n[343] sense_n[344] sense_n[345]
++ sense_n[346] sense_n[347] sense_n[348] sense_n[349] sense_n[350] sense_n[351] sense_n[352] sense_n[353] sense_n[354] sense_n[355]
++ sense_n[356] sense_n[357] sense_n[358] sense_n[359] sense_n[360] sense_n[361] sense_n[362] sense_n[363] sense_n[364] sense_n[365]
++ sense_n[366] sense_n[367] sense_n[368] sense_n[369] sense_n[370] sense_n[371] sense_n[372] sense_n[373] sense_n[374] sense_n[375]
++ sense_n[376] sense_n[377] sense_n[378] sense_n[379] sense_n[380] sense_n[381] sense_n[382] sense_n[383] sense_n[384] sense_n[385]
++ sense_n[386] sense_n[387] sense_n[388] sense_n[389] sense_n[390] sense_n[391] sense_n[392] sense_n[393] sense_n[394] sense_n[395]
++ sense_n[396] sense_n[397] sense_n[398] sense_n[399] sense_n[400] sense_n[401] sense_n[402] sense_n[403] sense_n[404] sense_n[405]
++ sense_n[406] sense_n[407] sense_n[408] sense_n[409] sense_n[410] sense_n[411] sense_n[412] sense_n[413] sense_n[414] sense_n[415]
++ sense_n[416] sense_n[417] sense_n[418] sense_n[419] sense_n[420] sense_n[421] sense_n[422] sense_n[423] sense_n[424] sense_n[425]
++ sense_n[426] sense_n[427] sense_n[428] sense_n[429] sense_n[430] sense_n[431] sense_n[432] sense_n[433] sense_n[434] sense_n[435]
++ sense_n[436] sense_n[437] sense_n[438] sense_n[439] sense_n[440] sense_n[441] sense_n[442] sense_n[443] sense_n[444] sense_n[445]
++ sense_n[446] sense_n[447] sense_n[448] sense_n[449] sense_n[450] sense_n[451] sense_n[452] sense_n[453] sense_n[454] sense_n[455]
++ sense_n[456] sense_n[457] sense_n[458] sense_n[459] sense_n[460] sense_n[461] sense_n[462] sense_n[463] sense_n[464] sense_n[465]
++ sense_n[466] sense_n[467] sense_n[468] sense_n[469] sense_n[470] sense_n[471] sense_n[472] sense_n[473] sense_n[474] sense_n[475]
++ sense_n[476] sense_n[477] sense_n[478] sense_n[479] sense_n[480] sense_n[481] sense_n[482] sense_n[483] sense_n[484] sense_n[485]
++ sense_n[486] sense_n[487] sense_n[488] sense_n[489] sense_n[490] sense_n[491] sense_n[492] sense_n[493] sense_n[494] sense_n[495]
++ sense_n[496] sense_n[497] sense_n[498] sense_n[499] sense_n[500] sense_n[501] sense_n[502] sense_n[503] sense_n[504] sense_n[505]
++ sense_n[506] sense_n[507] sense_n[508] sense_n[509] sense_n[510] sense_n[511] sense_n[512] sense_n[513] sense_n[514] sense_n[515]
++ sense_n[516] sense_n[517] sense_n[518] sense_n[519] sense_n[520] sense_n[521] sense_n[522] sense_n[523] sense_n[524] sense_n[525]
++ sense_n[526] sense_n[527] sense_n[528] sense_n[529] sense_n[530] sense_n[531] sense_n[532] sense_n[533] sense_n[534] sense_n[535]
++ sense_n[536] sense_n[537] sense_n[538] sense_n[539] sense_n[540] sense_n[541] sense_n[542] sense_n[543] sense_n[544] sense_n[545]
++ sense_n[546] sense_n[547] sense_n[548] sense_n[549] sense_n[550] sense_n[551] sense_n[552] sense_n[553] sense_n[554] sense_n[555]
++ sense_n[556] sense_n[557] sense_n[558] sense_n[559] sense_n[560] sense_n[561] sense_n[562] sense_n[563] sense_n[564] sense_n[565]
++ sense_n[566] sense_n[567] sense_n[568] sense_n[569] sense_n[570] sense_n[571] sense_n[572] sense_n[573] sense_n[574] sense_n[575]
++ sense_n[576] sense_n[577] sense_n[578] sense_n[579] sense_n[580] sense_n[581] sense_n[582] sense_n[583] sense_n[584] sense_n[585]
++ sense_n[586] sense_n[587] sense_n[588] sense_n[589] sense_n[590] sense_n[591] sense_n[592] sense_n[593] sense_n[594] sense_n[595]
++ sense_n[596] sense_n[597] sense_n[598] sense_n[599] sense_n[600] sense_n[601] sense_n[602] sense_n[603] sense_n[604] sense_n[605]
++ sense_n[606] sense_n[607] sense_n[608] sense_n[609] sense_n[610] sense_n[611] sense_n[612] sense_n[613] sense_n[614] sense_n[615]
++ sense_n[616] sense_n[617] sense_n[618] sense_n[619] sense_n[620] sense_n[621] sense_n[622] sense_n[623] sense_n[624] sense_n[625]
++ sense_n[626] sense_n[627] sense_n[628] sense_n[629] sense_n[630] sense_n[631] sense_n[632] sense_n[633] sense_n[634] sense_n[635]
++ sense_n[636] sense_n[637] sense_n[638] sense_n[639] sense_n[640] sense_n[641] sense_n[642] sense_n[643] sense_n[644] sense_n[645]
++ sense_n[646] sense_n[647] sense_n[648] sense_n[649] sense_n[650] sense_n[651] sense_n[652] sense_n[653] sense_n[654] sense_n[655]
++ sense_n[656] sense_n[657] sense_n[658] sense_n[659] sense_n[660] sense_n[661] sense_n[662] sense_n[663] sense_n[664] sense_n[665]
++ sense_n[666] sense_n[667] sense_n[668] sense_n[669] sense_n[670] sense_n[671] sense_n[672] sense_n[673] sense_n[674] sense_n[675]
++ sense_n[676] sense_n[677] sense_n[678] sense_n[679] sense_n[680] sense_n[681] sense_n[682] sense_n[683] sense_n[684] sense_n[685]
++ sense_n[686] sense_n[687] sense_n[688] sense_n[689] sense_n[690] sense_n[691] sense_n[692] sense_n[693] sense_n[694] sense_n[695]
++ sense_n[696] sense_n[697] sense_n[698] sense_n[699] sense_n[700] sense_n[701] sense_n[702] sense_n[703] sense_n[704] sense_n[705]
++ sense_n[706] sense_n[707] sense_n[708] sense_n[709] sense_n[710] sense_n[711] sense_n[712] sense_n[713] sense_n[714] sense_n[715]
++ sense_n[716] sense_n[717] sense_n[718] sense_n[719] sense_n[720] sense_n[721] sense_n[722] sense_n[723] sense_n[724] sense_n[725]
++ sense_n[726] sense_n[727] sense_n[728] sense_n[729] sense_n[730] sense_n[731] sense_n[732] sense_n[733] sense_n[734] sense_n[735]
++ sense_n[736] sense_n[737] sense_n[738] sense_n[739] sense_n[740] sense_n[741] sense_n[742] sense_n[743] sense_n[744] sense_n[745]
++ sense_n[746] sense_n[747] sense_n[748] sense_n[749] sense_n[750] sense_n[751] sense_n[752] sense_n[753] sense_n[754] sense_n[755]
++ sense_n[756] sense_n[757] sense_n[758] sense_n[759] sense_n[760] sense_n[761] sense_n[762] sense_n[763] sense_n[764] sense_n[765]
++ sense_n[766] sense_n[767] sense_n[768] sense_n[769] sense_n[770] sense_n[771] sense_n[772] sense_n[773] sense_n[774] sense_n[775]
++ sense_n[776] sense_n[777] sense_n[778] sense_n[779] sense_n[780] sense_n[781] sense_n[782] sense_n[783] sense_n[784] sense_n[785]
++ sense_n[786] sense_n[787] sense_n[788] sense_n[789] sense_n[790] sense_n[791] sense_n[792] sense_n[793] sense_n[794] sense_n[795]
++ sense_n[796] sense_n[797] sense_n[798] sense_n[799] sense_n[800] sense_n[801] sense_n[802] sense_n[803] sense_n[804] sense_n[805]
++ sense_n[806] sense_n[807] sense_n[808] sense_n[809] sense_n[810] sense_n[811] sense_n[812] sense_n[813] sense_n[814] sense_n[815]
++ sense_n[816] sense_n[817] sense_n[818] sense_n[819] sense_n[820] sense_n[821] sense_n[822] sense_n[823] sense_n[824] sense_n[825]
++ sense_n[826] sense_n[827] sense_n[828] sense_n[829] sense_n[830] sense_n[831] sense_n[832] sense_n[833] sense_n[834] sense_n[835]
++ sense_n[836] sense_n[837] sense_n[838] sense_n[839] sense_n[840] sense_n[841] sense_n[842] sense_n[843] sense_n[844] sense_n[845]
++ sense_n[846] sense_n[847] sense_n[848] sense_n[849] sense_n[850] sense_n[851] sense_n[852] sense_n[853] sense_n[854] sense_n[855]
++ sense_n[856] sense_n[857] sense_n[858] sense_n[859] sense_n[860] sense_n[861] sense_n[862] sense_n[863] sense_n[864] sense_n[865]
++ sense_n[866] sense_n[867] sense_n[868] sense_n[869] sense_n[870] sense_n[871] sense_n[872] sense_n[873] sense_n[874] sense_n[875]
++ sense_n[876] sense_n[877] sense_n[878] sense_n[879] sense_n[880] sense_n[881] sense_n[882] sense_n[883] sense_n[884] sense_n[885]
++ sense_n[886] sense_n[887] sense_n[888] sense_n[889] sense_n[890] sense_n[891] sense_n[892] sense_n[893] sense_n[894] sense_n[895]
++ sense_n[896] sense_n[897] sense_n[898] sense_n[899] sense_n[900] sense_n[901] sense_n[902] sense_n[903] sense_n[904] sense_n[905]
++ sense_n[906] sense_n[907] sense_n[908] sense_n[909] sense_n[910] sense_n[911] sense_n[912] sense_n[913] sense_n[914] sense_n[915]
++ sense_n[916] sense_n[917] sense_n[918] sense_n[919] sense_n[920] sense_n[921] sense_n[922] sense_n[923] sense_n[924] sense_n[925]
++ sense_n[926] sense_n[927] sense_n[928] sense_n[929] sense_n[930] sense_n[931] sense_n[932] sense_n[933] sense_n[934] sense_n[935]
++ sense_n[936] sense_n[937] sense_n[938] sense_n[939] sense_n[940] sense_n[941] sense_n[942] sense_n[943] sense_n[944] sense_n[945]
++ sense_n[946] sense_n[947] sense_n[948] sense_n[949] sense_n[950] sense_n[951] sense_n[952] sense_n[953] sense_n[954] sense_n[955]
++ sense_n[956] sense_n[957] sense_n[958] sense_n[959] sense_n[960] sense_n[961] sense_n[962] sense_n[963] sense_n[964] sense_n[965]
++ sense_n[966] sense_n[967] sense_n[968] sense_n[969] sense_n[970] sense_n[971] sense_n[972] sense_n[973] sense_n[974] sense_n[975]
++ sense_n[976] sense_n[977] sense_n[978] sense_n[979] sense_n[980] sense_n[981] sense_n[982] sense_n[983] sense_n[984] sense_n[985]
++ sense_n[986] sense_n[987] sense_n[988] sense_n[989] sense_n[990] sense_n[991] sense_n[992] sense_n[993] sense_n[994] sense_n[995]
++ sense_n[996] sense_n[997] sense_n[998] sense_n[999]
+Xstep mesh excite VDPWR VGND OMEGA_TX
+Xselect0_0 select_0_0 bank_en[0] VDPWR VGND sg13g2_buf_2
+Xselect0_1 select_0_1 bank_en[0] VDPWR VGND sg13g2_buf_2
+Xselect0_2 select_0_2 bank_en[0] VDPWR VGND sg13g2_buf_2
+Xselect0_3 select_0_3 bank_en[0] VDPWR VGND sg13g2_buf_2
+Xselect0_4 select_0_4 bank_en[0] VDPWR VGND sg13g2_buf_2
+Xselect0_5 select_0_5 bank_en[0] VDPWR VGND sg13g2_buf_2
+Xselect1_0 select_1_0 bank_en[1] VDPWR VGND sg13g2_buf_2
+Xselect1_1 select_1_1 bank_en[1] VDPWR VGND sg13g2_buf_2
+Xselect1_2 select_1_2 bank_en[1] VDPWR VGND sg13g2_buf_2
+Xselect1_3 select_1_3 bank_en[1] VDPWR VGND sg13g2_buf_2
+Xselect1_4 select_1_4 bank_en[1] VDPWR VGND sg13g2_buf_2
+Xselect1_5 select_1_5 bank_en[1] VDPWR VGND sg13g2_buf_2
+Xselect2_0 select_2_0 bank_en[2] VDPWR VGND sg13g2_buf_2
+Xselect2_1 select_2_1 bank_en[2] VDPWR VGND sg13g2_buf_2
+Xselect2_2 select_2_2 bank_en[2] VDPWR VGND sg13g2_buf_2
+Xselect2_3 select_2_3 bank_en[2] VDPWR VGND sg13g2_buf_2
+Xselect2_4 select_2_4 bank_en[2] VDPWR VGND sg13g2_buf_2
+Xselect2_5 select_2_5 bank_en[2] VDPWR VGND sg13g2_buf_2
+Xselect3_0 select_3_0 bank_en[3] VDPWR VGND sg13g2_buf_2
+Xselect3_1 select_3_1 bank_en[3] VDPWR VGND sg13g2_buf_2
+Xselect3_2 select_3_2 bank_en[3] VDPWR VGND sg13g2_buf_2
+Xselect3_3 select_3_3 bank_en[3] VDPWR VGND sg13g2_buf_2
+Xselect3_4 select_3_4 bank_en[3] VDPWR VGND sg13g2_buf_2
+Xselect3_5 select_3_5 bank_en[3] VDPWR VGND sg13g2_buf_2
+Xselect4_0 select_4_0 bank_en[4] VDPWR VGND sg13g2_buf_2
+Xselect4_1 select_4_1 bank_en[4] VDPWR VGND sg13g2_buf_2
+Xselect4_2 select_4_2 bank_en[4] VDPWR VGND sg13g2_buf_2
+Xselect4_3 select_4_3 bank_en[4] VDPWR VGND sg13g2_buf_2
+Xselect4_4 select_4_4 bank_en[4] VDPWR VGND sg13g2_buf_2
+Xselect4_5 select_4_5 bank_en[4] VDPWR VGND sg13g2_buf_2
+Xselect5_0 select_5_0 bank_en[5] VDPWR VGND sg13g2_buf_2
+Xselect5_1 select_5_1 bank_en[5] VDPWR VGND sg13g2_buf_2
+Xselect5_2 select_5_2 bank_en[5] VDPWR VGND sg13g2_buf_2
+Xselect5_3 select_5_3 bank_en[5] VDPWR VGND sg13g2_buf_2
+Xselect5_4 select_5_4 bank_en[5] VDPWR VGND sg13g2_buf_2
+Xselect5_5 select_5_5 bank_en[5] VDPWR VGND sg13g2_buf_2
+Xselect6_0 select_6_0 bank_en[6] VDPWR VGND sg13g2_buf_2
+Xselect6_1 select_6_1 bank_en[6] VDPWR VGND sg13g2_buf_2
+Xselect6_2 select_6_2 bank_en[6] VDPWR VGND sg13g2_buf_2
+Xselect6_3 select_6_3 bank_en[6] VDPWR VGND sg13g2_buf_2
+Xselect6_4 select_6_4 bank_en[6] VDPWR VGND sg13g2_buf_2
+Xselect6_5 select_6_5 bank_en[6] VDPWR VGND sg13g2_buf_2
+Xselect7_0 select_7_0 bank_en[7] VDPWR VGND sg13g2_buf_2
+Xselect7_1 select_7_1 bank_en[7] VDPWR VGND sg13g2_buf_2
+Xselect7_2 select_7_2 bank_en[7] VDPWR VGND sg13g2_buf_2
+Xselect7_3 select_7_3 bank_en[7] VDPWR VGND sg13g2_buf_2
+Xselect7_4 select_7_4 bank_en[7] VDPWR VGND sg13g2_buf_2
+Xselect7_5 select_7_5 bank_en[7] VDPWR VGND sg13g2_buf_2
+Xselect8_0 select_8_0 bank_en[8] VDPWR VGND sg13g2_buf_2
+Xselect8_1 select_8_1 bank_en[8] VDPWR VGND sg13g2_buf_2
+Xselect8_2 select_8_2 bank_en[8] VDPWR VGND sg13g2_buf_2
+Xselect8_3 select_8_3 bank_en[8] VDPWR VGND sg13g2_buf_2
+Xselect8_4 select_8_4 bank_en[8] VDPWR VGND sg13g2_buf_2
+Xselect8_5 select_8_5 bank_en[8] VDPWR VGND sg13g2_buf_2
+Xselect9_0 select_9_0 bank_en[9] VDPWR VGND sg13g2_buf_2
+Xselect9_1 select_9_1 bank_en[9] VDPWR VGND sg13g2_buf_2
+Xselect9_2 select_9_2 bank_en[9] VDPWR VGND sg13g2_buf_2
+Xselect9_3 select_9_3 bank_en[9] VDPWR VGND sg13g2_buf_2
+Xselect9_4 select_9_4 bank_en[9] VDPWR VGND sg13g2_buf_2
+Xselect9_5 select_9_5 bank_en[9] VDPWR VGND sg13g2_buf_2
+Xselect10_0 select_10_0 bank_en[10] VDPWR VGND sg13g2_buf_2
+Xselect10_1 select_10_1 bank_en[10] VDPWR VGND sg13g2_buf_2
+Xselect10_2 select_10_2 bank_en[10] VDPWR VGND sg13g2_buf_2
+Xselect10_3 select_10_3 bank_en[10] VDPWR VGND sg13g2_buf_2
+Xselect10_4 select_10_4 bank_en[10] VDPWR VGND sg13g2_buf_2
+Xselect10_5 select_10_5 bank_en[10] VDPWR VGND sg13g2_buf_2
+Xselect11_0 select_11_0 bank_en[11] VDPWR VGND sg13g2_buf_2
+Xselect11_1 select_11_1 bank_en[11] VDPWR VGND sg13g2_buf_2
+Xselect11_2 select_11_2 bank_en[11] VDPWR VGND sg13g2_buf_2
+Xselect11_3 select_11_3 bank_en[11] VDPWR VGND sg13g2_buf_2
+Xselect11_4 select_11_4 bank_en[11] VDPWR VGND sg13g2_buf_2
+Xselect11_5 select_11_5 bank_en[11] VDPWR VGND sg13g2_buf_2
+Xselect12_0 select_12_0 bank_en[12] VDPWR VGND sg13g2_buf_2
+Xselect12_1 select_12_1 bank_en[12] VDPWR VGND sg13g2_buf_2
+Xselect12_2 select_12_2 bank_en[12] VDPWR VGND sg13g2_buf_2
+Xselect12_3 select_12_3 bank_en[12] VDPWR VGND sg13g2_buf_2
+Xselect12_4 select_12_4 bank_en[12] VDPWR VGND sg13g2_buf_2
+Xselect12_5 select_12_5 bank_en[12] VDPWR VGND sg13g2_buf_2
+Xselect13_0 select_13_0 bank_en[13] VDPWR VGND sg13g2_buf_2
+Xselect13_1 select_13_1 bank_en[13] VDPWR VGND sg13g2_buf_2
+Xselect13_2 select_13_2 bank_en[13] VDPWR VGND sg13g2_buf_2
+Xselect13_3 select_13_3 bank_en[13] VDPWR VGND sg13g2_buf_2
+Xselect13_4 select_13_4 bank_en[13] VDPWR VGND sg13g2_buf_2
+Xselect13_5 select_13_5 bank_en[13] VDPWR VGND sg13g2_buf_2
+Xselect14_0 select_14_0 bank_en[14] VDPWR VGND sg13g2_buf_2
+Xselect14_1 select_14_1 bank_en[14] VDPWR VGND sg13g2_buf_2
+Xselect14_2 select_14_2 bank_en[14] VDPWR VGND sg13g2_buf_2
+Xselect14_3 select_14_3 bank_en[14] VDPWR VGND sg13g2_buf_2
+Xselect14_4 select_14_4 bank_en[14] VDPWR VGND sg13g2_buf_2
+Xselect14_5 select_14_5 bank_en[14] VDPWR VGND sg13g2_buf_2
+Xselect15_0 select_15_0 bank_en[15] VDPWR VGND sg13g2_buf_2
+Xselect15_1 select_15_1 bank_en[15] VDPWR VGND sg13g2_buf_2
+Xselect15_2 select_15_2 bank_en[15] VDPWR VGND sg13g2_buf_2
+Xselect15_3 select_15_3 bank_en[15] VDPWR VGND sg13g2_buf_2
+Xselect15_4 select_15_4 bank_en[15] VDPWR VGND sg13g2_buf_2
+Xselect15_5 select_15_5 bank_en[15] VDPWR VGND sg13g2_buf_2
+Xselect16_0 select_16_0 bank_en[16] VDPWR VGND sg13g2_buf_2
+Xselect16_1 select_16_1 bank_en[16] VDPWR VGND sg13g2_buf_2
+Xselect16_2 select_16_2 bank_en[16] VDPWR VGND sg13g2_buf_2
+Xselect16_3 select_16_3 bank_en[16] VDPWR VGND sg13g2_buf_2
+Xselect16_4 select_16_4 bank_en[16] VDPWR VGND sg13g2_buf_2
+Xselect16_5 select_16_5 bank_en[16] VDPWR VGND sg13g2_buf_2
+Xselect17_0 select_17_0 bank_en[17] VDPWR VGND sg13g2_buf_2
+Xselect17_1 select_17_1 bank_en[17] VDPWR VGND sg13g2_buf_2
+Xselect17_2 select_17_2 bank_en[17] VDPWR VGND sg13g2_buf_2
+Xselect17_3 select_17_3 bank_en[17] VDPWR VGND sg13g2_buf_2
+Xselect17_4 select_17_4 bank_en[17] VDPWR VGND sg13g2_buf_2
+Xselect17_5 select_17_5 bank_en[17] VDPWR VGND sg13g2_buf_2
+Xselect18_0 select_18_0 bank_en[18] VDPWR VGND sg13g2_buf_2
+Xselect18_1 select_18_1 bank_en[18] VDPWR VGND sg13g2_buf_2
+Xselect18_2 select_18_2 bank_en[18] VDPWR VGND sg13g2_buf_2
+Xselect18_3 select_18_3 bank_en[18] VDPWR VGND sg13g2_buf_2
+Xselect18_4 select_18_4 bank_en[18] VDPWR VGND sg13g2_buf_2
+Xselect18_5 select_18_5 bank_en[18] VDPWR VGND sg13g2_buf_2
+Xselect19_0 select_19_0 bank_en[19] VDPWR VGND sg13g2_buf_2
+Xselect19_1 select_19_1 bank_en[19] VDPWR VGND sg13g2_buf_2
+Xselect19_2 select_19_2 bank_en[19] VDPWR VGND sg13g2_buf_2
+Xselect19_3 select_19_3 bank_en[19] VDPWR VGND sg13g2_buf_2
+Xselect19_4 select_19_4 bank_en[19] VDPWR VGND sg13g2_buf_2
+Xselect19_5 select_19_5 bank_en[19] VDPWR VGND sg13g2_buf_2
+Xselect20_0 select_20_0 bank_en[20] VDPWR VGND sg13g2_buf_2
+Xselect20_1 select_20_1 bank_en[20] VDPWR VGND sg13g2_buf_2
+Xselect20_2 select_20_2 bank_en[20] VDPWR VGND sg13g2_buf_2
+Xselect20_3 select_20_3 bank_en[20] VDPWR VGND sg13g2_buf_2
+Xselect20_4 select_20_4 bank_en[20] VDPWR VGND sg13g2_buf_2
+Xselect20_5 select_20_5 bank_en[20] VDPWR VGND sg13g2_buf_2
+Xrx0 sense_n[0] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp0 mesh VDPWR VGND sg13g2_antennanp
+Xrx1 sense_n[1] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp1 mesh VDPWR VGND sg13g2_antennanp
+Xrx2 sense_n[2] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp2 mesh VDPWR VGND sg13g2_antennanp
+Xrx3 sense_n[3] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp3 mesh VDPWR VGND sg13g2_antennanp
+Xrx4 sense_n[4] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp4 mesh VDPWR VGND sg13g2_antennanp
+Xrx5 sense_n[5] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp5 mesh VDPWR VGND sg13g2_antennanp
+Xrx6 sense_n[6] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp6 mesh VDPWR VGND sg13g2_antennanp
+Xrx7 sense_n[7] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp7 mesh VDPWR VGND sg13g2_antennanp
+Xrx8 sense_n[8] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp8 mesh VDPWR VGND sg13g2_antennanp
+Xrx9 sense_n[9] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp9 mesh VDPWR VGND sg13g2_antennanp
+Xrx10 sense_n[10] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp10 mesh VDPWR VGND sg13g2_antennanp
+Xrx11 sense_n[11] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp11 mesh VDPWR VGND sg13g2_antennanp
+Xrx12 sense_n[12] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp12 mesh VDPWR VGND sg13g2_antennanp
+Xrx13 sense_n[13] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp13 mesh VDPWR VGND sg13g2_antennanp
+Xrx14 sense_n[14] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp14 mesh VDPWR VGND sg13g2_antennanp
+Xrx15 sense_n[15] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp15 mesh VDPWR VGND sg13g2_antennanp
+Xrx16 sense_n[16] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp16 mesh VDPWR VGND sg13g2_antennanp
+Xrx17 sense_n[17] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp17 mesh VDPWR VGND sg13g2_antennanp
+Xrx18 sense_n[18] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp18 mesh VDPWR VGND sg13g2_antennanp
+Xrx19 sense_n[19] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp19 mesh VDPWR VGND sg13g2_antennanp
+Xrx20 sense_n[20] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp20 mesh VDPWR VGND sg13g2_antennanp
+Xrx21 sense_n[21] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp21 mesh VDPWR VGND sg13g2_antennanp
+Xrx22 sense_n[22] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp22 mesh VDPWR VGND sg13g2_antennanp
+Xrx23 sense_n[23] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp23 mesh VDPWR VGND sg13g2_antennanp
+Xrx24 sense_n[24] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp24 mesh VDPWR VGND sg13g2_antennanp
+Xrx25 sense_n[25] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp25 mesh VDPWR VGND sg13g2_antennanp
+Xrx26 sense_n[26] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp26 mesh VDPWR VGND sg13g2_antennanp
+Xrx27 sense_n[27] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp27 mesh VDPWR VGND sg13g2_antennanp
+Xrx28 sense_n[28] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp28 mesh VDPWR VGND sg13g2_antennanp
+Xrx29 sense_n[29] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp29 mesh VDPWR VGND sg13g2_antennanp
+Xrx30 sense_n[30] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp30 mesh VDPWR VGND sg13g2_antennanp
+Xrx31 sense_n[31] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp31 mesh VDPWR VGND sg13g2_antennanp
+Xrx32 sense_n[32] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp32 mesh VDPWR VGND sg13g2_antennanp
+Xrx33 sense_n[33] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp33 mesh VDPWR VGND sg13g2_antennanp
+Xrx34 sense_n[34] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp34 mesh VDPWR VGND sg13g2_antennanp
+Xrx35 sense_n[35] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp35 mesh VDPWR VGND sg13g2_antennanp
+Xrx36 sense_n[36] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp36 mesh VDPWR VGND sg13g2_antennanp
+Xrx37 sense_n[37] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp37 mesh VDPWR VGND sg13g2_antennanp
+Xrx38 sense_n[38] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp38 mesh VDPWR VGND sg13g2_antennanp
+Xrx39 sense_n[39] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp39 mesh VDPWR VGND sg13g2_antennanp
+Xrx40 sense_n[40] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp40 mesh VDPWR VGND sg13g2_antennanp
+Xrx41 sense_n[41] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp41 mesh VDPWR VGND sg13g2_antennanp
+Xrx42 sense_n[42] mesh select_0_0 VDPWR VGND OMEGA_RX
+Xclamp42 mesh VDPWR VGND sg13g2_antennanp
+Xrx43 sense_n[43] mesh select_0_1 VDPWR VGND OMEGA_RX
+Xclamp43 mesh VDPWR VGND sg13g2_antennanp
+Xrx44 sense_n[44] mesh select_0_2 VDPWR VGND OMEGA_RX
+Xclamp44 mesh VDPWR VGND sg13g2_antennanp
+Xrx45 sense_n[45] mesh select_0_3 VDPWR VGND OMEGA_RX
+Xclamp45 mesh VDPWR VGND sg13g2_antennanp
+Xrx46 sense_n[46] mesh select_0_4 VDPWR VGND OMEGA_RX
+Xclamp46 mesh VDPWR VGND sg13g2_antennanp
+Xrx47 sense_n[47] mesh select_0_5 VDPWR VGND OMEGA_RX
+Xclamp47 mesh VDPWR VGND sg13g2_antennanp
+Xrx48 sense_n[48] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp48 mesh VDPWR VGND sg13g2_antennanp
+Xrx49 sense_n[49] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp49 mesh VDPWR VGND sg13g2_antennanp
+Xrx50 sense_n[50] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp50 mesh VDPWR VGND sg13g2_antennanp
+Xrx51 sense_n[51] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp51 mesh VDPWR VGND sg13g2_antennanp
+Xrx52 sense_n[52] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp52 mesh VDPWR VGND sg13g2_antennanp
+Xrx53 sense_n[53] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp53 mesh VDPWR VGND sg13g2_antennanp
+Xrx54 sense_n[54] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp54 mesh VDPWR VGND sg13g2_antennanp
+Xrx55 sense_n[55] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp55 mesh VDPWR VGND sg13g2_antennanp
+Xrx56 sense_n[56] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp56 mesh VDPWR VGND sg13g2_antennanp
+Xrx57 sense_n[57] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp57 mesh VDPWR VGND sg13g2_antennanp
+Xrx58 sense_n[58] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp58 mesh VDPWR VGND sg13g2_antennanp
+Xrx59 sense_n[59] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp59 mesh VDPWR VGND sg13g2_antennanp
+Xrx60 sense_n[60] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp60 mesh VDPWR VGND sg13g2_antennanp
+Xrx61 sense_n[61] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp61 mesh VDPWR VGND sg13g2_antennanp
+Xrx62 sense_n[62] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp62 mesh VDPWR VGND sg13g2_antennanp
+Xrx63 sense_n[63] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp63 mesh VDPWR VGND sg13g2_antennanp
+Xrx64 sense_n[64] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp64 mesh VDPWR VGND sg13g2_antennanp
+Xrx65 sense_n[65] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp65 mesh VDPWR VGND sg13g2_antennanp
+Xrx66 sense_n[66] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp66 mesh VDPWR VGND sg13g2_antennanp
+Xrx67 sense_n[67] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp67 mesh VDPWR VGND sg13g2_antennanp
+Xrx68 sense_n[68] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp68 mesh VDPWR VGND sg13g2_antennanp
+Xrx69 sense_n[69] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp69 mesh VDPWR VGND sg13g2_antennanp
+Xrx70 sense_n[70] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp70 mesh VDPWR VGND sg13g2_antennanp
+Xrx71 sense_n[71] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp71 mesh VDPWR VGND sg13g2_antennanp
+Xrx72 sense_n[72] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp72 mesh VDPWR VGND sg13g2_antennanp
+Xrx73 sense_n[73] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp73 mesh VDPWR VGND sg13g2_antennanp
+Xrx74 sense_n[74] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp74 mesh VDPWR VGND sg13g2_antennanp
+Xrx75 sense_n[75] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp75 mesh VDPWR VGND sg13g2_antennanp
+Xrx76 sense_n[76] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp76 mesh VDPWR VGND sg13g2_antennanp
+Xrx77 sense_n[77] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp77 mesh VDPWR VGND sg13g2_antennanp
+Xrx78 sense_n[78] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp78 mesh VDPWR VGND sg13g2_antennanp
+Xrx79 sense_n[79] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp79 mesh VDPWR VGND sg13g2_antennanp
+Xrx80 sense_n[80] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp80 mesh VDPWR VGND sg13g2_antennanp
+Xrx81 sense_n[81] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp81 mesh VDPWR VGND sg13g2_antennanp
+Xrx82 sense_n[82] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp82 mesh VDPWR VGND sg13g2_antennanp
+Xrx83 sense_n[83] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp83 mesh VDPWR VGND sg13g2_antennanp
+Xrx84 sense_n[84] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp84 mesh VDPWR VGND sg13g2_antennanp
+Xrx85 sense_n[85] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp85 mesh VDPWR VGND sg13g2_antennanp
+Xrx86 sense_n[86] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp86 mesh VDPWR VGND sg13g2_antennanp
+Xrx87 sense_n[87] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp87 mesh VDPWR VGND sg13g2_antennanp
+Xrx88 sense_n[88] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp88 mesh VDPWR VGND sg13g2_antennanp
+Xrx89 sense_n[89] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp89 mesh VDPWR VGND sg13g2_antennanp
+Xrx90 sense_n[90] mesh select_1_0 VDPWR VGND OMEGA_RX
+Xclamp90 mesh VDPWR VGND sg13g2_antennanp
+Xrx91 sense_n[91] mesh select_1_1 VDPWR VGND OMEGA_RX
+Xclamp91 mesh VDPWR VGND sg13g2_antennanp
+Xrx92 sense_n[92] mesh select_1_2 VDPWR VGND OMEGA_RX
+Xclamp92 mesh VDPWR VGND sg13g2_antennanp
+Xrx93 sense_n[93] mesh select_1_3 VDPWR VGND OMEGA_RX
+Xclamp93 mesh VDPWR VGND sg13g2_antennanp
+Xrx94 sense_n[94] mesh select_1_4 VDPWR VGND OMEGA_RX
+Xclamp94 mesh VDPWR VGND sg13g2_antennanp
+Xrx95 sense_n[95] mesh select_1_5 VDPWR VGND OMEGA_RX
+Xclamp95 mesh VDPWR VGND sg13g2_antennanp
+Xrx96 sense_n[96] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp96 mesh VDPWR VGND sg13g2_antennanp
+Xrx97 sense_n[97] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp97 mesh VDPWR VGND sg13g2_antennanp
+Xrx98 sense_n[98] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp98 mesh VDPWR VGND sg13g2_antennanp
+Xrx99 sense_n[99] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp99 mesh VDPWR VGND sg13g2_antennanp
+Xrx100 sense_n[100] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp100 mesh VDPWR VGND sg13g2_antennanp
+Xrx101 sense_n[101] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp101 mesh VDPWR VGND sg13g2_antennanp
+Xrx102 sense_n[102] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp102 mesh VDPWR VGND sg13g2_antennanp
+Xrx103 sense_n[103] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp103 mesh VDPWR VGND sg13g2_antennanp
+Xrx104 sense_n[104] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp104 mesh VDPWR VGND sg13g2_antennanp
+Xrx105 sense_n[105] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp105 mesh VDPWR VGND sg13g2_antennanp
+Xrx106 sense_n[106] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp106 mesh VDPWR VGND sg13g2_antennanp
+Xrx107 sense_n[107] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp107 mesh VDPWR VGND sg13g2_antennanp
+Xrx108 sense_n[108] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp108 mesh VDPWR VGND sg13g2_antennanp
+Xrx109 sense_n[109] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp109 mesh VDPWR VGND sg13g2_antennanp
+Xrx110 sense_n[110] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp110 mesh VDPWR VGND sg13g2_antennanp
+Xrx111 sense_n[111] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp111 mesh VDPWR VGND sg13g2_antennanp
+Xrx112 sense_n[112] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp112 mesh VDPWR VGND sg13g2_antennanp
+Xrx113 sense_n[113] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp113 mesh VDPWR VGND sg13g2_antennanp
+Xrx114 sense_n[114] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp114 mesh VDPWR VGND sg13g2_antennanp
+Xrx115 sense_n[115] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp115 mesh VDPWR VGND sg13g2_antennanp
+Xrx116 sense_n[116] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp116 mesh VDPWR VGND sg13g2_antennanp
+Xrx117 sense_n[117] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp117 mesh VDPWR VGND sg13g2_antennanp
+Xrx118 sense_n[118] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp118 mesh VDPWR VGND sg13g2_antennanp
+Xrx119 sense_n[119] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp119 mesh VDPWR VGND sg13g2_antennanp
+Xrx120 sense_n[120] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp120 mesh VDPWR VGND sg13g2_antennanp
+Xrx121 sense_n[121] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp121 mesh VDPWR VGND sg13g2_antennanp
+Xrx122 sense_n[122] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp122 mesh VDPWR VGND sg13g2_antennanp
+Xrx123 sense_n[123] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp123 mesh VDPWR VGND sg13g2_antennanp
+Xrx124 sense_n[124] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp124 mesh VDPWR VGND sg13g2_antennanp
+Xrx125 sense_n[125] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp125 mesh VDPWR VGND sg13g2_antennanp
+Xrx126 sense_n[126] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp126 mesh VDPWR VGND sg13g2_antennanp
+Xrx127 sense_n[127] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp127 mesh VDPWR VGND sg13g2_antennanp
+Xrx128 sense_n[128] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp128 mesh VDPWR VGND sg13g2_antennanp
+Xrx129 sense_n[129] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp129 mesh VDPWR VGND sg13g2_antennanp
+Xrx130 sense_n[130] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp130 mesh VDPWR VGND sg13g2_antennanp
+Xrx131 sense_n[131] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp131 mesh VDPWR VGND sg13g2_antennanp
+Xrx132 sense_n[132] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp132 mesh VDPWR VGND sg13g2_antennanp
+Xrx133 sense_n[133] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp133 mesh VDPWR VGND sg13g2_antennanp
+Xrx134 sense_n[134] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp134 mesh VDPWR VGND sg13g2_antennanp
+Xrx135 sense_n[135] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp135 mesh VDPWR VGND sg13g2_antennanp
+Xrx136 sense_n[136] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp136 mesh VDPWR VGND sg13g2_antennanp
+Xrx137 sense_n[137] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp137 mesh VDPWR VGND sg13g2_antennanp
+Xrx138 sense_n[138] mesh select_2_0 VDPWR VGND OMEGA_RX
+Xclamp138 mesh VDPWR VGND sg13g2_antennanp
+Xrx139 sense_n[139] mesh select_2_1 VDPWR VGND OMEGA_RX
+Xclamp139 mesh VDPWR VGND sg13g2_antennanp
+Xrx140 sense_n[140] mesh select_2_2 VDPWR VGND OMEGA_RX
+Xclamp140 mesh VDPWR VGND sg13g2_antennanp
+Xrx141 sense_n[141] mesh select_2_3 VDPWR VGND OMEGA_RX
+Xclamp141 mesh VDPWR VGND sg13g2_antennanp
+Xrx142 sense_n[142] mesh select_2_4 VDPWR VGND OMEGA_RX
+Xclamp142 mesh VDPWR VGND sg13g2_antennanp
+Xrx143 sense_n[143] mesh select_2_5 VDPWR VGND OMEGA_RX
+Xclamp143 mesh VDPWR VGND sg13g2_antennanp
+Xrx144 sense_n[144] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp144 mesh VDPWR VGND sg13g2_antennanp
+Xrx145 sense_n[145] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp145 mesh VDPWR VGND sg13g2_antennanp
+Xrx146 sense_n[146] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp146 mesh VDPWR VGND sg13g2_antennanp
+Xrx147 sense_n[147] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp147 mesh VDPWR VGND sg13g2_antennanp
+Xrx148 sense_n[148] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp148 mesh VDPWR VGND sg13g2_antennanp
+Xrx149 sense_n[149] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp149 mesh VDPWR VGND sg13g2_antennanp
+Xrx150 sense_n[150] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp150 mesh VDPWR VGND sg13g2_antennanp
+Xrx151 sense_n[151] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp151 mesh VDPWR VGND sg13g2_antennanp
+Xrx152 sense_n[152] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp152 mesh VDPWR VGND sg13g2_antennanp
+Xrx153 sense_n[153] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp153 mesh VDPWR VGND sg13g2_antennanp
+Xrx154 sense_n[154] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp154 mesh VDPWR VGND sg13g2_antennanp
+Xrx155 sense_n[155] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp155 mesh VDPWR VGND sg13g2_antennanp
+Xrx156 sense_n[156] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp156 mesh VDPWR VGND sg13g2_antennanp
+Xrx157 sense_n[157] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp157 mesh VDPWR VGND sg13g2_antennanp
+Xrx158 sense_n[158] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp158 mesh VDPWR VGND sg13g2_antennanp
+Xrx159 sense_n[159] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp159 mesh VDPWR VGND sg13g2_antennanp
+Xrx160 sense_n[160] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp160 mesh VDPWR VGND sg13g2_antennanp
+Xrx161 sense_n[161] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp161 mesh VDPWR VGND sg13g2_antennanp
+Xrx162 sense_n[162] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp162 mesh VDPWR VGND sg13g2_antennanp
+Xrx163 sense_n[163] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp163 mesh VDPWR VGND sg13g2_antennanp
+Xrx164 sense_n[164] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp164 mesh VDPWR VGND sg13g2_antennanp
+Xrx165 sense_n[165] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp165 mesh VDPWR VGND sg13g2_antennanp
+Xrx166 sense_n[166] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp166 mesh VDPWR VGND sg13g2_antennanp
+Xrx167 sense_n[167] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp167 mesh VDPWR VGND sg13g2_antennanp
+Xrx168 sense_n[168] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp168 mesh VDPWR VGND sg13g2_antennanp
+Xrx169 sense_n[169] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp169 mesh VDPWR VGND sg13g2_antennanp
+Xrx170 sense_n[170] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp170 mesh VDPWR VGND sg13g2_antennanp
+Xrx171 sense_n[171] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp171 mesh VDPWR VGND sg13g2_antennanp
+Xrx172 sense_n[172] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp172 mesh VDPWR VGND sg13g2_antennanp
+Xrx173 sense_n[173] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp173 mesh VDPWR VGND sg13g2_antennanp
+Xrx174 sense_n[174] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp174 mesh VDPWR VGND sg13g2_antennanp
+Xrx175 sense_n[175] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp175 mesh VDPWR VGND sg13g2_antennanp
+Xrx176 sense_n[176] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp176 mesh VDPWR VGND sg13g2_antennanp
+Xrx177 sense_n[177] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp177 mesh VDPWR VGND sg13g2_antennanp
+Xrx178 sense_n[178] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp178 mesh VDPWR VGND sg13g2_antennanp
+Xrx179 sense_n[179] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp179 mesh VDPWR VGND sg13g2_antennanp
+Xrx180 sense_n[180] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp180 mesh VDPWR VGND sg13g2_antennanp
+Xrx181 sense_n[181] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp181 mesh VDPWR VGND sg13g2_antennanp
+Xrx182 sense_n[182] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp182 mesh VDPWR VGND sg13g2_antennanp
+Xrx183 sense_n[183] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp183 mesh VDPWR VGND sg13g2_antennanp
+Xrx184 sense_n[184] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp184 mesh VDPWR VGND sg13g2_antennanp
+Xrx185 sense_n[185] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp185 mesh VDPWR VGND sg13g2_antennanp
+Xrx186 sense_n[186] mesh select_3_0 VDPWR VGND OMEGA_RX
+Xclamp186 mesh VDPWR VGND sg13g2_antennanp
+Xrx187 sense_n[187] mesh select_3_1 VDPWR VGND OMEGA_RX
+Xclamp187 mesh VDPWR VGND sg13g2_antennanp
+Xrx188 sense_n[188] mesh select_3_2 VDPWR VGND OMEGA_RX
+Xclamp188 mesh VDPWR VGND sg13g2_antennanp
+Xrx189 sense_n[189] mesh select_3_3 VDPWR VGND OMEGA_RX
+Xclamp189 mesh VDPWR VGND sg13g2_antennanp
+Xrx190 sense_n[190] mesh select_3_4 VDPWR VGND OMEGA_RX
+Xclamp190 mesh VDPWR VGND sg13g2_antennanp
+Xrx191 sense_n[191] mesh select_3_5 VDPWR VGND OMEGA_RX
+Xclamp191 mesh VDPWR VGND sg13g2_antennanp
+Xrx192 sense_n[192] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp192 mesh VDPWR VGND sg13g2_antennanp
+Xrx193 sense_n[193] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp193 mesh VDPWR VGND sg13g2_antennanp
+Xrx194 sense_n[194] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp194 mesh VDPWR VGND sg13g2_antennanp
+Xrx195 sense_n[195] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp195 mesh VDPWR VGND sg13g2_antennanp
+Xrx196 sense_n[196] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp196 mesh VDPWR VGND sg13g2_antennanp
+Xrx197 sense_n[197] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp197 mesh VDPWR VGND sg13g2_antennanp
+Xrx198 sense_n[198] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp198 mesh VDPWR VGND sg13g2_antennanp
+Xrx199 sense_n[199] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp199 mesh VDPWR VGND sg13g2_antennanp
+Xrx200 sense_n[200] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp200 mesh VDPWR VGND sg13g2_antennanp
+Xrx201 sense_n[201] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp201 mesh VDPWR VGND sg13g2_antennanp
+Xrx202 sense_n[202] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp202 mesh VDPWR VGND sg13g2_antennanp
+Xrx203 sense_n[203] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp203 mesh VDPWR VGND sg13g2_antennanp
+Xrx204 sense_n[204] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp204 mesh VDPWR VGND sg13g2_antennanp
+Xrx205 sense_n[205] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp205 mesh VDPWR VGND sg13g2_antennanp
+Xrx206 sense_n[206] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp206 mesh VDPWR VGND sg13g2_antennanp
+Xrx207 sense_n[207] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp207 mesh VDPWR VGND sg13g2_antennanp
+Xrx208 sense_n[208] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp208 mesh VDPWR VGND sg13g2_antennanp
+Xrx209 sense_n[209] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp209 mesh VDPWR VGND sg13g2_antennanp
+Xrx210 sense_n[210] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp210 mesh VDPWR VGND sg13g2_antennanp
+Xrx211 sense_n[211] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp211 mesh VDPWR VGND sg13g2_antennanp
+Xrx212 sense_n[212] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp212 mesh VDPWR VGND sg13g2_antennanp
+Xrx213 sense_n[213] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp213 mesh VDPWR VGND sg13g2_antennanp
+Xrx214 sense_n[214] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp214 mesh VDPWR VGND sg13g2_antennanp
+Xrx215 sense_n[215] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp215 mesh VDPWR VGND sg13g2_antennanp
+Xrx216 sense_n[216] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp216 mesh VDPWR VGND sg13g2_antennanp
+Xrx217 sense_n[217] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp217 mesh VDPWR VGND sg13g2_antennanp
+Xrx218 sense_n[218] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp218 mesh VDPWR VGND sg13g2_antennanp
+Xrx219 sense_n[219] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp219 mesh VDPWR VGND sg13g2_antennanp
+Xrx220 sense_n[220] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp220 mesh VDPWR VGND sg13g2_antennanp
+Xrx221 sense_n[221] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp221 mesh VDPWR VGND sg13g2_antennanp
+Xrx222 sense_n[222] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp222 mesh VDPWR VGND sg13g2_antennanp
+Xrx223 sense_n[223] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp223 mesh VDPWR VGND sg13g2_antennanp
+Xrx224 sense_n[224] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp224 mesh VDPWR VGND sg13g2_antennanp
+Xrx225 sense_n[225] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp225 mesh VDPWR VGND sg13g2_antennanp
+Xrx226 sense_n[226] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp226 mesh VDPWR VGND sg13g2_antennanp
+Xrx227 sense_n[227] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp227 mesh VDPWR VGND sg13g2_antennanp
+Xrx228 sense_n[228] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp228 mesh VDPWR VGND sg13g2_antennanp
+Xrx229 sense_n[229] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp229 mesh VDPWR VGND sg13g2_antennanp
+Xrx230 sense_n[230] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp230 mesh VDPWR VGND sg13g2_antennanp
+Xrx231 sense_n[231] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp231 mesh VDPWR VGND sg13g2_antennanp
+Xrx232 sense_n[232] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp232 mesh VDPWR VGND sg13g2_antennanp
+Xrx233 sense_n[233] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp233 mesh VDPWR VGND sg13g2_antennanp
+Xrx234 sense_n[234] mesh select_4_0 VDPWR VGND OMEGA_RX
+Xclamp234 mesh VDPWR VGND sg13g2_antennanp
+Xrx235 sense_n[235] mesh select_4_1 VDPWR VGND OMEGA_RX
+Xclamp235 mesh VDPWR VGND sg13g2_antennanp
+Xrx236 sense_n[236] mesh select_4_2 VDPWR VGND OMEGA_RX
+Xclamp236 mesh VDPWR VGND sg13g2_antennanp
+Xrx237 sense_n[237] mesh select_4_3 VDPWR VGND OMEGA_RX
+Xclamp237 mesh VDPWR VGND sg13g2_antennanp
+Xrx238 sense_n[238] mesh select_4_4 VDPWR VGND OMEGA_RX
+Xclamp238 mesh VDPWR VGND sg13g2_antennanp
+Xrx239 sense_n[239] mesh select_4_5 VDPWR VGND OMEGA_RX
+Xclamp239 mesh VDPWR VGND sg13g2_antennanp
+Xrx240 sense_n[240] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp240 mesh VDPWR VGND sg13g2_antennanp
+Xrx241 sense_n[241] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp241 mesh VDPWR VGND sg13g2_antennanp
+Xrx242 sense_n[242] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp242 mesh VDPWR VGND sg13g2_antennanp
+Xrx243 sense_n[243] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp243 mesh VDPWR VGND sg13g2_antennanp
+Xrx244 sense_n[244] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp244 mesh VDPWR VGND sg13g2_antennanp
+Xrx245 sense_n[245] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp245 mesh VDPWR VGND sg13g2_antennanp
+Xrx246 sense_n[246] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp246 mesh VDPWR VGND sg13g2_antennanp
+Xrx247 sense_n[247] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp247 mesh VDPWR VGND sg13g2_antennanp
+Xrx248 sense_n[248] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp248 mesh VDPWR VGND sg13g2_antennanp
+Xrx249 sense_n[249] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp249 mesh VDPWR VGND sg13g2_antennanp
+Xrx250 sense_n[250] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp250 mesh VDPWR VGND sg13g2_antennanp
+Xrx251 sense_n[251] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp251 mesh VDPWR VGND sg13g2_antennanp
+Xrx252 sense_n[252] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp252 mesh VDPWR VGND sg13g2_antennanp
+Xrx253 sense_n[253] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp253 mesh VDPWR VGND sg13g2_antennanp
+Xrx254 sense_n[254] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp254 mesh VDPWR VGND sg13g2_antennanp
+Xrx255 sense_n[255] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp255 mesh VDPWR VGND sg13g2_antennanp
+Xrx256 sense_n[256] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp256 mesh VDPWR VGND sg13g2_antennanp
+Xrx257 sense_n[257] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp257 mesh VDPWR VGND sg13g2_antennanp
+Xrx258 sense_n[258] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp258 mesh VDPWR VGND sg13g2_antennanp
+Xrx259 sense_n[259] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp259 mesh VDPWR VGND sg13g2_antennanp
+Xrx260 sense_n[260] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp260 mesh VDPWR VGND sg13g2_antennanp
+Xrx261 sense_n[261] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp261 mesh VDPWR VGND sg13g2_antennanp
+Xrx262 sense_n[262] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp262 mesh VDPWR VGND sg13g2_antennanp
+Xrx263 sense_n[263] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp263 mesh VDPWR VGND sg13g2_antennanp
+Xrx264 sense_n[264] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp264 mesh VDPWR VGND sg13g2_antennanp
+Xrx265 sense_n[265] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp265 mesh VDPWR VGND sg13g2_antennanp
+Xrx266 sense_n[266] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp266 mesh VDPWR VGND sg13g2_antennanp
+Xrx267 sense_n[267] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp267 mesh VDPWR VGND sg13g2_antennanp
+Xrx268 sense_n[268] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp268 mesh VDPWR VGND sg13g2_antennanp
+Xrx269 sense_n[269] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp269 mesh VDPWR VGND sg13g2_antennanp
+Xrx270 sense_n[270] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp270 mesh VDPWR VGND sg13g2_antennanp
+Xrx271 sense_n[271] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp271 mesh VDPWR VGND sg13g2_antennanp
+Xrx272 sense_n[272] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp272 mesh VDPWR VGND sg13g2_antennanp
+Xrx273 sense_n[273] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp273 mesh VDPWR VGND sg13g2_antennanp
+Xrx274 sense_n[274] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp274 mesh VDPWR VGND sg13g2_antennanp
+Xrx275 sense_n[275] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp275 mesh VDPWR VGND sg13g2_antennanp
+Xrx276 sense_n[276] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp276 mesh VDPWR VGND sg13g2_antennanp
+Xrx277 sense_n[277] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp277 mesh VDPWR VGND sg13g2_antennanp
+Xrx278 sense_n[278] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp278 mesh VDPWR VGND sg13g2_antennanp
+Xrx279 sense_n[279] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp279 mesh VDPWR VGND sg13g2_antennanp
+Xrx280 sense_n[280] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp280 mesh VDPWR VGND sg13g2_antennanp
+Xrx281 sense_n[281] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp281 mesh VDPWR VGND sg13g2_antennanp
+Xrx282 sense_n[282] mesh select_5_0 VDPWR VGND OMEGA_RX
+Xclamp282 mesh VDPWR VGND sg13g2_antennanp
+Xrx283 sense_n[283] mesh select_5_1 VDPWR VGND OMEGA_RX
+Xclamp283 mesh VDPWR VGND sg13g2_antennanp
+Xrx284 sense_n[284] mesh select_5_2 VDPWR VGND OMEGA_RX
+Xclamp284 mesh VDPWR VGND sg13g2_antennanp
+Xrx285 sense_n[285] mesh select_5_3 VDPWR VGND OMEGA_RX
+Xclamp285 mesh VDPWR VGND sg13g2_antennanp
+Xrx286 sense_n[286] mesh select_5_4 VDPWR VGND OMEGA_RX
+Xclamp286 mesh VDPWR VGND sg13g2_antennanp
+Xrx287 sense_n[287] mesh select_5_5 VDPWR VGND OMEGA_RX
+Xclamp287 mesh VDPWR VGND sg13g2_antennanp
+Xrx288 sense_n[288] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp288 mesh VDPWR VGND sg13g2_antennanp
+Xrx289 sense_n[289] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp289 mesh VDPWR VGND sg13g2_antennanp
+Xrx290 sense_n[290] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp290 mesh VDPWR VGND sg13g2_antennanp
+Xrx291 sense_n[291] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp291 mesh VDPWR VGND sg13g2_antennanp
+Xrx292 sense_n[292] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp292 mesh VDPWR VGND sg13g2_antennanp
+Xrx293 sense_n[293] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp293 mesh VDPWR VGND sg13g2_antennanp
+Xrx294 sense_n[294] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp294 mesh VDPWR VGND sg13g2_antennanp
+Xrx295 sense_n[295] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp295 mesh VDPWR VGND sg13g2_antennanp
+Xrx296 sense_n[296] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp296 mesh VDPWR VGND sg13g2_antennanp
+Xrx297 sense_n[297] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp297 mesh VDPWR VGND sg13g2_antennanp
+Xrx298 sense_n[298] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp298 mesh VDPWR VGND sg13g2_antennanp
+Xrx299 sense_n[299] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp299 mesh VDPWR VGND sg13g2_antennanp
+Xrx300 sense_n[300] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp300 mesh VDPWR VGND sg13g2_antennanp
+Xrx301 sense_n[301] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp301 mesh VDPWR VGND sg13g2_antennanp
+Xrx302 sense_n[302] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp302 mesh VDPWR VGND sg13g2_antennanp
+Xrx303 sense_n[303] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp303 mesh VDPWR VGND sg13g2_antennanp
+Xrx304 sense_n[304] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp304 mesh VDPWR VGND sg13g2_antennanp
+Xrx305 sense_n[305] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp305 mesh VDPWR VGND sg13g2_antennanp
+Xrx306 sense_n[306] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp306 mesh VDPWR VGND sg13g2_antennanp
+Xrx307 sense_n[307] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp307 mesh VDPWR VGND sg13g2_antennanp
+Xrx308 sense_n[308] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp308 mesh VDPWR VGND sg13g2_antennanp
+Xrx309 sense_n[309] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp309 mesh VDPWR VGND sg13g2_antennanp
+Xrx310 sense_n[310] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp310 mesh VDPWR VGND sg13g2_antennanp
+Xrx311 sense_n[311] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp311 mesh VDPWR VGND sg13g2_antennanp
+Xrx312 sense_n[312] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp312 mesh VDPWR VGND sg13g2_antennanp
+Xrx313 sense_n[313] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp313 mesh VDPWR VGND sg13g2_antennanp
+Xrx314 sense_n[314] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp314 mesh VDPWR VGND sg13g2_antennanp
+Xrx315 sense_n[315] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp315 mesh VDPWR VGND sg13g2_antennanp
+Xrx316 sense_n[316] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp316 mesh VDPWR VGND sg13g2_antennanp
+Xrx317 sense_n[317] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp317 mesh VDPWR VGND sg13g2_antennanp
+Xrx318 sense_n[318] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp318 mesh VDPWR VGND sg13g2_antennanp
+Xrx319 sense_n[319] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp319 mesh VDPWR VGND sg13g2_antennanp
+Xrx320 sense_n[320] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp320 mesh VDPWR VGND sg13g2_antennanp
+Xrx321 sense_n[321] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp321 mesh VDPWR VGND sg13g2_antennanp
+Xrx322 sense_n[322] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp322 mesh VDPWR VGND sg13g2_antennanp
+Xrx323 sense_n[323] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp323 mesh VDPWR VGND sg13g2_antennanp
+Xrx324 sense_n[324] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp324 mesh VDPWR VGND sg13g2_antennanp
+Xrx325 sense_n[325] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp325 mesh VDPWR VGND sg13g2_antennanp
+Xrx326 sense_n[326] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp326 mesh VDPWR VGND sg13g2_antennanp
+Xrx327 sense_n[327] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp327 mesh VDPWR VGND sg13g2_antennanp
+Xrx328 sense_n[328] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp328 mesh VDPWR VGND sg13g2_antennanp
+Xrx329 sense_n[329] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp329 mesh VDPWR VGND sg13g2_antennanp
+Xrx330 sense_n[330] mesh select_6_0 VDPWR VGND OMEGA_RX
+Xclamp330 mesh VDPWR VGND sg13g2_antennanp
+Xrx331 sense_n[331] mesh select_6_1 VDPWR VGND OMEGA_RX
+Xclamp331 mesh VDPWR VGND sg13g2_antennanp
+Xrx332 sense_n[332] mesh select_6_2 VDPWR VGND OMEGA_RX
+Xclamp332 mesh VDPWR VGND sg13g2_antennanp
+Xrx333 sense_n[333] mesh select_6_3 VDPWR VGND OMEGA_RX
+Xclamp333 mesh VDPWR VGND sg13g2_antennanp
+Xrx334 sense_n[334] mesh select_6_4 VDPWR VGND OMEGA_RX
+Xclamp334 mesh VDPWR VGND sg13g2_antennanp
+Xrx335 sense_n[335] mesh select_6_5 VDPWR VGND OMEGA_RX
+Xclamp335 mesh VDPWR VGND sg13g2_antennanp
+Xrx336 sense_n[336] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp336 mesh VDPWR VGND sg13g2_antennanp
+Xrx337 sense_n[337] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp337 mesh VDPWR VGND sg13g2_antennanp
+Xrx338 sense_n[338] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp338 mesh VDPWR VGND sg13g2_antennanp
+Xrx339 sense_n[339] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp339 mesh VDPWR VGND sg13g2_antennanp
+Xrx340 sense_n[340] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp340 mesh VDPWR VGND sg13g2_antennanp
+Xrx341 sense_n[341] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp341 mesh VDPWR VGND sg13g2_antennanp
+Xrx342 sense_n[342] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp342 mesh VDPWR VGND sg13g2_antennanp
+Xrx343 sense_n[343] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp343 mesh VDPWR VGND sg13g2_antennanp
+Xrx344 sense_n[344] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp344 mesh VDPWR VGND sg13g2_antennanp
+Xrx345 sense_n[345] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp345 mesh VDPWR VGND sg13g2_antennanp
+Xrx346 sense_n[346] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp346 mesh VDPWR VGND sg13g2_antennanp
+Xrx347 sense_n[347] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp347 mesh VDPWR VGND sg13g2_antennanp
+Xrx348 sense_n[348] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp348 mesh VDPWR VGND sg13g2_antennanp
+Xrx349 sense_n[349] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp349 mesh VDPWR VGND sg13g2_antennanp
+Xrx350 sense_n[350] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp350 mesh VDPWR VGND sg13g2_antennanp
+Xrx351 sense_n[351] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp351 mesh VDPWR VGND sg13g2_antennanp
+Xrx352 sense_n[352] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp352 mesh VDPWR VGND sg13g2_antennanp
+Xrx353 sense_n[353] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp353 mesh VDPWR VGND sg13g2_antennanp
+Xrx354 sense_n[354] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp354 mesh VDPWR VGND sg13g2_antennanp
+Xrx355 sense_n[355] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp355 mesh VDPWR VGND sg13g2_antennanp
+Xrx356 sense_n[356] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp356 mesh VDPWR VGND sg13g2_antennanp
+Xrx357 sense_n[357] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp357 mesh VDPWR VGND sg13g2_antennanp
+Xrx358 sense_n[358] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp358 mesh VDPWR VGND sg13g2_antennanp
+Xrx359 sense_n[359] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp359 mesh VDPWR VGND sg13g2_antennanp
+Xrx360 sense_n[360] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp360 mesh VDPWR VGND sg13g2_antennanp
+Xrx361 sense_n[361] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp361 mesh VDPWR VGND sg13g2_antennanp
+Xrx362 sense_n[362] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp362 mesh VDPWR VGND sg13g2_antennanp
+Xrx363 sense_n[363] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp363 mesh VDPWR VGND sg13g2_antennanp
+Xrx364 sense_n[364] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp364 mesh VDPWR VGND sg13g2_antennanp
+Xrx365 sense_n[365] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp365 mesh VDPWR VGND sg13g2_antennanp
+Xrx366 sense_n[366] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp366 mesh VDPWR VGND sg13g2_antennanp
+Xrx367 sense_n[367] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp367 mesh VDPWR VGND sg13g2_antennanp
+Xrx368 sense_n[368] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp368 mesh VDPWR VGND sg13g2_antennanp
+Xrx369 sense_n[369] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp369 mesh VDPWR VGND sg13g2_antennanp
+Xrx370 sense_n[370] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp370 mesh VDPWR VGND sg13g2_antennanp
+Xrx371 sense_n[371] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp371 mesh VDPWR VGND sg13g2_antennanp
+Xrx372 sense_n[372] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp372 mesh VDPWR VGND sg13g2_antennanp
+Xrx373 sense_n[373] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp373 mesh VDPWR VGND sg13g2_antennanp
+Xrx374 sense_n[374] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp374 mesh VDPWR VGND sg13g2_antennanp
+Xrx375 sense_n[375] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp375 mesh VDPWR VGND sg13g2_antennanp
+Xrx376 sense_n[376] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp376 mesh VDPWR VGND sg13g2_antennanp
+Xrx377 sense_n[377] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp377 mesh VDPWR VGND sg13g2_antennanp
+Xrx378 sense_n[378] mesh select_7_0 VDPWR VGND OMEGA_RX
+Xclamp378 mesh VDPWR VGND sg13g2_antennanp
+Xrx379 sense_n[379] mesh select_7_1 VDPWR VGND OMEGA_RX
+Xclamp379 mesh VDPWR VGND sg13g2_antennanp
+Xrx380 sense_n[380] mesh select_7_2 VDPWR VGND OMEGA_RX
+Xclamp380 mesh VDPWR VGND sg13g2_antennanp
+Xrx381 sense_n[381] mesh select_7_3 VDPWR VGND OMEGA_RX
+Xclamp381 mesh VDPWR VGND sg13g2_antennanp
+Xrx382 sense_n[382] mesh select_7_4 VDPWR VGND OMEGA_RX
+Xclamp382 mesh VDPWR VGND sg13g2_antennanp
+Xrx383 sense_n[383] mesh select_7_5 VDPWR VGND OMEGA_RX
+Xclamp383 mesh VDPWR VGND sg13g2_antennanp
+Xrx384 sense_n[384] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp384 mesh VDPWR VGND sg13g2_antennanp
+Xrx385 sense_n[385] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp385 mesh VDPWR VGND sg13g2_antennanp
+Xrx386 sense_n[386] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp386 mesh VDPWR VGND sg13g2_antennanp
+Xrx387 sense_n[387] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp387 mesh VDPWR VGND sg13g2_antennanp
+Xrx388 sense_n[388] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp388 mesh VDPWR VGND sg13g2_antennanp
+Xrx389 sense_n[389] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp389 mesh VDPWR VGND sg13g2_antennanp
+Xrx390 sense_n[390] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp390 mesh VDPWR VGND sg13g2_antennanp
+Xrx391 sense_n[391] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp391 mesh VDPWR VGND sg13g2_antennanp
+Xrx392 sense_n[392] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp392 mesh VDPWR VGND sg13g2_antennanp
+Xrx393 sense_n[393] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp393 mesh VDPWR VGND sg13g2_antennanp
+Xrx394 sense_n[394] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp394 mesh VDPWR VGND sg13g2_antennanp
+Xrx395 sense_n[395] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp395 mesh VDPWR VGND sg13g2_antennanp
+Xrx396 sense_n[396] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp396 mesh VDPWR VGND sg13g2_antennanp
+Xrx397 sense_n[397] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp397 mesh VDPWR VGND sg13g2_antennanp
+Xrx398 sense_n[398] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp398 mesh VDPWR VGND sg13g2_antennanp
+Xrx399 sense_n[399] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp399 mesh VDPWR VGND sg13g2_antennanp
+Xrx400 sense_n[400] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp400 mesh VDPWR VGND sg13g2_antennanp
+Xrx401 sense_n[401] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp401 mesh VDPWR VGND sg13g2_antennanp
+Xrx402 sense_n[402] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp402 mesh VDPWR VGND sg13g2_antennanp
+Xrx403 sense_n[403] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp403 mesh VDPWR VGND sg13g2_antennanp
+Xrx404 sense_n[404] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp404 mesh VDPWR VGND sg13g2_antennanp
+Xrx405 sense_n[405] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp405 mesh VDPWR VGND sg13g2_antennanp
+Xrx406 sense_n[406] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp406 mesh VDPWR VGND sg13g2_antennanp
+Xrx407 sense_n[407] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp407 mesh VDPWR VGND sg13g2_antennanp
+Xrx408 sense_n[408] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp408 mesh VDPWR VGND sg13g2_antennanp
+Xrx409 sense_n[409] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp409 mesh VDPWR VGND sg13g2_antennanp
+Xrx410 sense_n[410] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp410 mesh VDPWR VGND sg13g2_antennanp
+Xrx411 sense_n[411] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp411 mesh VDPWR VGND sg13g2_antennanp
+Xrx412 sense_n[412] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp412 mesh VDPWR VGND sg13g2_antennanp
+Xrx413 sense_n[413] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp413 mesh VDPWR VGND sg13g2_antennanp
+Xrx414 sense_n[414] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp414 mesh VDPWR VGND sg13g2_antennanp
+Xrx415 sense_n[415] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp415 mesh VDPWR VGND sg13g2_antennanp
+Xrx416 sense_n[416] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp416 mesh VDPWR VGND sg13g2_antennanp
+Xrx417 sense_n[417] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp417 mesh VDPWR VGND sg13g2_antennanp
+Xrx418 sense_n[418] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp418 mesh VDPWR VGND sg13g2_antennanp
+Xrx419 sense_n[419] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp419 mesh VDPWR VGND sg13g2_antennanp
+Xrx420 sense_n[420] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp420 mesh VDPWR VGND sg13g2_antennanp
+Xrx421 sense_n[421] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp421 mesh VDPWR VGND sg13g2_antennanp
+Xrx422 sense_n[422] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp422 mesh VDPWR VGND sg13g2_antennanp
+Xrx423 sense_n[423] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp423 mesh VDPWR VGND sg13g2_antennanp
+Xrx424 sense_n[424] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp424 mesh VDPWR VGND sg13g2_antennanp
+Xrx425 sense_n[425] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp425 mesh VDPWR VGND sg13g2_antennanp
+Xrx426 sense_n[426] mesh select_8_0 VDPWR VGND OMEGA_RX
+Xclamp426 mesh VDPWR VGND sg13g2_antennanp
+Xrx427 sense_n[427] mesh select_8_1 VDPWR VGND OMEGA_RX
+Xclamp427 mesh VDPWR VGND sg13g2_antennanp
+Xrx428 sense_n[428] mesh select_8_2 VDPWR VGND OMEGA_RX
+Xclamp428 mesh VDPWR VGND sg13g2_antennanp
+Xrx429 sense_n[429] mesh select_8_3 VDPWR VGND OMEGA_RX
+Xclamp429 mesh VDPWR VGND sg13g2_antennanp
+Xrx430 sense_n[430] mesh select_8_4 VDPWR VGND OMEGA_RX
+Xclamp430 mesh VDPWR VGND sg13g2_antennanp
+Xrx431 sense_n[431] mesh select_8_5 VDPWR VGND OMEGA_RX
+Xclamp431 mesh VDPWR VGND sg13g2_antennanp
+Xrx432 sense_n[432] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp432 mesh VDPWR VGND sg13g2_antennanp
+Xrx433 sense_n[433] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp433 mesh VDPWR VGND sg13g2_antennanp
+Xrx434 sense_n[434] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp434 mesh VDPWR VGND sg13g2_antennanp
+Xrx435 sense_n[435] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp435 mesh VDPWR VGND sg13g2_antennanp
+Xrx436 sense_n[436] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp436 mesh VDPWR VGND sg13g2_antennanp
+Xrx437 sense_n[437] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp437 mesh VDPWR VGND sg13g2_antennanp
+Xrx438 sense_n[438] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp438 mesh VDPWR VGND sg13g2_antennanp
+Xrx439 sense_n[439] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp439 mesh VDPWR VGND sg13g2_antennanp
+Xrx440 sense_n[440] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp440 mesh VDPWR VGND sg13g2_antennanp
+Xrx441 sense_n[441] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp441 mesh VDPWR VGND sg13g2_antennanp
+Xrx442 sense_n[442] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp442 mesh VDPWR VGND sg13g2_antennanp
+Xrx443 sense_n[443] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp443 mesh VDPWR VGND sg13g2_antennanp
+Xrx444 sense_n[444] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp444 mesh VDPWR VGND sg13g2_antennanp
+Xrx445 sense_n[445] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp445 mesh VDPWR VGND sg13g2_antennanp
+Xrx446 sense_n[446] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp446 mesh VDPWR VGND sg13g2_antennanp
+Xrx447 sense_n[447] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp447 mesh VDPWR VGND sg13g2_antennanp
+Xrx448 sense_n[448] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp448 mesh VDPWR VGND sg13g2_antennanp
+Xrx449 sense_n[449] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp449 mesh VDPWR VGND sg13g2_antennanp
+Xrx450 sense_n[450] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp450 mesh VDPWR VGND sg13g2_antennanp
+Xrx451 sense_n[451] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp451 mesh VDPWR VGND sg13g2_antennanp
+Xrx452 sense_n[452] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp452 mesh VDPWR VGND sg13g2_antennanp
+Xrx453 sense_n[453] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp453 mesh VDPWR VGND sg13g2_antennanp
+Xrx454 sense_n[454] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp454 mesh VDPWR VGND sg13g2_antennanp
+Xrx455 sense_n[455] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp455 mesh VDPWR VGND sg13g2_antennanp
+Xrx456 sense_n[456] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp456 mesh VDPWR VGND sg13g2_antennanp
+Xrx457 sense_n[457] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp457 mesh VDPWR VGND sg13g2_antennanp
+Xrx458 sense_n[458] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp458 mesh VDPWR VGND sg13g2_antennanp
+Xrx459 sense_n[459] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp459 mesh VDPWR VGND sg13g2_antennanp
+Xrx460 sense_n[460] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp460 mesh VDPWR VGND sg13g2_antennanp
+Xrx461 sense_n[461] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp461 mesh VDPWR VGND sg13g2_antennanp
+Xrx462 sense_n[462] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp462 mesh VDPWR VGND sg13g2_antennanp
+Xrx463 sense_n[463] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp463 mesh VDPWR VGND sg13g2_antennanp
+Xrx464 sense_n[464] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp464 mesh VDPWR VGND sg13g2_antennanp
+Xrx465 sense_n[465] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp465 mesh VDPWR VGND sg13g2_antennanp
+Xrx466 sense_n[466] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp466 mesh VDPWR VGND sg13g2_antennanp
+Xrx467 sense_n[467] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp467 mesh VDPWR VGND sg13g2_antennanp
+Xrx468 sense_n[468] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp468 mesh VDPWR VGND sg13g2_antennanp
+Xrx469 sense_n[469] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp469 mesh VDPWR VGND sg13g2_antennanp
+Xrx470 sense_n[470] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp470 mesh VDPWR VGND sg13g2_antennanp
+Xrx471 sense_n[471] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp471 mesh VDPWR VGND sg13g2_antennanp
+Xrx472 sense_n[472] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp472 mesh VDPWR VGND sg13g2_antennanp
+Xrx473 sense_n[473] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp473 mesh VDPWR VGND sg13g2_antennanp
+Xrx474 sense_n[474] mesh select_9_0 VDPWR VGND OMEGA_RX
+Xclamp474 mesh VDPWR VGND sg13g2_antennanp
+Xrx475 sense_n[475] mesh select_9_1 VDPWR VGND OMEGA_RX
+Xclamp475 mesh VDPWR VGND sg13g2_antennanp
+Xrx476 sense_n[476] mesh select_9_2 VDPWR VGND OMEGA_RX
+Xclamp476 mesh VDPWR VGND sg13g2_antennanp
+Xrx477 sense_n[477] mesh select_9_3 VDPWR VGND OMEGA_RX
+Xclamp477 mesh VDPWR VGND sg13g2_antennanp
+Xrx478 sense_n[478] mesh select_9_4 VDPWR VGND OMEGA_RX
+Xclamp478 mesh VDPWR VGND sg13g2_antennanp
+Xrx479 sense_n[479] mesh select_9_5 VDPWR VGND OMEGA_RX
+Xclamp479 mesh VDPWR VGND sg13g2_antennanp
+Xrx480 sense_n[480] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp480 mesh VDPWR VGND sg13g2_antennanp
+Xrx481 sense_n[481] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp481 mesh VDPWR VGND sg13g2_antennanp
+Xrx482 sense_n[482] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp482 mesh VDPWR VGND sg13g2_antennanp
+Xrx483 sense_n[483] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp483 mesh VDPWR VGND sg13g2_antennanp
+Xrx484 sense_n[484] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp484 mesh VDPWR VGND sg13g2_antennanp
+Xrx485 sense_n[485] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp485 mesh VDPWR VGND sg13g2_antennanp
+Xrx486 sense_n[486] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp486 mesh VDPWR VGND sg13g2_antennanp
+Xrx487 sense_n[487] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp487 mesh VDPWR VGND sg13g2_antennanp
+Xrx488 sense_n[488] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp488 mesh VDPWR VGND sg13g2_antennanp
+Xrx489 sense_n[489] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp489 mesh VDPWR VGND sg13g2_antennanp
+Xrx490 sense_n[490] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp490 mesh VDPWR VGND sg13g2_antennanp
+Xrx491 sense_n[491] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp491 mesh VDPWR VGND sg13g2_antennanp
+Xrx492 sense_n[492] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp492 mesh VDPWR VGND sg13g2_antennanp
+Xrx493 sense_n[493] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp493 mesh VDPWR VGND sg13g2_antennanp
+Xrx494 sense_n[494] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp494 mesh VDPWR VGND sg13g2_antennanp
+Xrx495 sense_n[495] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp495 mesh VDPWR VGND sg13g2_antennanp
+Xrx496 sense_n[496] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp496 mesh VDPWR VGND sg13g2_antennanp
+Xrx497 sense_n[497] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp497 mesh VDPWR VGND sg13g2_antennanp
+Xrx498 sense_n[498] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp498 mesh VDPWR VGND sg13g2_antennanp
+Xrx499 sense_n[499] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp499 mesh VDPWR VGND sg13g2_antennanp
+Xrx500 sense_n[500] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp500 mesh VDPWR VGND sg13g2_antennanp
+Xrx501 sense_n[501] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp501 mesh VDPWR VGND sg13g2_antennanp
+Xrx502 sense_n[502] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp502 mesh VDPWR VGND sg13g2_antennanp
+Xrx503 sense_n[503] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp503 mesh VDPWR VGND sg13g2_antennanp
+Xrx504 sense_n[504] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp504 mesh VDPWR VGND sg13g2_antennanp
+Xrx505 sense_n[505] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp505 mesh VDPWR VGND sg13g2_antennanp
+Xrx506 sense_n[506] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp506 mesh VDPWR VGND sg13g2_antennanp
+Xrx507 sense_n[507] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp507 mesh VDPWR VGND sg13g2_antennanp
+Xrx508 sense_n[508] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp508 mesh VDPWR VGND sg13g2_antennanp
+Xrx509 sense_n[509] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp509 mesh VDPWR VGND sg13g2_antennanp
+Xrx510 sense_n[510] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp510 mesh VDPWR VGND sg13g2_antennanp
+Xrx511 sense_n[511] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp511 mesh VDPWR VGND sg13g2_antennanp
+Xrx512 sense_n[512] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp512 mesh VDPWR VGND sg13g2_antennanp
+Xrx513 sense_n[513] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp513 mesh VDPWR VGND sg13g2_antennanp
+Xrx514 sense_n[514] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp514 mesh VDPWR VGND sg13g2_antennanp
+Xrx515 sense_n[515] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp515 mesh VDPWR VGND sg13g2_antennanp
+Xrx516 sense_n[516] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp516 mesh VDPWR VGND sg13g2_antennanp
+Xrx517 sense_n[517] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp517 mesh VDPWR VGND sg13g2_antennanp
+Xrx518 sense_n[518] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp518 mesh VDPWR VGND sg13g2_antennanp
+Xrx519 sense_n[519] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp519 mesh VDPWR VGND sg13g2_antennanp
+Xrx520 sense_n[520] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp520 mesh VDPWR VGND sg13g2_antennanp
+Xrx521 sense_n[521] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp521 mesh VDPWR VGND sg13g2_antennanp
+Xrx522 sense_n[522] mesh select_10_0 VDPWR VGND OMEGA_RX
+Xclamp522 mesh VDPWR VGND sg13g2_antennanp
+Xrx523 sense_n[523] mesh select_10_1 VDPWR VGND OMEGA_RX
+Xclamp523 mesh VDPWR VGND sg13g2_antennanp
+Xrx524 sense_n[524] mesh select_10_2 VDPWR VGND OMEGA_RX
+Xclamp524 mesh VDPWR VGND sg13g2_antennanp
+Xrx525 sense_n[525] mesh select_10_3 VDPWR VGND OMEGA_RX
+Xclamp525 mesh VDPWR VGND sg13g2_antennanp
+Xrx526 sense_n[526] mesh select_10_4 VDPWR VGND OMEGA_RX
+Xclamp526 mesh VDPWR VGND sg13g2_antennanp
+Xrx527 sense_n[527] mesh select_10_5 VDPWR VGND OMEGA_RX
+Xclamp527 mesh VDPWR VGND sg13g2_antennanp
+Xrx528 sense_n[528] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp528 mesh VDPWR VGND sg13g2_antennanp
+Xrx529 sense_n[529] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp529 mesh VDPWR VGND sg13g2_antennanp
+Xrx530 sense_n[530] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp530 mesh VDPWR VGND sg13g2_antennanp
+Xrx531 sense_n[531] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp531 mesh VDPWR VGND sg13g2_antennanp
+Xrx532 sense_n[532] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp532 mesh VDPWR VGND sg13g2_antennanp
+Xrx533 sense_n[533] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp533 mesh VDPWR VGND sg13g2_antennanp
+Xrx534 sense_n[534] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp534 mesh VDPWR VGND sg13g2_antennanp
+Xrx535 sense_n[535] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp535 mesh VDPWR VGND sg13g2_antennanp
+Xrx536 sense_n[536] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp536 mesh VDPWR VGND sg13g2_antennanp
+Xrx537 sense_n[537] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp537 mesh VDPWR VGND sg13g2_antennanp
+Xrx538 sense_n[538] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp538 mesh VDPWR VGND sg13g2_antennanp
+Xrx539 sense_n[539] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp539 mesh VDPWR VGND sg13g2_antennanp
+Xrx540 sense_n[540] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp540 mesh VDPWR VGND sg13g2_antennanp
+Xrx541 sense_n[541] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp541 mesh VDPWR VGND sg13g2_antennanp
+Xrx542 sense_n[542] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp542 mesh VDPWR VGND sg13g2_antennanp
+Xrx543 sense_n[543] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp543 mesh VDPWR VGND sg13g2_antennanp
+Xrx544 sense_n[544] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp544 mesh VDPWR VGND sg13g2_antennanp
+Xrx545 sense_n[545] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp545 mesh VDPWR VGND sg13g2_antennanp
+Xrx546 sense_n[546] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp546 mesh VDPWR VGND sg13g2_antennanp
+Xrx547 sense_n[547] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp547 mesh VDPWR VGND sg13g2_antennanp
+Xrx548 sense_n[548] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp548 mesh VDPWR VGND sg13g2_antennanp
+Xrx549 sense_n[549] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp549 mesh VDPWR VGND sg13g2_antennanp
+Xrx550 sense_n[550] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp550 mesh VDPWR VGND sg13g2_antennanp
+Xrx551 sense_n[551] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp551 mesh VDPWR VGND sg13g2_antennanp
+Xrx552 sense_n[552] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp552 mesh VDPWR VGND sg13g2_antennanp
+Xrx553 sense_n[553] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp553 mesh VDPWR VGND sg13g2_antennanp
+Xrx554 sense_n[554] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp554 mesh VDPWR VGND sg13g2_antennanp
+Xrx555 sense_n[555] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp555 mesh VDPWR VGND sg13g2_antennanp
+Xrx556 sense_n[556] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp556 mesh VDPWR VGND sg13g2_antennanp
+Xrx557 sense_n[557] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp557 mesh VDPWR VGND sg13g2_antennanp
+Xrx558 sense_n[558] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp558 mesh VDPWR VGND sg13g2_antennanp
+Xrx559 sense_n[559] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp559 mesh VDPWR VGND sg13g2_antennanp
+Xrx560 sense_n[560] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp560 mesh VDPWR VGND sg13g2_antennanp
+Xrx561 sense_n[561] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp561 mesh VDPWR VGND sg13g2_antennanp
+Xrx562 sense_n[562] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp562 mesh VDPWR VGND sg13g2_antennanp
+Xrx563 sense_n[563] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp563 mesh VDPWR VGND sg13g2_antennanp
+Xrx564 sense_n[564] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp564 mesh VDPWR VGND sg13g2_antennanp
+Xrx565 sense_n[565] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp565 mesh VDPWR VGND sg13g2_antennanp
+Xrx566 sense_n[566] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp566 mesh VDPWR VGND sg13g2_antennanp
+Xrx567 sense_n[567] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp567 mesh VDPWR VGND sg13g2_antennanp
+Xrx568 sense_n[568] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp568 mesh VDPWR VGND sg13g2_antennanp
+Xrx569 sense_n[569] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp569 mesh VDPWR VGND sg13g2_antennanp
+Xrx570 sense_n[570] mesh select_11_0 VDPWR VGND OMEGA_RX
+Xclamp570 mesh VDPWR VGND sg13g2_antennanp
+Xrx571 sense_n[571] mesh select_11_1 VDPWR VGND OMEGA_RX
+Xclamp571 mesh VDPWR VGND sg13g2_antennanp
+Xrx572 sense_n[572] mesh select_11_2 VDPWR VGND OMEGA_RX
+Xclamp572 mesh VDPWR VGND sg13g2_antennanp
+Xrx573 sense_n[573] mesh select_11_3 VDPWR VGND OMEGA_RX
+Xclamp573 mesh VDPWR VGND sg13g2_antennanp
+Xrx574 sense_n[574] mesh select_11_4 VDPWR VGND OMEGA_RX
+Xclamp574 mesh VDPWR VGND sg13g2_antennanp
+Xrx575 sense_n[575] mesh select_11_5 VDPWR VGND OMEGA_RX
+Xclamp575 mesh VDPWR VGND sg13g2_antennanp
+Xrx576 sense_n[576] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp576 mesh VDPWR VGND sg13g2_antennanp
+Xrx577 sense_n[577] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp577 mesh VDPWR VGND sg13g2_antennanp
+Xrx578 sense_n[578] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp578 mesh VDPWR VGND sg13g2_antennanp
+Xrx579 sense_n[579] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp579 mesh VDPWR VGND sg13g2_antennanp
+Xrx580 sense_n[580] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp580 mesh VDPWR VGND sg13g2_antennanp
+Xrx581 sense_n[581] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp581 mesh VDPWR VGND sg13g2_antennanp
+Xrx582 sense_n[582] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp582 mesh VDPWR VGND sg13g2_antennanp
+Xrx583 sense_n[583] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp583 mesh VDPWR VGND sg13g2_antennanp
+Xrx584 sense_n[584] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp584 mesh VDPWR VGND sg13g2_antennanp
+Xrx585 sense_n[585] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp585 mesh VDPWR VGND sg13g2_antennanp
+Xrx586 sense_n[586] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp586 mesh VDPWR VGND sg13g2_antennanp
+Xrx587 sense_n[587] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp587 mesh VDPWR VGND sg13g2_antennanp
+Xrx588 sense_n[588] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp588 mesh VDPWR VGND sg13g2_antennanp
+Xrx589 sense_n[589] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp589 mesh VDPWR VGND sg13g2_antennanp
+Xrx590 sense_n[590] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp590 mesh VDPWR VGND sg13g2_antennanp
+Xrx591 sense_n[591] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp591 mesh VDPWR VGND sg13g2_antennanp
+Xrx592 sense_n[592] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp592 mesh VDPWR VGND sg13g2_antennanp
+Xrx593 sense_n[593] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp593 mesh VDPWR VGND sg13g2_antennanp
+Xrx594 sense_n[594] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp594 mesh VDPWR VGND sg13g2_antennanp
+Xrx595 sense_n[595] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp595 mesh VDPWR VGND sg13g2_antennanp
+Xrx596 sense_n[596] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp596 mesh VDPWR VGND sg13g2_antennanp
+Xrx597 sense_n[597] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp597 mesh VDPWR VGND sg13g2_antennanp
+Xrx598 sense_n[598] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp598 mesh VDPWR VGND sg13g2_antennanp
+Xrx599 sense_n[599] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp599 mesh VDPWR VGND sg13g2_antennanp
+Xrx600 sense_n[600] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp600 mesh VDPWR VGND sg13g2_antennanp
+Xrx601 sense_n[601] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp601 mesh VDPWR VGND sg13g2_antennanp
+Xrx602 sense_n[602] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp602 mesh VDPWR VGND sg13g2_antennanp
+Xrx603 sense_n[603] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp603 mesh VDPWR VGND sg13g2_antennanp
+Xrx604 sense_n[604] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp604 mesh VDPWR VGND sg13g2_antennanp
+Xrx605 sense_n[605] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp605 mesh VDPWR VGND sg13g2_antennanp
+Xrx606 sense_n[606] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp606 mesh VDPWR VGND sg13g2_antennanp
+Xrx607 sense_n[607] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp607 mesh VDPWR VGND sg13g2_antennanp
+Xrx608 sense_n[608] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp608 mesh VDPWR VGND sg13g2_antennanp
+Xrx609 sense_n[609] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp609 mesh VDPWR VGND sg13g2_antennanp
+Xrx610 sense_n[610] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp610 mesh VDPWR VGND sg13g2_antennanp
+Xrx611 sense_n[611] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp611 mesh VDPWR VGND sg13g2_antennanp
+Xrx612 sense_n[612] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp612 mesh VDPWR VGND sg13g2_antennanp
+Xrx613 sense_n[613] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp613 mesh VDPWR VGND sg13g2_antennanp
+Xrx614 sense_n[614] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp614 mesh VDPWR VGND sg13g2_antennanp
+Xrx615 sense_n[615] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp615 mesh VDPWR VGND sg13g2_antennanp
+Xrx616 sense_n[616] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp616 mesh VDPWR VGND sg13g2_antennanp
+Xrx617 sense_n[617] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp617 mesh VDPWR VGND sg13g2_antennanp
+Xrx618 sense_n[618] mesh select_12_0 VDPWR VGND OMEGA_RX
+Xclamp618 mesh VDPWR VGND sg13g2_antennanp
+Xrx619 sense_n[619] mesh select_12_1 VDPWR VGND OMEGA_RX
+Xclamp619 mesh VDPWR VGND sg13g2_antennanp
+Xrx620 sense_n[620] mesh select_12_2 VDPWR VGND OMEGA_RX
+Xclamp620 mesh VDPWR VGND sg13g2_antennanp
+Xrx621 sense_n[621] mesh select_12_3 VDPWR VGND OMEGA_RX
+Xclamp621 mesh VDPWR VGND sg13g2_antennanp
+Xrx622 sense_n[622] mesh select_12_4 VDPWR VGND OMEGA_RX
+Xclamp622 mesh VDPWR VGND sg13g2_antennanp
+Xrx623 sense_n[623] mesh select_12_5 VDPWR VGND OMEGA_RX
+Xclamp623 mesh VDPWR VGND sg13g2_antennanp
+Xrx624 sense_n[624] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp624 mesh VDPWR VGND sg13g2_antennanp
+Xrx625 sense_n[625] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp625 mesh VDPWR VGND sg13g2_antennanp
+Xrx626 sense_n[626] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp626 mesh VDPWR VGND sg13g2_antennanp
+Xrx627 sense_n[627] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp627 mesh VDPWR VGND sg13g2_antennanp
+Xrx628 sense_n[628] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp628 mesh VDPWR VGND sg13g2_antennanp
+Xrx629 sense_n[629] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp629 mesh VDPWR VGND sg13g2_antennanp
+Xrx630 sense_n[630] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp630 mesh VDPWR VGND sg13g2_antennanp
+Xrx631 sense_n[631] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp631 mesh VDPWR VGND sg13g2_antennanp
+Xrx632 sense_n[632] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp632 mesh VDPWR VGND sg13g2_antennanp
+Xrx633 sense_n[633] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp633 mesh VDPWR VGND sg13g2_antennanp
+Xrx634 sense_n[634] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp634 mesh VDPWR VGND sg13g2_antennanp
+Xrx635 sense_n[635] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp635 mesh VDPWR VGND sg13g2_antennanp
+Xrx636 sense_n[636] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp636 mesh VDPWR VGND sg13g2_antennanp
+Xrx637 sense_n[637] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp637 mesh VDPWR VGND sg13g2_antennanp
+Xrx638 sense_n[638] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp638 mesh VDPWR VGND sg13g2_antennanp
+Xrx639 sense_n[639] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp639 mesh VDPWR VGND sg13g2_antennanp
+Xrx640 sense_n[640] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp640 mesh VDPWR VGND sg13g2_antennanp
+Xrx641 sense_n[641] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp641 mesh VDPWR VGND sg13g2_antennanp
+Xrx642 sense_n[642] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp642 mesh VDPWR VGND sg13g2_antennanp
+Xrx643 sense_n[643] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp643 mesh VDPWR VGND sg13g2_antennanp
+Xrx644 sense_n[644] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp644 mesh VDPWR VGND sg13g2_antennanp
+Xrx645 sense_n[645] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp645 mesh VDPWR VGND sg13g2_antennanp
+Xrx646 sense_n[646] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp646 mesh VDPWR VGND sg13g2_antennanp
+Xrx647 sense_n[647] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp647 mesh VDPWR VGND sg13g2_antennanp
+Xrx648 sense_n[648] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp648 mesh VDPWR VGND sg13g2_antennanp
+Xrx649 sense_n[649] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp649 mesh VDPWR VGND sg13g2_antennanp
+Xrx650 sense_n[650] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp650 mesh VDPWR VGND sg13g2_antennanp
+Xrx651 sense_n[651] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp651 mesh VDPWR VGND sg13g2_antennanp
+Xrx652 sense_n[652] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp652 mesh VDPWR VGND sg13g2_antennanp
+Xrx653 sense_n[653] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp653 mesh VDPWR VGND sg13g2_antennanp
+Xrx654 sense_n[654] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp654 mesh VDPWR VGND sg13g2_antennanp
+Xrx655 sense_n[655] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp655 mesh VDPWR VGND sg13g2_antennanp
+Xrx656 sense_n[656] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp656 mesh VDPWR VGND sg13g2_antennanp
+Xrx657 sense_n[657] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp657 mesh VDPWR VGND sg13g2_antennanp
+Xrx658 sense_n[658] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp658 mesh VDPWR VGND sg13g2_antennanp
+Xrx659 sense_n[659] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp659 mesh VDPWR VGND sg13g2_antennanp
+Xrx660 sense_n[660] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp660 mesh VDPWR VGND sg13g2_antennanp
+Xrx661 sense_n[661] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp661 mesh VDPWR VGND sg13g2_antennanp
+Xrx662 sense_n[662] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp662 mesh VDPWR VGND sg13g2_antennanp
+Xrx663 sense_n[663] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp663 mesh VDPWR VGND sg13g2_antennanp
+Xrx664 sense_n[664] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp664 mesh VDPWR VGND sg13g2_antennanp
+Xrx665 sense_n[665] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp665 mesh VDPWR VGND sg13g2_antennanp
+Xrx666 sense_n[666] mesh select_13_0 VDPWR VGND OMEGA_RX
+Xclamp666 mesh VDPWR VGND sg13g2_antennanp
+Xrx667 sense_n[667] mesh select_13_1 VDPWR VGND OMEGA_RX
+Xclamp667 mesh VDPWR VGND sg13g2_antennanp
+Xrx668 sense_n[668] mesh select_13_2 VDPWR VGND OMEGA_RX
+Xclamp668 mesh VDPWR VGND sg13g2_antennanp
+Xrx669 sense_n[669] mesh select_13_3 VDPWR VGND OMEGA_RX
+Xclamp669 mesh VDPWR VGND sg13g2_antennanp
+Xrx670 sense_n[670] mesh select_13_4 VDPWR VGND OMEGA_RX
+Xclamp670 mesh VDPWR VGND sg13g2_antennanp
+Xrx671 sense_n[671] mesh select_13_5 VDPWR VGND OMEGA_RX
+Xclamp671 mesh VDPWR VGND sg13g2_antennanp
+Xrx672 sense_n[672] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp672 mesh VDPWR VGND sg13g2_antennanp
+Xrx673 sense_n[673] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp673 mesh VDPWR VGND sg13g2_antennanp
+Xrx674 sense_n[674] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp674 mesh VDPWR VGND sg13g2_antennanp
+Xrx675 sense_n[675] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp675 mesh VDPWR VGND sg13g2_antennanp
+Xrx676 sense_n[676] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp676 mesh VDPWR VGND sg13g2_antennanp
+Xrx677 sense_n[677] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp677 mesh VDPWR VGND sg13g2_antennanp
+Xrx678 sense_n[678] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp678 mesh VDPWR VGND sg13g2_antennanp
+Xrx679 sense_n[679] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp679 mesh VDPWR VGND sg13g2_antennanp
+Xrx680 sense_n[680] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp680 mesh VDPWR VGND sg13g2_antennanp
+Xrx681 sense_n[681] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp681 mesh VDPWR VGND sg13g2_antennanp
+Xrx682 sense_n[682] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp682 mesh VDPWR VGND sg13g2_antennanp
+Xrx683 sense_n[683] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp683 mesh VDPWR VGND sg13g2_antennanp
+Xrx684 sense_n[684] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp684 mesh VDPWR VGND sg13g2_antennanp
+Xrx685 sense_n[685] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp685 mesh VDPWR VGND sg13g2_antennanp
+Xrx686 sense_n[686] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp686 mesh VDPWR VGND sg13g2_antennanp
+Xrx687 sense_n[687] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp687 mesh VDPWR VGND sg13g2_antennanp
+Xrx688 sense_n[688] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp688 mesh VDPWR VGND sg13g2_antennanp
+Xrx689 sense_n[689] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp689 mesh VDPWR VGND sg13g2_antennanp
+Xrx690 sense_n[690] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp690 mesh VDPWR VGND sg13g2_antennanp
+Xrx691 sense_n[691] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp691 mesh VDPWR VGND sg13g2_antennanp
+Xrx692 sense_n[692] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp692 mesh VDPWR VGND sg13g2_antennanp
+Xrx693 sense_n[693] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp693 mesh VDPWR VGND sg13g2_antennanp
+Xrx694 sense_n[694] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp694 mesh VDPWR VGND sg13g2_antennanp
+Xrx695 sense_n[695] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp695 mesh VDPWR VGND sg13g2_antennanp
+Xrx696 sense_n[696] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp696 mesh VDPWR VGND sg13g2_antennanp
+Xrx697 sense_n[697] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp697 mesh VDPWR VGND sg13g2_antennanp
+Xrx698 sense_n[698] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp698 mesh VDPWR VGND sg13g2_antennanp
+Xrx699 sense_n[699] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp699 mesh VDPWR VGND sg13g2_antennanp
+Xrx700 sense_n[700] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp700 mesh VDPWR VGND sg13g2_antennanp
+Xrx701 sense_n[701] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp701 mesh VDPWR VGND sg13g2_antennanp
+Xrx702 sense_n[702] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp702 mesh VDPWR VGND sg13g2_antennanp
+Xrx703 sense_n[703] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp703 mesh VDPWR VGND sg13g2_antennanp
+Xrx704 sense_n[704] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp704 mesh VDPWR VGND sg13g2_antennanp
+Xrx705 sense_n[705] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp705 mesh VDPWR VGND sg13g2_antennanp
+Xrx706 sense_n[706] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp706 mesh VDPWR VGND sg13g2_antennanp
+Xrx707 sense_n[707] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp707 mesh VDPWR VGND sg13g2_antennanp
+Xrx708 sense_n[708] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp708 mesh VDPWR VGND sg13g2_antennanp
+Xrx709 sense_n[709] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp709 mesh VDPWR VGND sg13g2_antennanp
+Xrx710 sense_n[710] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp710 mesh VDPWR VGND sg13g2_antennanp
+Xrx711 sense_n[711] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp711 mesh VDPWR VGND sg13g2_antennanp
+Xrx712 sense_n[712] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp712 mesh VDPWR VGND sg13g2_antennanp
+Xrx713 sense_n[713] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp713 mesh VDPWR VGND sg13g2_antennanp
+Xrx714 sense_n[714] mesh select_14_0 VDPWR VGND OMEGA_RX
+Xclamp714 mesh VDPWR VGND sg13g2_antennanp
+Xrx715 sense_n[715] mesh select_14_1 VDPWR VGND OMEGA_RX
+Xclamp715 mesh VDPWR VGND sg13g2_antennanp
+Xrx716 sense_n[716] mesh select_14_2 VDPWR VGND OMEGA_RX
+Xclamp716 mesh VDPWR VGND sg13g2_antennanp
+Xrx717 sense_n[717] mesh select_14_3 VDPWR VGND OMEGA_RX
+Xclamp717 mesh VDPWR VGND sg13g2_antennanp
+Xrx718 sense_n[718] mesh select_14_4 VDPWR VGND OMEGA_RX
+Xclamp718 mesh VDPWR VGND sg13g2_antennanp
+Xrx719 sense_n[719] mesh select_14_5 VDPWR VGND OMEGA_RX
+Xclamp719 mesh VDPWR VGND sg13g2_antennanp
+Xrx720 sense_n[720] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp720 mesh VDPWR VGND sg13g2_antennanp
+Xrx721 sense_n[721] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp721 mesh VDPWR VGND sg13g2_antennanp
+Xrx722 sense_n[722] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp722 mesh VDPWR VGND sg13g2_antennanp
+Xrx723 sense_n[723] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp723 mesh VDPWR VGND sg13g2_antennanp
+Xrx724 sense_n[724] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp724 mesh VDPWR VGND sg13g2_antennanp
+Xrx725 sense_n[725] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp725 mesh VDPWR VGND sg13g2_antennanp
+Xrx726 sense_n[726] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp726 mesh VDPWR VGND sg13g2_antennanp
+Xrx727 sense_n[727] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp727 mesh VDPWR VGND sg13g2_antennanp
+Xrx728 sense_n[728] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp728 mesh VDPWR VGND sg13g2_antennanp
+Xrx729 sense_n[729] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp729 mesh VDPWR VGND sg13g2_antennanp
+Xrx730 sense_n[730] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp730 mesh VDPWR VGND sg13g2_antennanp
+Xrx731 sense_n[731] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp731 mesh VDPWR VGND sg13g2_antennanp
+Xrx732 sense_n[732] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp732 mesh VDPWR VGND sg13g2_antennanp
+Xrx733 sense_n[733] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp733 mesh VDPWR VGND sg13g2_antennanp
+Xrx734 sense_n[734] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp734 mesh VDPWR VGND sg13g2_antennanp
+Xrx735 sense_n[735] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp735 mesh VDPWR VGND sg13g2_antennanp
+Xrx736 sense_n[736] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp736 mesh VDPWR VGND sg13g2_antennanp
+Xrx737 sense_n[737] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp737 mesh VDPWR VGND sg13g2_antennanp
+Xrx738 sense_n[738] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp738 mesh VDPWR VGND sg13g2_antennanp
+Xrx739 sense_n[739] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp739 mesh VDPWR VGND sg13g2_antennanp
+Xrx740 sense_n[740] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp740 mesh VDPWR VGND sg13g2_antennanp
+Xrx741 sense_n[741] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp741 mesh VDPWR VGND sg13g2_antennanp
+Xrx742 sense_n[742] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp742 mesh VDPWR VGND sg13g2_antennanp
+Xrx743 sense_n[743] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp743 mesh VDPWR VGND sg13g2_antennanp
+Xrx744 sense_n[744] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp744 mesh VDPWR VGND sg13g2_antennanp
+Xrx745 sense_n[745] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp745 mesh VDPWR VGND sg13g2_antennanp
+Xrx746 sense_n[746] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp746 mesh VDPWR VGND sg13g2_antennanp
+Xrx747 sense_n[747] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp747 mesh VDPWR VGND sg13g2_antennanp
+Xrx748 sense_n[748] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp748 mesh VDPWR VGND sg13g2_antennanp
+Xrx749 sense_n[749] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp749 mesh VDPWR VGND sg13g2_antennanp
+Xrx750 sense_n[750] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp750 mesh VDPWR VGND sg13g2_antennanp
+Xrx751 sense_n[751] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp751 mesh VDPWR VGND sg13g2_antennanp
+Xrx752 sense_n[752] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp752 mesh VDPWR VGND sg13g2_antennanp
+Xrx753 sense_n[753] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp753 mesh VDPWR VGND sg13g2_antennanp
+Xrx754 sense_n[754] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp754 mesh VDPWR VGND sg13g2_antennanp
+Xrx755 sense_n[755] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp755 mesh VDPWR VGND sg13g2_antennanp
+Xrx756 sense_n[756] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp756 mesh VDPWR VGND sg13g2_antennanp
+Xrx757 sense_n[757] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp757 mesh VDPWR VGND sg13g2_antennanp
+Xrx758 sense_n[758] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp758 mesh VDPWR VGND sg13g2_antennanp
+Xrx759 sense_n[759] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp759 mesh VDPWR VGND sg13g2_antennanp
+Xrx760 sense_n[760] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp760 mesh VDPWR VGND sg13g2_antennanp
+Xrx761 sense_n[761] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp761 mesh VDPWR VGND sg13g2_antennanp
+Xrx762 sense_n[762] mesh select_15_0 VDPWR VGND OMEGA_RX
+Xclamp762 mesh VDPWR VGND sg13g2_antennanp
+Xrx763 sense_n[763] mesh select_15_1 VDPWR VGND OMEGA_RX
+Xclamp763 mesh VDPWR VGND sg13g2_antennanp
+Xrx764 sense_n[764] mesh select_15_2 VDPWR VGND OMEGA_RX
+Xclamp764 mesh VDPWR VGND sg13g2_antennanp
+Xrx765 sense_n[765] mesh select_15_3 VDPWR VGND OMEGA_RX
+Xclamp765 mesh VDPWR VGND sg13g2_antennanp
+Xrx766 sense_n[766] mesh select_15_4 VDPWR VGND OMEGA_RX
+Xclamp766 mesh VDPWR VGND sg13g2_antennanp
+Xrx767 sense_n[767] mesh select_15_5 VDPWR VGND OMEGA_RX
+Xclamp767 mesh VDPWR VGND sg13g2_antennanp
+Xrx768 sense_n[768] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp768 mesh VDPWR VGND sg13g2_antennanp
+Xrx769 sense_n[769] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp769 mesh VDPWR VGND sg13g2_antennanp
+Xrx770 sense_n[770] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp770 mesh VDPWR VGND sg13g2_antennanp
+Xrx771 sense_n[771] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp771 mesh VDPWR VGND sg13g2_antennanp
+Xrx772 sense_n[772] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp772 mesh VDPWR VGND sg13g2_antennanp
+Xrx773 sense_n[773] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp773 mesh VDPWR VGND sg13g2_antennanp
+Xrx774 sense_n[774] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp774 mesh VDPWR VGND sg13g2_antennanp
+Xrx775 sense_n[775] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp775 mesh VDPWR VGND sg13g2_antennanp
+Xrx776 sense_n[776] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp776 mesh VDPWR VGND sg13g2_antennanp
+Xrx777 sense_n[777] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp777 mesh VDPWR VGND sg13g2_antennanp
+Xrx778 sense_n[778] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp778 mesh VDPWR VGND sg13g2_antennanp
+Xrx779 sense_n[779] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp779 mesh VDPWR VGND sg13g2_antennanp
+Xrx780 sense_n[780] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp780 mesh VDPWR VGND sg13g2_antennanp
+Xrx781 sense_n[781] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp781 mesh VDPWR VGND sg13g2_antennanp
+Xrx782 sense_n[782] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp782 mesh VDPWR VGND sg13g2_antennanp
+Xrx783 sense_n[783] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp783 mesh VDPWR VGND sg13g2_antennanp
+Xrx784 sense_n[784] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp784 mesh VDPWR VGND sg13g2_antennanp
+Xrx785 sense_n[785] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp785 mesh VDPWR VGND sg13g2_antennanp
+Xrx786 sense_n[786] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp786 mesh VDPWR VGND sg13g2_antennanp
+Xrx787 sense_n[787] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp787 mesh VDPWR VGND sg13g2_antennanp
+Xrx788 sense_n[788] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp788 mesh VDPWR VGND sg13g2_antennanp
+Xrx789 sense_n[789] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp789 mesh VDPWR VGND sg13g2_antennanp
+Xrx790 sense_n[790] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp790 mesh VDPWR VGND sg13g2_antennanp
+Xrx791 sense_n[791] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp791 mesh VDPWR VGND sg13g2_antennanp
+Xrx792 sense_n[792] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp792 mesh VDPWR VGND sg13g2_antennanp
+Xrx793 sense_n[793] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp793 mesh VDPWR VGND sg13g2_antennanp
+Xrx794 sense_n[794] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp794 mesh VDPWR VGND sg13g2_antennanp
+Xrx795 sense_n[795] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp795 mesh VDPWR VGND sg13g2_antennanp
+Xrx796 sense_n[796] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp796 mesh VDPWR VGND sg13g2_antennanp
+Xrx797 sense_n[797] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp797 mesh VDPWR VGND sg13g2_antennanp
+Xrx798 sense_n[798] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp798 mesh VDPWR VGND sg13g2_antennanp
+Xrx799 sense_n[799] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp799 mesh VDPWR VGND sg13g2_antennanp
+Xrx800 sense_n[800] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp800 mesh VDPWR VGND sg13g2_antennanp
+Xrx801 sense_n[801] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp801 mesh VDPWR VGND sg13g2_antennanp
+Xrx802 sense_n[802] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp802 mesh VDPWR VGND sg13g2_antennanp
+Xrx803 sense_n[803] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp803 mesh VDPWR VGND sg13g2_antennanp
+Xrx804 sense_n[804] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp804 mesh VDPWR VGND sg13g2_antennanp
+Xrx805 sense_n[805] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp805 mesh VDPWR VGND sg13g2_antennanp
+Xrx806 sense_n[806] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp806 mesh VDPWR VGND sg13g2_antennanp
+Xrx807 sense_n[807] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp807 mesh VDPWR VGND sg13g2_antennanp
+Xrx808 sense_n[808] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp808 mesh VDPWR VGND sg13g2_antennanp
+Xrx809 sense_n[809] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp809 mesh VDPWR VGND sg13g2_antennanp
+Xrx810 sense_n[810] mesh select_16_0 VDPWR VGND OMEGA_RX
+Xclamp810 mesh VDPWR VGND sg13g2_antennanp
+Xrx811 sense_n[811] mesh select_16_1 VDPWR VGND OMEGA_RX
+Xclamp811 mesh VDPWR VGND sg13g2_antennanp
+Xrx812 sense_n[812] mesh select_16_2 VDPWR VGND OMEGA_RX
+Xclamp812 mesh VDPWR VGND sg13g2_antennanp
+Xrx813 sense_n[813] mesh select_16_3 VDPWR VGND OMEGA_RX
+Xclamp813 mesh VDPWR VGND sg13g2_antennanp
+Xrx814 sense_n[814] mesh select_16_4 VDPWR VGND OMEGA_RX
+Xclamp814 mesh VDPWR VGND sg13g2_antennanp
+Xrx815 sense_n[815] mesh select_16_5 VDPWR VGND OMEGA_RX
+Xclamp815 mesh VDPWR VGND sg13g2_antennanp
+Xrx816 sense_n[816] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp816 mesh VDPWR VGND sg13g2_antennanp
+Xrx817 sense_n[817] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp817 mesh VDPWR VGND sg13g2_antennanp
+Xrx818 sense_n[818] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp818 mesh VDPWR VGND sg13g2_antennanp
+Xrx819 sense_n[819] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp819 mesh VDPWR VGND sg13g2_antennanp
+Xrx820 sense_n[820] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp820 mesh VDPWR VGND sg13g2_antennanp
+Xrx821 sense_n[821] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp821 mesh VDPWR VGND sg13g2_antennanp
+Xrx822 sense_n[822] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp822 mesh VDPWR VGND sg13g2_antennanp
+Xrx823 sense_n[823] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp823 mesh VDPWR VGND sg13g2_antennanp
+Xrx824 sense_n[824] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp824 mesh VDPWR VGND sg13g2_antennanp
+Xrx825 sense_n[825] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp825 mesh VDPWR VGND sg13g2_antennanp
+Xrx826 sense_n[826] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp826 mesh VDPWR VGND sg13g2_antennanp
+Xrx827 sense_n[827] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp827 mesh VDPWR VGND sg13g2_antennanp
+Xrx828 sense_n[828] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp828 mesh VDPWR VGND sg13g2_antennanp
+Xrx829 sense_n[829] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp829 mesh VDPWR VGND sg13g2_antennanp
+Xrx830 sense_n[830] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp830 mesh VDPWR VGND sg13g2_antennanp
+Xrx831 sense_n[831] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp831 mesh VDPWR VGND sg13g2_antennanp
+Xrx832 sense_n[832] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp832 mesh VDPWR VGND sg13g2_antennanp
+Xrx833 sense_n[833] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp833 mesh VDPWR VGND sg13g2_antennanp
+Xrx834 sense_n[834] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp834 mesh VDPWR VGND sg13g2_antennanp
+Xrx835 sense_n[835] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp835 mesh VDPWR VGND sg13g2_antennanp
+Xrx836 sense_n[836] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp836 mesh VDPWR VGND sg13g2_antennanp
+Xrx837 sense_n[837] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp837 mesh VDPWR VGND sg13g2_antennanp
+Xrx838 sense_n[838] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp838 mesh VDPWR VGND sg13g2_antennanp
+Xrx839 sense_n[839] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp839 mesh VDPWR VGND sg13g2_antennanp
+Xrx840 sense_n[840] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp840 mesh VDPWR VGND sg13g2_antennanp
+Xrx841 sense_n[841] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp841 mesh VDPWR VGND sg13g2_antennanp
+Xrx842 sense_n[842] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp842 mesh VDPWR VGND sg13g2_antennanp
+Xrx843 sense_n[843] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp843 mesh VDPWR VGND sg13g2_antennanp
+Xrx844 sense_n[844] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp844 mesh VDPWR VGND sg13g2_antennanp
+Xrx845 sense_n[845] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp845 mesh VDPWR VGND sg13g2_antennanp
+Xrx846 sense_n[846] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp846 mesh VDPWR VGND sg13g2_antennanp
+Xrx847 sense_n[847] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp847 mesh VDPWR VGND sg13g2_antennanp
+Xrx848 sense_n[848] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp848 mesh VDPWR VGND sg13g2_antennanp
+Xrx849 sense_n[849] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp849 mesh VDPWR VGND sg13g2_antennanp
+Xrx850 sense_n[850] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp850 mesh VDPWR VGND sg13g2_antennanp
+Xrx851 sense_n[851] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp851 mesh VDPWR VGND sg13g2_antennanp
+Xrx852 sense_n[852] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp852 mesh VDPWR VGND sg13g2_antennanp
+Xrx853 sense_n[853] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp853 mesh VDPWR VGND sg13g2_antennanp
+Xrx854 sense_n[854] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp854 mesh VDPWR VGND sg13g2_antennanp
+Xrx855 sense_n[855] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp855 mesh VDPWR VGND sg13g2_antennanp
+Xrx856 sense_n[856] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp856 mesh VDPWR VGND sg13g2_antennanp
+Xrx857 sense_n[857] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp857 mesh VDPWR VGND sg13g2_antennanp
+Xrx858 sense_n[858] mesh select_17_0 VDPWR VGND OMEGA_RX
+Xclamp858 mesh VDPWR VGND sg13g2_antennanp
+Xrx859 sense_n[859] mesh select_17_1 VDPWR VGND OMEGA_RX
+Xclamp859 mesh VDPWR VGND sg13g2_antennanp
+Xrx860 sense_n[860] mesh select_17_2 VDPWR VGND OMEGA_RX
+Xclamp860 mesh VDPWR VGND sg13g2_antennanp
+Xrx861 sense_n[861] mesh select_17_3 VDPWR VGND OMEGA_RX
+Xclamp861 mesh VDPWR VGND sg13g2_antennanp
+Xrx862 sense_n[862] mesh select_17_4 VDPWR VGND OMEGA_RX
+Xclamp862 mesh VDPWR VGND sg13g2_antennanp
+Xrx863 sense_n[863] mesh select_17_5 VDPWR VGND OMEGA_RX
+Xclamp863 mesh VDPWR VGND sg13g2_antennanp
+Xrx864 sense_n[864] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp864 mesh VDPWR VGND sg13g2_antennanp
+Xrx865 sense_n[865] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp865 mesh VDPWR VGND sg13g2_antennanp
+Xrx866 sense_n[866] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp866 mesh VDPWR VGND sg13g2_antennanp
+Xrx867 sense_n[867] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp867 mesh VDPWR VGND sg13g2_antennanp
+Xrx868 sense_n[868] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp868 mesh VDPWR VGND sg13g2_antennanp
+Xrx869 sense_n[869] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp869 mesh VDPWR VGND sg13g2_antennanp
+Xrx870 sense_n[870] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp870 mesh VDPWR VGND sg13g2_antennanp
+Xrx871 sense_n[871] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp871 mesh VDPWR VGND sg13g2_antennanp
+Xrx872 sense_n[872] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp872 mesh VDPWR VGND sg13g2_antennanp
+Xrx873 sense_n[873] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp873 mesh VDPWR VGND sg13g2_antennanp
+Xrx874 sense_n[874] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp874 mesh VDPWR VGND sg13g2_antennanp
+Xrx875 sense_n[875] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp875 mesh VDPWR VGND sg13g2_antennanp
+Xrx876 sense_n[876] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp876 mesh VDPWR VGND sg13g2_antennanp
+Xrx877 sense_n[877] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp877 mesh VDPWR VGND sg13g2_antennanp
+Xrx878 sense_n[878] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp878 mesh VDPWR VGND sg13g2_antennanp
+Xrx879 sense_n[879] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp879 mesh VDPWR VGND sg13g2_antennanp
+Xrx880 sense_n[880] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp880 mesh VDPWR VGND sg13g2_antennanp
+Xrx881 sense_n[881] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp881 mesh VDPWR VGND sg13g2_antennanp
+Xrx882 sense_n[882] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp882 mesh VDPWR VGND sg13g2_antennanp
+Xrx883 sense_n[883] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp883 mesh VDPWR VGND sg13g2_antennanp
+Xrx884 sense_n[884] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp884 mesh VDPWR VGND sg13g2_antennanp
+Xrx885 sense_n[885] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp885 mesh VDPWR VGND sg13g2_antennanp
+Xrx886 sense_n[886] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp886 mesh VDPWR VGND sg13g2_antennanp
+Xrx887 sense_n[887] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp887 mesh VDPWR VGND sg13g2_antennanp
+Xrx888 sense_n[888] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp888 mesh VDPWR VGND sg13g2_antennanp
+Xrx889 sense_n[889] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp889 mesh VDPWR VGND sg13g2_antennanp
+Xrx890 sense_n[890] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp890 mesh VDPWR VGND sg13g2_antennanp
+Xrx891 sense_n[891] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp891 mesh VDPWR VGND sg13g2_antennanp
+Xrx892 sense_n[892] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp892 mesh VDPWR VGND sg13g2_antennanp
+Xrx893 sense_n[893] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp893 mesh VDPWR VGND sg13g2_antennanp
+Xrx894 sense_n[894] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp894 mesh VDPWR VGND sg13g2_antennanp
+Xrx895 sense_n[895] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp895 mesh VDPWR VGND sg13g2_antennanp
+Xrx896 sense_n[896] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp896 mesh VDPWR VGND sg13g2_antennanp
+Xrx897 sense_n[897] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp897 mesh VDPWR VGND sg13g2_antennanp
+Xrx898 sense_n[898] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp898 mesh VDPWR VGND sg13g2_antennanp
+Xrx899 sense_n[899] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp899 mesh VDPWR VGND sg13g2_antennanp
+Xrx900 sense_n[900] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp900 mesh VDPWR VGND sg13g2_antennanp
+Xrx901 sense_n[901] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp901 mesh VDPWR VGND sg13g2_antennanp
+Xrx902 sense_n[902] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp902 mesh VDPWR VGND sg13g2_antennanp
+Xrx903 sense_n[903] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp903 mesh VDPWR VGND sg13g2_antennanp
+Xrx904 sense_n[904] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp904 mesh VDPWR VGND sg13g2_antennanp
+Xrx905 sense_n[905] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp905 mesh VDPWR VGND sg13g2_antennanp
+Xrx906 sense_n[906] mesh select_18_0 VDPWR VGND OMEGA_RX
+Xclamp906 mesh VDPWR VGND sg13g2_antennanp
+Xrx907 sense_n[907] mesh select_18_1 VDPWR VGND OMEGA_RX
+Xclamp907 mesh VDPWR VGND sg13g2_antennanp
+Xrx908 sense_n[908] mesh select_18_2 VDPWR VGND OMEGA_RX
+Xclamp908 mesh VDPWR VGND sg13g2_antennanp
+Xrx909 sense_n[909] mesh select_18_3 VDPWR VGND OMEGA_RX
+Xclamp909 mesh VDPWR VGND sg13g2_antennanp
+Xrx910 sense_n[910] mesh select_18_4 VDPWR VGND OMEGA_RX
+Xclamp910 mesh VDPWR VGND sg13g2_antennanp
+Xrx911 sense_n[911] mesh select_18_5 VDPWR VGND OMEGA_RX
+Xclamp911 mesh VDPWR VGND sg13g2_antennanp
+Xrx912 sense_n[912] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp912 mesh VDPWR VGND sg13g2_antennanp
+Xrx913 sense_n[913] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp913 mesh VDPWR VGND sg13g2_antennanp
+Xrx914 sense_n[914] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp914 mesh VDPWR VGND sg13g2_antennanp
+Xrx915 sense_n[915] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp915 mesh VDPWR VGND sg13g2_antennanp
+Xrx916 sense_n[916] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp916 mesh VDPWR VGND sg13g2_antennanp
+Xrx917 sense_n[917] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp917 mesh VDPWR VGND sg13g2_antennanp
+Xrx918 sense_n[918] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp918 mesh VDPWR VGND sg13g2_antennanp
+Xrx919 sense_n[919] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp919 mesh VDPWR VGND sg13g2_antennanp
+Xrx920 sense_n[920] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp920 mesh VDPWR VGND sg13g2_antennanp
+Xrx921 sense_n[921] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp921 mesh VDPWR VGND sg13g2_antennanp
+Xrx922 sense_n[922] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp922 mesh VDPWR VGND sg13g2_antennanp
+Xrx923 sense_n[923] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp923 mesh VDPWR VGND sg13g2_antennanp
+Xrx924 sense_n[924] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp924 mesh VDPWR VGND sg13g2_antennanp
+Xrx925 sense_n[925] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp925 mesh VDPWR VGND sg13g2_antennanp
+Xrx926 sense_n[926] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp926 mesh VDPWR VGND sg13g2_antennanp
+Xrx927 sense_n[927] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp927 mesh VDPWR VGND sg13g2_antennanp
+Xrx928 sense_n[928] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp928 mesh VDPWR VGND sg13g2_antennanp
+Xrx929 sense_n[929] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp929 mesh VDPWR VGND sg13g2_antennanp
+Xrx930 sense_n[930] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp930 mesh VDPWR VGND sg13g2_antennanp
+Xrx931 sense_n[931] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp931 mesh VDPWR VGND sg13g2_antennanp
+Xrx932 sense_n[932] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp932 mesh VDPWR VGND sg13g2_antennanp
+Xrx933 sense_n[933] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp933 mesh VDPWR VGND sg13g2_antennanp
+Xrx934 sense_n[934] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp934 mesh VDPWR VGND sg13g2_antennanp
+Xrx935 sense_n[935] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp935 mesh VDPWR VGND sg13g2_antennanp
+Xrx936 sense_n[936] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp936 mesh VDPWR VGND sg13g2_antennanp
+Xrx937 sense_n[937] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp937 mesh VDPWR VGND sg13g2_antennanp
+Xrx938 sense_n[938] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp938 mesh VDPWR VGND sg13g2_antennanp
+Xrx939 sense_n[939] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp939 mesh VDPWR VGND sg13g2_antennanp
+Xrx940 sense_n[940] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp940 mesh VDPWR VGND sg13g2_antennanp
+Xrx941 sense_n[941] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp941 mesh VDPWR VGND sg13g2_antennanp
+Xrx942 sense_n[942] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp942 mesh VDPWR VGND sg13g2_antennanp
+Xrx943 sense_n[943] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp943 mesh VDPWR VGND sg13g2_antennanp
+Xrx944 sense_n[944] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp944 mesh VDPWR VGND sg13g2_antennanp
+Xrx945 sense_n[945] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp945 mesh VDPWR VGND sg13g2_antennanp
+Xrx946 sense_n[946] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp946 mesh VDPWR VGND sg13g2_antennanp
+Xrx947 sense_n[947] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp947 mesh VDPWR VGND sg13g2_antennanp
+Xrx948 sense_n[948] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp948 mesh VDPWR VGND sg13g2_antennanp
+Xrx949 sense_n[949] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp949 mesh VDPWR VGND sg13g2_antennanp
+Xrx950 sense_n[950] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp950 mesh VDPWR VGND sg13g2_antennanp
+Xrx951 sense_n[951] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp951 mesh VDPWR VGND sg13g2_antennanp
+Xrx952 sense_n[952] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp952 mesh VDPWR VGND sg13g2_antennanp
+Xrx953 sense_n[953] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp953 mesh VDPWR VGND sg13g2_antennanp
+Xrx954 sense_n[954] mesh select_19_0 VDPWR VGND OMEGA_RX
+Xclamp954 mesh VDPWR VGND sg13g2_antennanp
+Xrx955 sense_n[955] mesh select_19_1 VDPWR VGND OMEGA_RX
+Xclamp955 mesh VDPWR VGND sg13g2_antennanp
+Xrx956 sense_n[956] mesh select_19_2 VDPWR VGND OMEGA_RX
+Xclamp956 mesh VDPWR VGND sg13g2_antennanp
+Xrx957 sense_n[957] mesh select_19_3 VDPWR VGND OMEGA_RX
+Xclamp957 mesh VDPWR VGND sg13g2_antennanp
+Xrx958 sense_n[958] mesh select_19_4 VDPWR VGND OMEGA_RX
+Xclamp958 mesh VDPWR VGND sg13g2_antennanp
+Xrx959 sense_n[959] mesh select_19_5 VDPWR VGND OMEGA_RX
+Xclamp959 mesh VDPWR VGND sg13g2_antennanp
+Xrx960 sense_n[960] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp960 mesh VDPWR VGND sg13g2_antennanp
+Xrx961 sense_n[961] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp961 mesh VDPWR VGND sg13g2_antennanp
+Xrx962 sense_n[962] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp962 mesh VDPWR VGND sg13g2_antennanp
+Xrx963 sense_n[963] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp963 mesh VDPWR VGND sg13g2_antennanp
+Xrx964 sense_n[964] mesh select_20_4 VDPWR VGND OMEGA_RX
+Xclamp964 mesh VDPWR VGND sg13g2_antennanp
+Xrx965 sense_n[965] mesh select_20_5 VDPWR VGND OMEGA_RX
+Xclamp965 mesh VDPWR VGND sg13g2_antennanp
+Xrx966 sense_n[966] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp966 mesh VDPWR VGND sg13g2_antennanp
+Xrx967 sense_n[967] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp967 mesh VDPWR VGND sg13g2_antennanp
+Xrx968 sense_n[968] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp968 mesh VDPWR VGND sg13g2_antennanp
+Xrx969 sense_n[969] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp969 mesh VDPWR VGND sg13g2_antennanp
+Xrx970 sense_n[970] mesh select_20_4 VDPWR VGND OMEGA_RX
+Xclamp970 mesh VDPWR VGND sg13g2_antennanp
+Xrx971 sense_n[971] mesh select_20_5 VDPWR VGND OMEGA_RX
+Xclamp971 mesh VDPWR VGND sg13g2_antennanp
+Xrx972 sense_n[972] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp972 mesh VDPWR VGND sg13g2_antennanp
+Xrx973 sense_n[973] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp973 mesh VDPWR VGND sg13g2_antennanp
+Xrx974 sense_n[974] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp974 mesh VDPWR VGND sg13g2_antennanp
+Xrx975 sense_n[975] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp975 mesh VDPWR VGND sg13g2_antennanp
+Xrx976 sense_n[976] mesh select_20_4 VDPWR VGND OMEGA_RX
+Xclamp976 mesh VDPWR VGND sg13g2_antennanp
+Xrx977 sense_n[977] mesh select_20_5 VDPWR VGND OMEGA_RX
+Xclamp977 mesh VDPWR VGND sg13g2_antennanp
+Xrx978 sense_n[978] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp978 mesh VDPWR VGND sg13g2_antennanp
+Xrx979 sense_n[979] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp979 mesh VDPWR VGND sg13g2_antennanp
+Xrx980 sense_n[980] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp980 mesh VDPWR VGND sg13g2_antennanp
+Xrx981 sense_n[981] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp981 mesh VDPWR VGND sg13g2_antennanp
+Xrx982 sense_n[982] mesh select_20_4 VDPWR VGND OMEGA_RX
+Xclamp982 mesh VDPWR VGND sg13g2_antennanp
+Xrx983 sense_n[983] mesh select_20_5 VDPWR VGND OMEGA_RX
+Xclamp983 mesh VDPWR VGND sg13g2_antennanp
+Xrx984 sense_n[984] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp984 mesh VDPWR VGND sg13g2_antennanp
+Xrx985 sense_n[985] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp985 mesh VDPWR VGND sg13g2_antennanp
+Xrx986 sense_n[986] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp986 mesh VDPWR VGND sg13g2_antennanp
+Xrx987 sense_n[987] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp987 mesh VDPWR VGND sg13g2_antennanp
+Xrx988 sense_n[988] mesh select_20_4 VDPWR VGND OMEGA_RX
+Xclamp988 mesh VDPWR VGND sg13g2_antennanp
+Xrx989 sense_n[989] mesh select_20_5 VDPWR VGND OMEGA_RX
+Xclamp989 mesh VDPWR VGND sg13g2_antennanp
+Xrx990 sense_n[990] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp990 mesh VDPWR VGND sg13g2_antennanp
+Xrx991 sense_n[991] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp991 mesh VDPWR VGND sg13g2_antennanp
+Xrx992 sense_n[992] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp992 mesh VDPWR VGND sg13g2_antennanp
+Xrx993 sense_n[993] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp993 mesh VDPWR VGND sg13g2_antennanp
+Xrx994 sense_n[994] mesh select_20_4 VDPWR VGND OMEGA_RX
+Xclamp994 mesh VDPWR VGND sg13g2_antennanp
+Xrx995 sense_n[995] mesh select_20_5 VDPWR VGND OMEGA_RX
+Xclamp995 mesh VDPWR VGND sg13g2_antennanp
+Xrx996 sense_n[996] mesh select_20_0 VDPWR VGND OMEGA_RX
+Xclamp996 mesh VDPWR VGND sg13g2_antennanp
+Xrx997 sense_n[997] mesh select_20_1 VDPWR VGND OMEGA_RX
+Xclamp997 mesh VDPWR VGND sg13g2_antennanp
+Xrx998 sense_n[998] mesh select_20_2 VDPWR VGND OMEGA_RX
+Xclamp998 mesh VDPWR VGND sg13g2_antennanp
+Xrx999 sense_n[999] mesh select_20_3 VDPWR VGND OMEGA_RX
+Xclamp999 mesh VDPWR VGND sg13g2_antennanp
+.ENDS

@@ -11,3 +11,4 @@ reports/**/*.log -text whitespace=-blank-at-eol
 reports/**/*.xml -text
 reports/**/*.lyrdb -text
 reports/**/*.cir -text
+experiments/drive/reference/lvs.log -text whitespace=-blank-at-eol

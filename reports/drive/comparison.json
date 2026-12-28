@@ -1,0 +1,838 @@
+{
+  "original": {
+    "layout_sha256": "1975f42f69c5286015aafa6626a21e7210a4eed060b4e6d7598ca5d35ddf32f3",
+    "extracted_sha256": "7f2d31be2bf2106be5ad48e1fcede9439c06202e9c3907d6aa58bdb471a66e20",
+    "devices_sha256": "1a7765f9fc1e847b7217a129d5772e7bff5793c81bb7a77ed4e934b338789654",
+    "draw_grid_sha256": "c7009a4a7dc0bad65fb8268126e7ec0843d6228a33ddb1c9c74b6ad496d1d70c",
+    "discharge_length_nm": 230,
+    "model_sha256": "e67812654d02e93db9cb8f244d0281786b527c63d4727038bb045b0b0bf10047",
+    "cases": {
+      "min_open": {
+        "deck_sha256": "821c3f88f8b20c431a5de2059fbdff313281ca22182dbe73e217af248c449f41",
+        "wave_sha256": "257cbd1512d01f5ae9452166199e7aa5513869bb98828cb05596c302cbe25867",
+        "charge_mA": 1.659332481301,
+        "discharge_mA": 3.402817053242,
+        "channel_load_fF": 280,
+        "estimates": {
+          "process": "ff",
+          "VDD": 1.32,
+          "temp_C": -40,
+          "steps": 17081,
+          "high_V": 1.3200129017536408,
+          "low_V": 9.690932747679155e-06,
+          "rise_10_90_ns": 8.915634663301725,
+          "fall_90_10_ns": 4.464216242271323,
+          "mesh_rise50_ns": 4.693397253862698,
+          "mesh_fall50_ns": 2.1138194185925587,
+          "sense_fall50_ns": 5.296187715253077,
+          "sense_rise50_ns": 3.37262153800387,
+          "sense_fall80_20_ns": 0.7695961040005216,
+          "sense_rise20_80_ns": 0.9022578996841145,
+          "sense_fall_to10_ns": 5.983314518789177,
+          "sense_rise_to90_ns": 4.2093169108761135,
+          "peak_mesh_mA": 3.402817053242,
+          "peak_rx_supply_mA": 16.8799224699,
+          "abs_charge_cycle_pC": 27.067148621377463,
+          "avg_abs_current_uA_at_3us": 9.022382873792488,
+          "energy_supply_window_pJ": 49.88225679024698,
+          "first_order_spread_mV": 1.660470610344453
+        },
+        "partitions": [
+          {
+            "nodes": 5795,
+            "step_nm": 160,
+            "max_residual_A": 1.6553425297161084e-13,
+            "equivalent_ohm": [
+              2.216414056529233,
+              1.849243236457382
+            ],
+            "sheet_ohm": [
+              0.06621500000000001,
+              0.05639249999999999,
+              0.05639249999999999,
+              0.05639249999999999
+            ],
+            "contact_ohm": 8.0,
+            "via_ohm": 5.0
+          },
+          {
+            "nodes": 11663,
+            "step_nm": 80,
+            "max_residual_A": 8.889677188816947e-14,
+            "equivalent_ohm": [
+              2.2151803751112817,
+              1.8483038795917754
+            ],
+            "sheet_ohm": [
+              0.06621500000000001,
+              0.05639249999999999,
+              0.05639249999999999,
+              0.05639249999999999
+            ],
+            "contact_ohm": 8.0,
+            "via_ohm": 5.0,
+            "max_change_in_current_fraction": 0.00024556483259953465
+          },
+          {
+            "nodes": 35858,
+            "step_nm": 40,
+            "max_residual_A": 1.0302869668521453e-13,
+            "equivalent_ohm": [
+              2.214265507721058,
+              1.8476649048785792
+            ],
+            "sheet_ohm": [
+              0.06621500000000001,
+              0.05639249999999999,
+              0.05639249999999999,
+              0.05639249999999999
+            ],
+            "contact_ohm": 8.0,
+            "via_ohm": 5.0,
+            "max_change_in_current_fraction": 0.00025776755612248736
+          }
+        ],
+        "branch_peaks": {
+          "Contact": {
+            "count": 20,
+            "worst_peak_xy_nm": [
+              768330,
+              35100
+            ],
+            "reference_mA": 0.3,
+            "peak_mA": 0.42671022530865194,
+            "rms_mA_per_2us": 0.016335987257971744,
+            "mean_abs_mA_per_2us": 0.0008573740981121747,
+            "count_pulse_above_reference": 8
+          },
+          "Via1": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              764670,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.3741118982781961,
+            "rms_mA_per_2us": 0.014510249190266602,
+            "mean_abs_mA_per_2us": 0.0009194315291911387,
+            "count_pulse_above_reference": 0
+          },
+          "Via2": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              764670,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.21516676732501663,
+            "rms_mA_per_2us": 0.01001539355638212,
+            "mean_abs_mA_per_2us": 0.0008472814768392392,
+            "count_pulse_above_reference": 0
+          },
+          "Via3": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              768330,
+              35720
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.227519411780329,
+            "rms_mA_per_2us": 0.010674425626281384,
+            "mean_abs_mA_per_2us": 0.0009048260744809896,
+            "count_pulse_above_reference": 0
+          }
+        }
+      },
+      "typ_both": {
+        "deck_sha256": "5dfee8b31f92853099a62b4607cbfe860abb3e3e254c24ec0f064ed9f32446b3",
+        "wave_sha256": "5b4405a20a50829d0ad3e2dbb081e9fdb3c339990662b728bac2ed126a4052f7",
+        "charge_mA": 1.005820942372,
+        "discharge_mA": 2.074387168337,
+        "channel_load_fF": 280,
+        "estimates": {
+          "process": "tt",
+          "VDD": 1.2,
+          "temp_C": 25,
+          "steps": 16998,
+          "high_V": 1.200006855017799,
+          "low_V": 4.16183514755448e-06,
+          "rise_10_90_ns": 50.68765683920531,
+          "fall_90_10_ns": 24.32198036429167,
+          "mesh_rise50_ns": 25.160731392818274,
+          "mesh_fall50_ns": 12.001640209195614,
+          "sense_fall50_ns": 24.797606758197713,
+          "sense_rise50_ns": 15.1207796717257,
+          "sense_fall80_20_ns": 1.1643749535390915,
+          "sense_rise20_80_ns": 1.311295782830936,
+          "sense_fall_to10_ns": 25.816100001302928,
+          "sense_rise_to90_ns": 16.30766481380153,
+          "peak_mesh_mA": 2.074387168337,
+          "peak_rx_supply_mA": 9.732873262986999,
+          "abs_charge_cycle_pC": 94.10632493440592,
+          "avg_abs_current_uA_at_3us": 31.368774978135306,
+          "energy_supply_window_pJ": 90.09778782554923,
+          "first_order_spread_mV": 1.2096219392319074
+        },
+        "partitions": [
+          {
+            "nodes": 5795,
+            "step_nm": 160,
+            "max_residual_A": 1.5010215292932116e-13,
+            "equivalent_ohm": [
+              4.273797994982749,
+              3.5074973084571495
+            ],
+            "sheet_ohm": [
+              0.11,
+              0.088,
+              0.088,
+              0.088
+            ],
+            "contact_ohm": 17.0,
+            "via_ohm": 9.0
+          },
+          {
+            "nodes": 11663,
+            "step_nm": 80,
+            "max_residual_A": 9.780024012862043e-14,
+            "equivalent_ohm": [
+              4.2716943015168045,
+              3.505896035970136
+            ],
+            "sheet_ohm": [
+              0.11,
+              0.088,
+              0.088,
+              0.088
+            ],
+            "contact_ohm": 17.0,
+            "via_ohm": 9.0,
+            "max_change_in_current_fraction": 0.00024066552187915202
+          },
+          {
+            "nodes": 35858,
+            "step_nm": 40,
+            "max_residual_A": 1.2667731447146835e-13,
+            "equivalent_ohm": [
+              4.270103207337781,
+              3.5047806910329484
+            ],
+            "sheet_ohm": [
+              0.11,
+              0.088,
+              0.088,
+              0.088
+            ],
+            "contact_ohm": 17.0,
+            "via_ohm": 9.0,
+            "max_change_in_current_fraction": 0.000254717013101341
+          }
+        ],
+        "branch_peaks": {
+          "Contact": {
+            "count": 20,
+            "worst_peak_xy_nm": [
+              768330,
+              35100
+            ],
+            "reference_mA": 0.3,
+            "peak_mA": 0.25995241157952437,
+            "rms_mA_per_2us": 0.024075979207963047,
+            "mean_abs_mA_per_2us": 0.0029588677602796127,
+            "count_pulse_above_reference": 0
+          },
+          "Via1": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              764670,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.22404047457808282,
+            "rms_mA_per_2us": 0.021053833524702012,
+            "mean_abs_mA_per_2us": 0.0031709057752431183,
+            "count_pulse_above_reference": 0
+          },
+          "Via2": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              764670,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.1309338107460907,
+            "rms_mA_per_2us": 0.014686707627834503,
+            "mean_abs_mA_per_2us": 0.002944471384223081,
+            "count_pulse_above_reference": 0
+          },
+          "Via3": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              768330,
+              35720
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.13755450168878108,
+            "rms_mA_per_2us": 0.015529618125013233,
+            "mean_abs_mA_per_2us": 0.0031199898488335136,
+            "count_pulse_above_reference": 0
+          }
+        }
+      },
+      "max_both": {
+        "deck_sha256": "b8e2e65376775ab80bb5bdf15474a3a951d76fdd325283bae4e8c4223a533419",
+        "wave_sha256": "dc36963c3babc634dfffd1d8f300e1a240c32caff44e67f445f8e735d80fbb03",
+        "charge_mA": 0.5932074204256,
+        "discharge_mA": 1.0999583601779999,
+        "channel_load_fF": 280,
+        "estimates": {
+          "process": "ss",
+          "VDD": 1.08,
+          "temp_C": 125,
+          "steps": 16952,
+          "high_V": 1.0779552113199682,
+          "low_V": -3.6391348196770104e-06,
+          "rise_10_90_ns": 77.29289772186999,
+          "fall_90_10_ns": 42.2729783185473,
+          "mesh_rise50_ns": 38.868619007559076,
+          "mesh_fall50_ns": 20.733782682839404,
+          "sense_fall50_ns": 38.97618666074648,
+          "sense_rise50_ns": 25.67891420522137,
+          "sense_fall80_20_ns": 2.051480306828795,
+          "sense_rise20_80_ns": 1.9826442806407074,
+          "sense_fall_to10_ns": 40.77793293970931,
+          "sense_rise_to90_ns": 27.44259309695978,
+          "peak_mesh_mA": 1.0999583601779999,
+          "peak_rx_supply_mA": 5.632951850772001,
+          "abs_charge_cycle_pC": 86.2051261034088,
+          "avg_abs_current_uA_at_3us": 28.7350420344696,
+          "energy_supply_window_pJ": 74.45984794897639,
+          "first_order_spread_mV": 0.7369987527145258
+        },
+        "partitions": [
+          {
+            "nodes": 5795,
+            "step_nm": 160,
+            "max_residual_A": 1.144813410736134e-13,
+            "equivalent_ohm": [
+              7.306974768327635,
+              6.28417908278373
+            ],
+            "sheet_ohm": [
+              0.1809,
+              0.13905,
+              0.13905,
+              0.13905
+            ],
+            "contact_ohm": 22.0,
+            "via_ohm": 20.0
+          },
+          {
+            "nodes": 11663,
+            "step_nm": 80,
+            "max_residual_A": 1.1013412404281553e-13,
+            "equivalent_ohm": [
+              7.303047297274747,
+              6.281173480621131
+            ],
+            "sheet_ohm": [
+              0.1809,
+              0.13905,
+              0.13905,
+              0.13905
+            ],
+            "contact_ohm": 22.0,
+            "via_ohm": 20.0,
+            "max_change_in_current_fraction": 0.00021904685050053163
+          },
+          {
+            "nodes": 35858,
+            "step_nm": 40,
+            "max_residual_A": 1.5161136235342099e-13,
+            "equivalent_ohm": [
+              7.29991360575503,
+              6.278939945393047
+            ],
+            "sheet_ohm": [
+              0.1809,
+              0.13905,
+              0.13905,
+              0.13905
+            ],
+            "contact_ohm": 22.0,
+            "via_ohm": 20.0,
+            "max_change_in_current_fraction": 0.0002376528089399893
+          }
+        ],
+        "branch_peaks": {
+          "Contact": {
+            "count": 20,
+            "worst_peak_xy_nm": [
+              768330,
+              35100
+            ],
+            "reference_mA": 0.3,
+            "peak_mA": 0.13795000490292258,
+            "rms_mA_per_2us": 0.01675488222730617,
+            "mean_abs_mA_per_2us": 0.002713644075408326,
+            "count_pulse_above_reference": 0
+          },
+          "Via1": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              764670,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.11088520672075929,
+            "rms_mA_per_2us": 0.013833416488609529,
+            "mean_abs_mA_per_2us": 0.0028631365826503716,
+            "count_pulse_above_reference": 0
+          },
+          "Via2": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              764670,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.06916478540335236,
+            "rms_mA_per_2us": 0.010411371301002302,
+            "mean_abs_mA_per_2us": 0.0026956252967719843,
+            "count_pulse_above_reference": 0
+          },
+          "Via3": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              768330,
+              35720
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.07177245870951328,
+            "rms_mA_per_2us": 0.010850096020164573,
+            "mean_abs_mA_per_2us": 0.002812386119056369,
+            "count_pulse_above_reference": 0
+          }
+        }
+      }
+    }
+  },
+  "revised": {
+    "layout_sha256": "a18570f66bea7b37082aec19a43b10bdf91cbc9ba85a08cb034ff52afc372538",
+    "extracted_sha256": "ac159ad7dea1f6d725a43e81710df336131690c797ad7d876c52d7b541ad38f4",
+    "devices_sha256": "42b677f647bb9c82b31cb4797c035620281da9526d6c67649bcfd75c7dcf9aec",
+    "draw_grid_sha256": "c7009a4a7dc0bad65fb8268126e7ec0843d6228a33ddb1c9c74b6ad496d1d70c",
+    "discharge_length_nm": 600,
+    "model_sha256": "b2072c5a59aca83b7db6d08fe03f02a7f2202d2ee9b35b860c1f11859bc0b197",
+    "cases": {
+      "min_open": {
+        "deck_sha256": "f3d5afe15118d3841c5c97a06a8e88c376702f7c32ef502b6bce12d6cf1a8666",
+        "wave_sha256": "2d2a428409908844a4c05b263b1cda00b3e94a1f432a0f86b0adfac653c4ab50",
+        "charge_mA": 1.660121287593,
+        "discharge_mA": 2.071295286348,
+        "channel_load_fF": 280,
+        "estimates": {
+          "process": "ff",
+          "VDD": 1.32,
+          "temp_C": -40,
+          "steps": 17068,
+          "high_V": 1.3200128696379854,
+          "low_V": 1.9073378190743094e-05,
+          "rise_10_90_ns": 8.915851329780033,
+          "fall_90_10_ns": 7.4594675438254745,
+          "mesh_rise50_ns": 4.7385701552711135,
+          "mesh_fall50_ns": 3.3645044339202665,
+          "sense_fall50_ns": 5.341327217192512,
+          "sense_rise50_ns": 4.830417966359774,
+          "sense_fall80_20_ns": 0.7695965727144549,
+          "sense_rise20_80_ns": 0.902355572656934,
+          "sense_fall_to10_ns": 6.028529445164084,
+          "sense_rise_to90_ns": 5.667229504132018,
+          "peak_mesh_mA": 2.071295286348,
+          "peak_rx_supply_mA": 16.58925659468,
+          "abs_charge_cycle_pC": 27.085635584038453,
+          "avg_abs_current_uA_at_3us": 9.028545194679484,
+          "energy_supply_window_pJ": 51.08833126324339,
+          "first_order_spread_mV": 1.010728726967284
+        },
+        "partitions": [
+          {
+            "nodes": 7771,
+            "step_nm": 160,
+            "max_residual_A": 1.211981903725956e-13,
+            "equivalent_ohm": [
+              2.2580012400828413,
+              1.8831462871091516
+            ],
+            "sheet_ohm": [
+              0.06621500000000001,
+              0.05639249999999999,
+              0.05639249999999999,
+              0.05639249999999999
+            ],
+            "contact_ohm": 8.0,
+            "via_ohm": 5.0
+          },
+          {
+            "nodes": 16249,
+            "step_nm": 80,
+            "max_residual_A": 9.063019432153929e-14,
+            "equivalent_ohm": [
+              2.256991699223274,
+              1.8823770307244838
+            ],
+            "sheet_ohm": [
+              0.06621500000000001,
+              0.05639249999999999,
+              0.05639249999999999,
+              0.05639249999999999
+            ],
+            "contact_ohm": 8.0,
+            "via_ohm": 5.0,
+            "max_change_in_current_fraction": 0.00016732175141749572
+          },
+          {
+            "nodes": 52589,
+            "step_nm": 40,
+            "max_residual_A": 1.1368683772161603e-13,
+            "equivalent_ohm": [
+              2.25629023211892,
+              1.8819005851733381
+            ],
+            "sheet_ohm": [
+              0.06621500000000001,
+              0.05639249999999999,
+              0.05639249999999999,
+              0.05639249999999999
+            ],
+            "contact_ohm": 8.0,
+            "via_ohm": 5.0,
+            "max_change_in_current_fraction": 0.00017017939030551654
+          }
+        ],
+        "branch_peaks": {
+          "Contact": {
+            "count": 20,
+            "worst_peak_xy_nm": [
+              770920,
+              35100
+            ],
+            "reference_mA": 0.3,
+            "peak_mA": 0.2597353945824825,
+            "rms_mA_per_2us": 0.012775388056813903,
+            "mean_abs_mA_per_2us": 0.0008579088342766121,
+            "count_pulse_above_reference": 0
+          },
+          "Via1": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              765040,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.25213799585262175,
+            "rms_mA_per_2us": 0.012506265133968094,
+            "mean_abs_mA_per_2us": 0.0009485653319098753,
+            "count_pulse_above_reference": 0
+          },
+          "Via2": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              770920,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.13052459253826154,
+            "rms_mA_per_2us": 0.008628157873285025,
+            "mean_abs_mA_per_2us": 0.0008494449871930915,
+            "count_pulse_above_reference": 0
+          },
+          "Via3": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              770920,
+              35720
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.1432673284016276,
+            "rms_mA_per_2us": 0.009509744421933143,
+            "mean_abs_mA_per_2us": 0.0009366342187830601,
+            "count_pulse_above_reference": 0
+          }
+        }
+      },
+      "typ_both": {
+        "deck_sha256": "b97960b991111f1c57f3d5639e43af3d86a5ac644557ad91e122a25131077f46",
+        "wave_sha256": "41d0353f1e664611245ad092196663897243a5644f00f62edae75ddd881dbd5d",
+        "charge_mA": 1.0058406868790002,
+        "discharge_mA": 1.2136087718189998,
+        "channel_load_fF": 280,
+        "estimates": {
+          "process": "tt",
+          "VDD": 1.2,
+          "temp_C": 25,
+          "steps": 16984,
+          "high_V": 1.2000064662060275,
+          "low_V": 9.568679670758972e-06,
+          "rise_10_90_ns": 50.6851939074691,
+          "fall_90_10_ns": 42.83005745896739,
+          "mesh_rise50_ns": 25.21346135396702,
+          "mesh_fall50_ns": 20.11539933257839,
+          "sense_fall50_ns": 24.85032375019157,
+          "sense_rise50_ns": 24.232844558547495,
+          "sense_fall80_20_ns": 1.1643765649940017,
+          "sense_rise20_80_ns": 1.3121494018233146,
+          "sense_fall_to10_ns": 25.868819275581487,
+          "sense_rise_to90_ns": 25.419907665476867,
+          "peak_mesh_mA": 1.2136087718189998,
+          "peak_rx_supply_mA": 9.625227128573,
+          "abs_charge_cycle_pC": 94.12426056613333,
+          "avg_abs_current_uA_at_3us": 31.374753522044443,
+          "energy_supply_window_pJ": 92.95417581276969,
+          "first_order_spread_mV": 0.7076826440328535
+        },
+        "partitions": [
+          {
+            "nodes": 7771,
+            "step_nm": 160,
+            "max_residual_A": 1.1723955140041653e-13,
+            "equivalent_ohm": [
+              4.346056546607247,
+              3.5662321465908597
+            ],
+            "sheet_ohm": [
+              0.11,
+              0.088,
+              0.088,
+              0.088
+            ],
+            "contact_ohm": 17.0,
+            "via_ohm": 9.0
+          },
+          {
+            "nodes": 16249,
+            "step_nm": 80,
+            "max_residual_A": 1.092459456231154e-13,
+            "equivalent_ohm": [
+              4.3443471105564795,
+              3.564931662342522
+            ],
+            "sheet_ohm": [
+              0.11,
+              0.088,
+              0.088,
+              0.088
+            ],
+            "contact_ohm": 17.0,
+            "via_ohm": 9.0,
+            "max_change_in_current_fraction": 0.0001651301185350007
+          },
+          {
+            "nodes": 52589,
+            "step_nm": 40,
+            "max_residual_A": 1.7607139704556296e-13,
+            "equivalent_ohm": [
+              4.343129812942049,
+              3.5641018793248485
+            ],
+            "sheet_ohm": [
+              0.11,
+              0.088,
+              0.088,
+              0.088
+            ],
+            "contact_ohm": 17.0,
+            "via_ohm": 9.0,
+            "max_change_in_current_fraction": 0.0001703265601514653
+          }
+        ],
+        "branch_peaks": {
+          "Contact": {
+            "count": 20,
+            "worst_peak_xy_nm": [
+              770920,
+              35100
+            ],
+            "reference_mA": 0.3,
+            "peak_mA": 0.1520818433159631,
+            "rms_mA_per_2us": 0.018378078609173048,
+            "mean_abs_mA_per_2us": 0.0029592850479320653,
+            "count_pulse_above_reference": 0
+          },
+          "Via1": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              765040,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.14528889597118202,
+            "rms_mA_per_2us": 0.017736717733974932,
+            "mean_abs_mA_per_2us": 0.0032640149105937774,
+            "count_pulse_above_reference": 0
+          },
+          "Via2": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              770920,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.07635483862746327,
+            "rms_mA_per_2us": 0.01245138491118471,
+            "mean_abs_mA_per_2us": 0.0029491387551341145,
+            "count_pulse_above_reference": 0
+          },
+          "Via3": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              770920,
+              35720
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.082949854700627,
+            "rms_mA_per_2us": 0.013575071834294274,
+            "mean_abs_mA_per_2us": 0.003216427986619019,
+            "count_pulse_above_reference": 0
+          }
+        }
+      },
+      "max_both": {
+        "deck_sha256": "bd048fdfa8aed778c8e2dd2b370623f8a26239448be185443f82ed50c8bc86a8",
+        "wave_sha256": "9a13b5d0103c1b4e3e133a97e55e7e74c99c35a79b0de91ded73a477170c02c9",
+        "charge_mA": 0.5931868093349999,
+        "discharge_mA": 0.6014097794583,
+        "channel_load_fF": 280,
+        "estimates": {
+          "process": "ss",
+          "VDD": 1.08,
+          "temp_C": 125,
+          "steps": 16939,
+          "high_V": 1.077943439190986,
+          "low_V": 0.0008349073608833953,
+          "rise_10_90_ns": 77.29298820167077,
+          "fall_90_10_ns": 79.85289912576525,
+          "mesh_rise50_ns": 38.93576022001234,
+          "mesh_fall50_ns": 37.199108074868086,
+          "sense_fall50_ns": 39.04324188543128,
+          "sense_rise50_ns": 43.98531793532424,
+          "sense_fall80_20_ns": 2.0515014603543276,
+          "sense_rise20_80_ns": 1.984956636864009,
+          "sense_fall_to10_ns": 40.84496035962688,
+          "sense_rise_to90_ns": 45.74947186465693,
+          "peak_mesh_mA": 0.6014097794583,
+          "peak_rx_supply_mA": 5.562068645238,
+          "abs_charge_cycle_pC": 86.19761106744251,
+          "avg_abs_current_uA_at_3us": 28.732537022480837,
+          "energy_supply_window_pJ": 77.46400816285373,
+          "first_order_spread_mV": 0.40295912407025875
+        },
+        "partitions": [
+          {
+            "nodes": 7771,
+            "step_nm": 160,
+            "max_residual_A": 1.9273471707492718e-13,
+            "equivalent_ohm": [
+              7.454495675181456,
+              6.404267841641487
+            ],
+            "sheet_ohm": [
+              0.1809,
+              0.13905,
+              0.13905,
+              0.13905
+            ],
+            "contact_ohm": 22.0,
+            "via_ohm": 20.0
+          },
+          {
+            "nodes": 16249,
+            "step_nm": 80,
+            "max_residual_A": 1.2079226507921703e-13,
+            "equivalent_ohm": [
+              7.451337306405236,
+              6.401856763192557
+            ],
+            "sheet_ohm": [
+              0.1809,
+              0.13905,
+              0.13905,
+              0.13905
+            ],
+            "contact_ohm": 22.0,
+            "via_ohm": 20.0,
+            "max_change_in_current_fraction": 0.00015455941849271126
+          },
+          {
+            "nodes": 52589,
+            "step_nm": 40,
+            "max_residual_A": 1.8768884016417964e-13,
+            "equivalent_ohm": [
+              7.448922661986656,
+              6.400177798721337
+            ],
+            "sheet_ohm": [
+              0.1809,
+              0.13905,
+              0.13905,
+              0.13905
+            ],
+            "contact_ohm": 22.0,
+            "via_ohm": 20.0,
+            "max_change_in_current_fraction": 0.00016694404257844297
+          }
+        ],
+        "branch_peaks": {
+          "Contact": {
+            "count": 20,
+            "worst_peak_xy_nm": [
+              770920,
+              35100
+            ],
+            "reference_mA": 0.3,
+            "peak_mA": 0.07542299762066265,
+            "rms_mA_per_2us": 0.01235520035507494,
+            "mean_abs_mA_per_2us": 0.002712492744478091,
+            "count_pulse_above_reference": 0
+          },
+          "Via1": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              765040,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.06739271680863824,
+            "rms_mA_per_2us": 0.011292183702398493,
+            "mean_abs_mA_per_2us": 0.00293457610532626,
+            "count_pulse_above_reference": 0
+          },
+          "Via2": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              768960,
+              34835
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.037738287889786594,
+            "rms_mA_per_2us": 0.008741715774580798,
+            "mean_abs_mA_per_2us": 0.002697269798902018,
+            "count_pulse_above_reference": 0
+          },
+          "Via3": {
+            "count": 16,
+            "worst_peak_xy_nm": [
+              770920,
+              35720
+            ],
+            "reference_mA": 0.4,
+            "peak_mA": 0.040147970435430023,
+            "rms_mA_per_2us": 0.009324346168517184,
+            "mean_abs_mA_per_2us": 0.0028770018046947294,
+            "count_pulse_above_reference": 0
+          }
+        }
+      }
+    }
+  }
+}
