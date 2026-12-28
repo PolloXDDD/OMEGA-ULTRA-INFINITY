@@ -15,3 +15,9 @@ Each 260 nm conductor crosses two or more Metal1 rails of the same polarity. Onl
 The highest estimated load rose from [134.11 fF](before_loads.json) to 134.81 fF at row 794. OpenRCX extraction after reinforcement includes the new grounded or powered conductors. The estimate adds a local lead and a library input capacitance. It does not include shuttle-level fill.
 
 To check the archive, extract it to a new folder and run `sha256sum -c SHA256SUMS` from there. To reproduce the routing change, place the original route.def, route.odb and route.v in build/before and run `bash phys/stitch.sh` from the project root with the pinned layout PDK and OpenROAD. Follow with `bash phys/run_pnr.sh extract` using the 6 × 4 implementation.
+
+## Qualification inputs
+
+The [integration study](6x4-qualification.zip) extends the checkpoint with two **study-only** OASIS files, raw density results for the upper-power fixture, the extracted signal parasitics and the inputs for the bank simulations. Unpack it beside the original checkpoint in a clean scratch directory. Check the second archive with `sha256sum -c reports/power/inputs.sha256`. The official density run on the projected upper-power fixture returned zero markers. Removing projected straps and filler is essential for an individual submission.
+
+The upper-power fixture preserves all 1,000 endpoint assignments across 2,256 TopVia2 cuts, eight switched power bars, nine ground bars and 18 separate through tracks. The 489,281 full-height translated strips gave a lowest Metal2 area fraction of 29.429%. A separate area substitution in historical surroundings reached 25.224% in the least-covered Metal2 window. The latter result has little margin and depends on surrounding geometry. Neither study can validate placement in a future production die.

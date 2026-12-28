@@ -7,6 +7,7 @@ on:
       - 'phys/check.sh'
       - 'phys/markers.py'
       - 'gds/**'
+      - 'oasis/**'
       - 'netlist/**'
       - 'study/*.oas'
       - 'config/versions.env'
@@ -23,7 +24,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {layout: macro, rule: drc}
+          - {layout: macro, rule: lvs}
           - {layout: macro, rule: maximal}
+          - {layout: archive, rule: lvs}
+          - {layout: upper, rule: density}
+          - {layout: upper, rule: lvs}
+          - {layout: upper, rule: maximal}
+          - {layout: upper, rule: drc}
           - {layout: study, rule: maximal}
           - {layout: macro, rule: antenna}
           - {layout: study, rule: drc}
@@ -32,7 +40,23 @@ jobs:
           - {layout: compressed, rule: lvs}
     steps:
       - uses: actions/checkout@v7
+      - name: Stage the reinforced design and synthetic fill fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -qo reports/power/6x4-power.zip -x SHA256SUMS
+          unzip -qo reports/power/6x4-qualification.zip
+          sha256sum -c reports/power/inputs.sha256
+          sha256sum -c reports/power/streams.sha256
       - uses: actions/checkout@v7
+      - name: Stage the reinforced design and synthetic fill fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -qo reports/power/6x4-power.zip -x SHA256SUMS
+          unzip -qo reports/power/6x4-qualification.zip
+          sha256sum -c reports/power/inputs.sha256
+          sha256sum -c reports/power/streams.sha256
         with:
           repository: IHP-GmbH/IHP-Open-PDK
           ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
@@ -68,11 +92,16 @@ jobs:
           input="gds/$top.gds"
           if [[ "$STREAM" == study ]]; then
             input=study/omega_fill_study.oas
+          elif [[ "$STREAM" == upper ]]; then
+            input=study/omega_power_test.oas
+          elif [[ "$STREAM" == archive ]]; then
+            input="oasis/$top.oas"
           elif [[ "$STREAM" == compressed ]]; then
             input="build/$top.oas"
             strm2oas "gds/$top.gds" "$input"
             python3 phys/masks.py "gds/$top.gds" "$input" build/signoff/oasis_masks.json
           fi
+          sha256sum -c reports/power/streams.sha256
           sha256sum "$input" "netlist/$top.cdl" >build/signoff/inputs.sha256
           git -C pdk rev-parse HEAD >build/signoff/pdk_revision.txt
           bash phys/check.sh "$RULE" "$input" "build/signoff/$RULE" "netlist/$top.cdl" | tee build/signoff/status.txt

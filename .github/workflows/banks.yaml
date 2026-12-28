@@ -1,0 +1,127 @@
+name: SG13G2 bank transients
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/banks.yaml
+      - electrical/banks.py
+      - electrical/frontend.py
+      - electrical/sequence.py
+      - reports/electrical/cells.json
+      - reports/electrical/modal.json
+      - reports/electrical/loads.csv
+      - reports/taps.csv
+      - checkpoints/route.spef.gz
+
+permissions:
+  contents: read
+
+jobs:
+  spice:
+    name: Banks ${{ matrix.banks }}
+    runs-on: ubuntu-24.04
+    container: debian:13-slim
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        banks: ['0 1 2', '3 4 5', '6 7 8', '9 10 11', '12 13 14', '15 16 17', '18 19 20']
+    steps:
+      - name: Install ngspice with OSDI and the OpenVAF runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl git unzip gcc libc6-dev libllvm18 python3 python3-numpy ngspice
+          ngspice --version
+          curl -fsSL --retry 4 -o /tmp/openvaf.tar.gz https://github.com/OpenVAF/OpenVAF-Reloaded/releases/download/v24.0.2mob/openvaf-r-v24.0.2mob-linux-x86_64.tar.gz
+          echo 'b12b7b1726d103e18c2588c3a1f91f8475cf03df8a3bde14d919797d221e3110  /tmp/openvaf.tar.gz' | sha256sum -c -
+          tar -C /tmp -xzf /tmp/openvaf.tar.gz --strip-components=1
+      - uses: actions/checkout@v7
+      - name: Stage the reinforced design and synthetic fill fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -qo reports/power/6x4-power.zip -x SHA256SUMS
+          unzip -qo reports/power/6x4-qualification.zip
+          sha256sum -c reports/power/inputs.sha256
+          sha256sum -c reports/power/streams.sha256
+      - uses: actions/checkout@v7
+      - name: Stage the reinforced design and synthetic fill fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -qo reports/power/6x4-power.zip -x SHA256SUMS
+          unzip -qo reports/power/6x4-qualification.zip
+          sha256sum -c reports/power/inputs.sha256
+          sha256sum -c reports/power/streams.sha256
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: e73adb4045731ddec21634146d536380057f6a26
+          path: models
+          sparse-checkout: |
+            ihp-sg13g2/libs.tech/ngspice
+            ihp-sg13g2/libs.tech/verilog-a/psp103
+            ihp-sg13g2/libs.ref/sg13g2_stdcell/spice
+      - name: Compile both PSP models and simulate the selected banks
+        shell: bash
+        env:
+          BANKS: ${{ matrix.banks }}
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          source config/versions.env
+          test "$(git -C models rev-parse HEAD)" = "$IHP_MODELS_REV"
+          export PDK_ELECTRICAL="$PWD/models/ihp-sg13g2"
+          export OSDI_DIR="$PWD/build/osdi"
+          mkdir -p "$OSDI_DIR" build/results
+          for model in psp103 psp103_nqs; do
+            /tmp/bin/openvaf-r -D__NGSPICE__ -o "$OSDI_DIR/$model.osdi" "$PDK_ELECTRICAL/libs.tech/verilog-a/psp103/$model.va"
+          done
+          python3 electrical/banks.py --out build/results --banks $BANKS | tee build/banks.log
+          python3 electrical/banks.py --review --out build/results --banks $BANKS
+          cat build/banks.log >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: omega-banks-${{ strategy.job-index }}
+          path: |
+            build/results/
+            build/banks.log
+            build/banks/*.log
+          if-no-files-found: warn
+  coverage:
+    needs: spice
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stage the reinforced design and synthetic fill fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -qo reports/power/6x4-power.zip -x SHA256SUMS
+          unzip -qo reports/power/6x4-qualification.zip
+          sha256sum -c reports/power/inputs.sha256
+          sha256sum -c reports/power/streams.sha256
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: omega-banks-*
+          merge-multiple: true
+          path: build
+      - name: Verify every waveform, SPICE deck and routed endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 electrical/banks.py --out build/results --summary | tee build/summary.log
+          cat build/summary.log >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omega-bank-summary
+          path: build/results.json
+          if-no-files-found: error
