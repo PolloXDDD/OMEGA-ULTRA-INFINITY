@@ -1,0 +1,40 @@
+{
+  "original_gds_sha256": "e3dacd384324483307605ac3636f064ea9673daf04e586af1bfccd841cb6e2a7",
+  "gds_sha256": "53aa9ca8f3db5bb5b1b3d4a5e839fdcd915c4103352f9cd1117fa66a6e677094",
+  "plan_sha256": "e33749a8f52f35bbdeac0eb30b059139fb5cd9c3f0101cc9341dae822a877fc2",
+  "nets": {
+    "VGND": 9319,
+    "VDPWR": 8377
+  },
+  "rail_count": 187,
+  "straps": 17696,
+  "cuts": 59121,
+  "comparison": "Integer nm polygon unions in the core. M1, Via1, M2 and the original M1 rail footprints.",
+  "layers": {
+    "10": {
+      "original_nm2": 259586558500,
+      "revised_nm2": 342391826500,
+      "added_nm2": 82805268000,
+      "missing_nm2": 0,
+      "unexpected_nm2": 0
+    },
+    "19": {
+      "original_nm2": 3196077400,
+      "revised_nm2": 5330345500,
+      "added_nm2": 2134268100,
+      "missing_nm2": 0,
+      "unexpected_nm2": 0
+    },
+    "8": {
+      "original_nm2": 196303904225,
+      "revised_nm2": 196303904225,
+      "added_nm2": 0,
+      "missing_nm2": 0,
+      "unexpected_nm2": 0
+    }
+  },
+  "left_strip_pct": {
+    "before": 14.126277176207362,
+    "after": 28.69154017857143
+  }
+}

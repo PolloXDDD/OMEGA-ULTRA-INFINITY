@@ -1,0 +1,49 @@
+{
+  "spef_sha256": "b1e6e0ad35b810a947ad8d8a963d96c39540c68da539a438a4d3d23ceb46238d",
+  "lines": 1000,
+  "liberty_D_max_transition_ns": 2.5074,
+  "tested_receiver_load_fF": 280,
+  "method": "Nominal OpenRCX total + per-corner Liberty sink pin + approximate local M2/M3 lead from the 6 x 4 drawing. External coupling partners quiet.",
+  "spef_fF": {
+    "min": 2.62078,
+    "p50": 18.2964,
+    "p90": 88.77549,
+    "p95": 102.31329999999997,
+    "p99": 118.70087,
+    "max": 131.03799999999998,
+    "row_max": 794,
+    "mean": 35.32292787
+  },
+  "ff_total_fF": {
+    "min": 4.9401359199999995,
+    "p50": 21.536756139999998,
+    "p90": 92.201465568,
+    "p95": 105.47655504,
+    "p99": 121.8559048464,
+    "max": 134.11131211999998,
+    "row_max": 794,
+    "mean": 38.760851068
+  },
+  "tt_total_fF": {
+    "min": 4.84979592,
+    "p50": 21.44651614,
+    "p90": 92.111225568,
+    "p95": 105.38631503999999,
+    "p99": 121.76566484639999,
+    "max": 134.02107211999999,
+    "row_max": 794,
+    "mean": 38.670582568
+  },
+  "ss_total_fF": {
+    "min": 4.77539592,
+    "p50": 21.37213614,
+    "p90": 92.03684556799999,
+    "p95": 105.31193504,
+    "p99": 121.6912848464,
+    "max": 133.94669211999997,
+    "row_max": 794,
+    "mean": 38.596196868
+  },
+  "stress_load_fF": 140,
+  "within_tested_load": true
+}

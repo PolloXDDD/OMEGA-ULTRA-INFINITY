@@ -1,0 +1,26 @@
+{
+  "before_def": "a9a447ef6ff988bdc321f279a8c4efd4134fa59a4c84129f66105c0926903185",
+  "after_def": "41f1b9ede651135b132020e4d5b75044418688a224f2324024b1dda050adc20b",
+  "netlist_sha256": "57a70a1321c1de24d317480935394cb3eaf02d83a08abfa3ebab05fc9219fa09",
+  "plan_sha256": "e33749a8f52f35bbdeac0eb30b059139fb5cd9c3f0101cc9341dae822a877fc2",
+  "width_nm": 260,
+  "extension_nm": 150,
+  "track_pitch_nm": 480,
+  "clearance_to_old_M2_nm": 240,
+  "unchanged_except_specialnets": true,
+  "preserved_all_power_records": true,
+  "nets": {
+    "VDPWR": {
+      "straps": 8377,
+      "cuts": 25284,
+      "added_area_nm2": 33885805200
+    },
+    "VGND": {
+      "straps": 9319,
+      "cuts": 33837,
+      "added_area_nm2": 48919462800
+    }
+  },
+  "straps": 17696,
+  "cuts": 59121
+}
