@@ -11,7 +11,8 @@ Experimental IHP SG13G2 130 nm macro combining an electrically driven passive me
 
 - [Exact 6 × 4 mask archive (GDSII, OASIS, LEF, CDL)](reports/power/6x4-power.zip)
 - [Tiny Tapeout metadata](info.yaml), [RTL](rtl/omega_core.v), [interface declaration](src/project.v)
-- [Qualification report and remaining limits](reports/power/RELEASE.md)
+- [Qualification report and remaining limits](reports/power/RELEASE.md) · [Updated English PDF](output/pdf/OMEGA_ULTRA_INFINITY_6x4.pdf)
+- [14 IHP check logs and marker databases](reports/power/ihp-signoff-evidence.zip) · [Digest-bound artifact index](reports/power/ihp-signoff-index.json)
 - [Separate filled integration fixture](reports/power/6x4-qualification.zip) (**not** a submission GDS).
 - [Shuttle compatibility](config/SHUTTLE.md), [bank simulation evidence](reports/power/bank-results.json), [connected-metal improvement](reports/power/README.md)
 - Use the artifact `tt_submission` from a successful [gds workflow](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/workflows/gds.yaml) for the exact revision selected in the Tiny Tapeout portal.
@@ -22,6 +23,7 @@ Experimental IHP SG13G2 130 nm macro combining an electrically driven passive me
 | GDSII / OASIS | 76 matching cells, 0 nm tolerance |
 | Sampling connections | 1,000 distinct capture registers, isolated grid |
 | Reinforced supply | 17,696 M2 straps, 59,121 Via1 cuts |
+| IHP physical jobs | 14/14 passed, including main and extended DRC, antenna, LVS and density on the appropriate streams |
 | Filled + upper-power fixture | Official density deck: zero markers; minimum translated M2 strip 29.429% |
 | 21 banks, 1.08 V / 125 °C / 1 MHz | 2,000 correct simulated captures; maximum D transition 1.540 ns vs. 2.5074 ns |
 | Scope | Simulated results, not measured silicon, EM qualification or final die sign-off |
@@ -43,7 +45,7 @@ The host sends a stream of variable-length postfix instructions. The controller 
 
 ## Reproduce
 
-Run `python3 tools/release6x4.py stage` to materialize the exact committed candidate archives. The ordinary GDS and docs workflows use the active 6 × 4 metadata and masks. After the archived reference route and bank outputs have been preserved, run:
+Run `python3 tools/release6x4.py stage` to materialize the exact committed candidate archives. The ordinary GDS and docs workflows use the active 6 × 4 metadata and masks. The archived signal reference and all 21 bank waveform outputs are preserved under checkpoints/release6x4 and reports/power. Run:
 
 ```sh
 python3 -m pip install -r config/verification-requirements.txt

@@ -16,7 +16,8 @@
 
 - [Unfilled submission masks and layout reports](6x4-power.zip) (SHA-256 `80bbb1352fef6701f59019f26dbe5005da639ec30929c264f6c1833f2d9759a0`).
 - [Qualification models including the separate filled upper-power fixture](6x4-qualification.zip) (SHA-256 `40bda5bcf90ba4301de889c0cc28515cc5dc8e20b5130a729188b03c1455e2b9`). Do not submit either study layout.
-- [Independent main DRC, LVS, antenna, maximal and density jobs](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/52361528175). The initial study-only DRC job was blocked by HTTP 403 downloading KLayout; it was retried.
+- [Independent main DRC, LVS, antenna, maximal and density jobs](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/52361528175). The initial study-only DRC job was blocked by HTTP 403 downloading KLayout; the retry passed. All 14 jobs now passed. The [preserved original log/marker evidence](ihp-signoff-evidence.zip) and [artifact index](ihp-signoff-index.json) bind every result to the exact input streams, CDL and PDK revision.
+- [Updated technical PDF](../../output/pdf/OMEGA_ULTRA_INFINITY_6x4.pdf).
 - [All 21 bank simulations and waveform coverage](https://github.com/PolloXDDD/OMEGA-ULTRA-INFINITY/actions/runs/52361523708), [summary](bank-results.json). The summary is bound to the reinforced GDS SHA and the extracted SPEF SHA. Models use ideal rails, a common clock and conservative external-bank lumped coupling; no device variation or package model.
 - [Geometry delta](geometry_delta.json), [DEF-only power ECO](stitch.json), [shuttle compatibility](../../config/SHUTTLE.md). The baseline route DEF preserved for the independent receiver trace records the identical pre-ECO signal placement; the reinforced GDS and SPEF are the qualified physical inputs.
 
