@@ -49,14 +49,6 @@ jobs:
           sha256sum -c reports/power/inputs.sha256
           sha256sum -c reports/power/streams.sha256
       - uses: actions/checkout@v7
-      - name: Stage the reinforced design and synthetic fill fixtures
-        shell: bash
-        run: |
-          set -euo pipefail
-          unzip -qo reports/power/6x4-power.zip -x SHA256SUMS
-          unzip -qo reports/power/6x4-qualification.zip
-          sha256sum -c reports/power/inputs.sha256
-          sha256sum -c reports/power/streams.sha256
         with:
           repository: IHP-GmbH/IHP-Open-PDK
           ref: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
